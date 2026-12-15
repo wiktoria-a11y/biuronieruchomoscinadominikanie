@@ -12,3 +12,20 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 @media(max-width:560px){.pz,.psv{grid-template-columns:minmax(0,1fr) !important}}
 @media(max-width:900px){.feat{grid-template-columns:minmax(0,1fr) !important}.nav-links{display:none !important}.hero{grid-template-columns:minmax(0,1fr) !important}.svc{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.stats{grid-template-columns:repeat(2,minmax(0,1fr)) !important;row-gap:36px !important}}
 @media(max-width:560px){.badges{grid-template-columns:minmax(0,1fr) !important}.svc{grid-template-columns:minmax(0,1fr) !important}.btn{width:100%}.hide-s{display:none !important}}
+
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 4px; border: 1px solid rgba(201,185,143,.45); border-radius: 999px; background: rgba(255,255,255,.04); backdrop-filter: blur(6px); }
+.lang-btn { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 5px; border: 0; border-radius: 999px; cursor: pointer; font: 600 11px/1 Inter, system-ui, sans-serif; letter-spacing: .16em; transition: background .25s ease, color .25s ease, transform .2s ease; }
+.lang-btn:hover { color: #fff; transform: translateY(-1px); }
+.lang-btn[aria-pressed="true"]:hover { color: #0b2545; }
+.lang-btn:focus-visible { outline: 2px solid #c9b98f; outline-offset: 2px; }
+.lang-flag { width: 22px; height: 22px; border-radius: 50%; overflow: hidden; flex: none; display: block; box-shadow: 0 0 0 1.5px rgba(255,255,255,.55), 0 2px 6px rgba(0,0,0,.25); }
+.lang-flag svg { width: 100%; height: 100%; display: block; }
+.lang-btn[aria-pressed="true"] .lang-flag { box-shadow: 0 0 0 1.5px #0b2545, 0 2px 6px rgba(0,0,0,.25); }
+@media (max-width: 640px) { .lang-btn { padding: 0 5px; gap: 0; } .lang-code { display: none; } }
+
+@media (max-width: 760px) {
+  .hdr-grid { grid-template-columns: auto 1fr !important; grid-template-areas: "lang social" "logo logo"; row-gap: 10px !important; padding-top: 10px !important; padding-bottom: 10px !important; }
+  .hdr-lang { grid-area: lang; } .hdr-social { grid-area: social; flex-wrap: nowrap !important; gap: 0 !important; } .hdr-logo { grid-area: logo; }
+  .hdr-social a { width: 34px !important; height: 34px !important; } .hdr-social a svg { width: 22px !important; height: 22px !important; }
+  .lang-switch { padding: 3px; } .lang-flag { width: 20px; height: 20px; } .lang-btn { height: 28px; }
+}

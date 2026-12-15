@@ -223,8 +223,8 @@ class Component extends DCLogic {
     const setName = (e) => this.setState({ fname: e.target.value });
     const setMsg = (e) => this.setState({ fmsg: e.target.value });
     const setInt = (e) => this.setState({ interest: e.target.value });
-    const base = 'border: 0; border-radius: 0; padding: 0; width: 44px; height: 36px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;';
-    const st = (c) => base + (c === lang ? 'background: #0b2545; outline: none' : 'background: transparent; opacity: .55');
+    const base = '';
+    const st = (c) => (c === lang ? 'background: #c9b98f; color: #0b2545' : 'background: transparent; color: #b8c4d4');
     const go = (c) => () => this.setState({ lang: c });
     return { t, show, lt, mine, mEmpty, mFiltered, mClear, mZones, mKinds, pg, isHome, det, similar, props, empty, zones, kinds, countLabel, filtered, clearAll, popZones, popLife, setQ, qv, feat, dots, fPrev, fNext, tBuy: tab('buy'), tInvest: tab('invest'), tSell: tab('sell'), tRent: tab('rent'), opts, interest, fname, fmsg, waHref, mailHref, setName, setMsg, setInt, nProps: String(P.length), reviews, topics: t.topics, pickEs: go('es'), pickEn: go('en'), pickPl: go('pl'), onEs: String(lang==='es'), onEn: String(lang==='en'), onPl: String(lang==='pl'), stEs: st('es'), stEn: st('en'), stPl: st('pl') };
   }
