@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog – Wiktoria Seipolt</title>
+<meta name="description" content="Blog de Wiktoria Seipolt: mercado inmobiliario, leyes, economía y lugares para visitar en República Dominicana.">
+<link rel="icon" href="img/e8256e051239.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#0b2545;--gold:#c9b98f;--mist:#b8c4d4;--bg:light-dark(#ffffff,#08182e);--ink:light-dark(#1a2433,#e8edf4);--soft:light-dark(#f4f1ea,#0f2340);--line:light-dark(#e3ddd0,#1f3557);--muted:light-dark(#5b6676,#a9b5c6);--head:light-dark(#0b2545,#f3efe4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;color:var(--head);line-height:1.08;font-weight:600;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.k{position:relative;aspect-ratio:4/5;width:100%;background-size:cover;background-position:center;border-radius:4px;overflow:hidden;box-shadow:0 14px 34px #0b254533}
+.glass{position:absolute;left:3%;right:3%;top:60%;bottom:2.5%;padding:14px 18px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.glass .lab{font-size:11px;font-weight:600;letter-spacing:1px;color:#f6e7bd}
+.glass b{font:700 25px/1.05 "Cormorant Garamond",serif}
+.fig{align-self:flex-start;background:#c9b98f;color:#0b2545;text-shadow:none;font-weight:600;font-size:12px;padding:4px 10px;border-radius:2px}
+.phero{position:relative;min-height:min(86vh,820px);background-size:cover;background-position:center bottom;color:#fff;display:flex;align-items:flex-end}
+.phero .ptxt{width:100%;padding:170px max(20px,calc((100% - 1240px)/2 + 20px)) 40px}
+.box{max-width:950px;color:#fff}
+.phero .lab{font-size:13px;font-weight:600;letter-spacing:1px;color:#f6e7bd;}
+.phero h1{color:#fff;font:700 clamp(38px,6vw,74px)/1.02 "Cormorant Garamond",serif;margin:12px 0 18px}
+.phero .row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:14px}
+.phero .bk{position:absolute;top:22px;left:max(20px,calc((100% - 1240px)/2 + 20px));color:#fff;text-decoration:none;font-size:14px;background:#0b2545;padding:8px 14px;border-radius:30px}
+.hcred{font-size:12px;color:var(--muted);max-width:1240px;margin:8px auto 0;padding:0 20px}
+.bhero{position:relative;min-height:min(78vh,720px);background-size:cover;background-position:center bottom;display:flex;align-items:flex-end;color:#fff}
+.bhero .in{width:100%;padding:150px max(20px,calc((100% - 1240px)/2 + 20px)) 40px}
+.bhero h1{color:#fff;font:700 clamp(40px,6vw,72px)/1 "Cormorant Garamond",serif;margin:8px 0 12px}
+.bhero p{max-width:60ch;margin:0 0 18px;color:#dfe6ef}
+.bhero a.ft{display:inline-flex;gap:12px;align-items:center;text-decoration:none;background:#c9b98f;color:#0b2545;padding:12px 16px;border-radius:4px;font-size:15px}
+.bhero a.ft b{font:700 22px "Cormorant Garamond",serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;flex-wrap:wrap}
+.brand b{display:block;font:600 26px/1 "Cormorant Garamond",serif;letter-spacing:.5px}
+.brand span{font-size:12px;color:var(--mist)}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px}
+nav a{text-decoration:none;color:#dfe6ef;padding:6px 0;border-bottom:2px solid transparent}
+nav a.on{color:#fff;border-color:var(--gold)}
+.langs{display:flex;gap:6px}
+.langs a{text-decoration:none;font-size:12px;padding:4px 9px;border:1px solid #3a557a;border-radius:20px;color:var(--mist)}
+.langs a.on{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:600}
+.note{background:var(--gold);color:var(--navy);font-size:13px;padding:9px 0}
+</style>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="index.html" style="text-decoration:none;color:#fff"><b>Wiktoria Seipolt</b><span>Blue Caribbean Properties</span></a>
+    <nav id="nav"></nav>
+    <div class="langs" id="langs"></div>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--navy);color:#fff;padding:44px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:center}
+.hero h1{color:#fff;font-size:clamp(36px,5vw,52px)}
+.hero p{color:#cfd8e4;max-width:52ch}
+.kicker{font-size:13px;color:var(--gold);font-weight:600;margin-bottom:10px}
+.feat{display:block;text-decoration:none;color:#fff}
+.feat .cov{border-radius:4px;overflow:hidden;box-shadow:0 20px 50px #0006}
+.feat h2{color:#fff;font-size:28px;margin-top:14px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<section class="bhero" id="blogHero"><div class="in"><div class="box"><div class="kicker" style="color:#f6e7bd">Blog</div><h1>Noticias, inversión y vida en el Caribe dominicano</h1><p>Datos del mercado inmobiliario, leyes que afectan a quien compra, la economía del país y los lugares que más me gustan de República Dominicana. Escrito por mí, desde Punta Cana, donde vivo desde 2011.</p><span id="featured"></span></div></div></section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding:28px 0 8px}
+.filters button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:30px;padding:10px 16px;font-size:14px;min-height:44px}
+.filters button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:34px 28px;padding:20px 0 70px}
+.card{text-decoration:none;display:flex;flex-direction:column;gap:10px}
+.card .cov{border-radius:3px;overflow:hidden}
+.card h3{font-size:25px}
+.card:hover h3{text-decoration:underline;text-decoration-color:var(--gold)}
+.meta{font-size:12.5px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.meta .c{color:light-dark(#8a7440,var(--gold));font-weight:600}
+.tag{font-size:11.5px;padding:2px 8px;border-radius:10px;background:var(--soft);color:var(--muted)}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.sechead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;padding-top:46px}
+.sechead h2{font-size:38px}
+</style>
+<main id="list">
+  <div class="wrap">
+    <div class="sechead"><h2>Todas las entradas</h2><span class="meta" id="count"></span></div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<style>
+#post{display:none}
+.pback{display:inline-block;margin:26px 0 8px;font-size:14px;text-decoration:none;color:var(--muted)}
+.phead{max-width:860px;margin:0 auto;text-align:center;padding:10px 20px 26px}
+.phead h1{font-size:clamp(34px,5vw,52px);margin:12px 0}
+.phead .dek{font-size:18px;color:var(--muted);margin:0 auto;max-width:60ch}
+.pcov{max-width:1100px;margin:0 auto;padding:0 20px}
+.pcov .cov{border-radius:4px;overflow:hidden}
+.caption{font-size:12.5px;color:var(--muted);text-align:center;margin:8px 0 0}
+.pbody{max-width:720px;margin:0 auto;padding:30px 20px 10px;font-size:17px}
+.pbody h2{font-size:31px;margin:34px 0 10px}
+.pbody p{margin:0 0 16px}
+.pbody ul{padding-left:20px}
+.keybox{background:var(--soft);border-top:3px solid var(--gold);padding:20px 22px;margin:26px 0}
+.keybox h3{font-size:23px;margin-bottom:10px}
+.keybox dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;margin:0;font-size:15px}
+.keybox dd{margin:0;font-weight:600;text-align:right;color:var(--head)}
+.chart{margin:28px 0;padding:20px 22px;border:1px solid var(--line)}
+.chart h3{font-size:22px;margin-bottom:14px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin:9px 0}
+.bar i{display:block;height:22px;background:linear-gradient(90deg,#1aa6b7,#0b6e8a);border-radius:2px}
+.bar.hi i{background:linear-gradient(90deg,#e9b44c,#d98a2b)}
+.bar b{color:var(--head)}
+.chart small{display:block;color:var(--muted);margin-top:10px;font-size:12.5px}
+.photo{margin:28px 0;border:1px dashed light-dark(#b9a777,#7d6d45);background:light-dark(#fbf8f1,#10233e);padding:22px;display:flex;gap:16px;align-items:center;border-radius:3px}
+.photo svg{flex:none}
+.photo b{display:block;color:var(--head);font-size:15px}
+.photo span{font-size:14px;color:var(--muted)}
+.ph{margin:40px 0 40px calc(50% - 50vw);width:100vw}.ph img{display:block;width:100%;height:min(80vh,720px);object-fit:cover;object-position:center 40%}.ph figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:8px;padding:0 20px}
+.internal{background:light-dark(#fff4d6,#3a2f10);border-left:4px solid #e0a800;padding:14px 18px;font-size:14.5px;margin:24px 0}
+.cta{background:var(--navy);color:#fff;padding:28px;margin:34px 0 10px;border-radius:3px}
+.cta h3{color:#fff;font-size:28px;margin-bottom:8px}
+.cta p{color:#cfd8e4;margin:0 0 16px}
+.cta .btns{display:flex;flex-wrap:wrap;gap:10px}
+.cta a{background:var(--gold);color:var(--navy);text-decoration:none;font-weight:600;padding:12px 18px;border-radius:2px;font-size:14px}
+.cta a.o{background:transparent;color:#fff;border:1px solid #5a7397}
+.cta .contact{font-size:14px;color:#dfe6ef;margin-top:14px}
+.src{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:30px}
+.li{display:inline-flex;gap:8px;align-items:center;font-size:14px;margin-top:10px;text-decoration:none;color:#0a66c2;font-weight:600}
+.author{display:flex;gap:14px;align-items:center;margin:30px 0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.author img.av{object-fit:cover}
+.author .av{width:58px;height:58px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font:600 24px "Cormorant Garamond",serif;flex:none}
+.author p{margin:0;font-size:14px;color:var(--muted)}
+.related{max-width:1100px;margin:0 auto;padding:20px 20px 70px}
+.related h2{font-size:32px;margin-bottom:18px}
+.related .grid{padding:0;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+</style>
+<article id="post"></article>
+
+<style>
+footer{background:var(--navy);color:#cfd8e4;padding:40px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff;font:600 22px "Cormorant Garamond",serif}
+</style>
+<footer>
+  <div class="wrap">
+    <div><b>Wiktoria Seipolt</b><br>Asesora inmobiliaria certificada · Miembro AEI #4609<br>Blue Caribbean Properties</div>
+    <div>WhatsApp: +1 829 420 2925<br>wiktoria@bluecaribbeanproperties.com<br>Bávaro, Punta Cana · República Dominicana</div>
+  </div>
+</footer>
+
+<script>
+{
+const IMG=new Proxy({},{get:(_,k)=>'img/blog-'+String(k)+'.jpg'});
+/* ---------- Ilustraciones de portada (SVG, sin texto en la imagen) ---------- */
+const P = {
+  turq:["#ffb36b","#ffe3a3","#16b3c4","#0a7d9c","#f6e2b5","#fff3c4","#0e3b3f"],
+  noon:["#3fa9f5","#bfe8ff","#20c5c9","#0b86a8","#f8e6c0","#fffbe0","#124a45"],
+  dusk:["#5b2a86","#ff8c69","#2f6fa3","#173f6b","#e9b98a","#ffd27a","#1b1530"],
+  coral:["#ff7a59","#ffd0a1","#28b8b8","#0f7e91","#f7dcb1","#fff0b8","#2a2b3d"],
+  jade:["#2bb0a3","#c8f1e4","#1dbfa8","#08806f","#f3e3b8","#fff6cc","#0c3b33"],
+  gold:["#f29e4c","#ffe1a8","#1e9fb8","#0d6c8c","#f0d9a8","#fff1bd","#3a2a1a"],
+  lagoon:["#4cc9f0","#e0f7ff","#3ad1c4","#109c9b","#fbe9c6","#ffffff","#0f4c5c"],
+  night:["#14213d","#3c5a8a","#1f4e79","#0e2a47","#d9c28f","#ffe9a8","#050b16"],
+  rose:["#e76f8b","#ffd6c9","#22a7b8","#126a85","#f5d6b0","#fff2cc","#3b1f2b"],
+  mint:["#6fd6c3","#f2fff8","#2cc6b8","#0e8a86","#f7e7c4","#fffbe6","#174a40"]
+};
+const palm=(x,y,h,lean,c)=>{
+  const tx=x+lean, ty=y-h;
+  let s=`<path d="M${x-7} ${y} Q${x+lean*0.3} ${y-h*0.55} ${tx} ${ty} L${tx+5} ${ty+4} Q${x+lean*0.3+8} ${y-h*0.5} ${x+7} ${y}Z" fill="${c}"/>`;
+  const fr=[[-150,1],[-120,.9],[-60,.9],[-30,1],[-95,.75],[10,.8],[-190,.8]];
+  fr.forEach(([a,k])=>{const r=a*Math.PI/180,L=h*0.55*k,ex=tx+Math.cos(r)*L,ey=ty+Math.sin(r)*L*0.6+L*0.25,mx=tx+Math.cos(r)*L*0.5,my=ty+Math.sin(r)*L*0.5-L*0.12;
+    s+=`<path d="M${tx} ${ty} Q${mx} ${my-10} ${ex} ${ey} Q${mx+6} ${my+8} ${tx} ${ty+3}Z" fill="${c}"/>`});
+  s+=`<circle cx="${tx}" cy="${ty+6}" r="6" fill="${c}"/><circle cx="${tx+8}" cy="${ty+9}" r="5" fill="${c}"/>`;
+  return s;
+};
+const sky=(p,id)=>`<defs><linearGradient id="s${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient><linearGradient id="w${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p[2]}"/><stop offset="1" stop-color="${p[3]}"/></linearGradient><radialGradient id="g${id}"><stop offset="0" stop-color="${p[5]}" stop-opacity=".9"/><stop offset="1" stop-color="${p[5]}" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="675" fill="url(#s${id})"/>`;
+const sun=(p,id,x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r*3}" fill="url(#g${id})"/><circle cx="${x}" cy="${y}" r="${r}" fill="${p[5]}"/>`;
+const sea=(p,id,y)=>{let s=`<rect y="${y}" width="1200" height="${675-y}" fill="url(#w${id})"/>`;for(let i=0;i<6;i++){const yy=y+18+i*i*9;s+=`<path d="M0 ${yy} Q150 ${yy-6} 300 ${yy} T600 ${yy} T900 ${yy} T1200 ${yy}" stroke="#fff" stroke-opacity="${.35-i*.04}" stroke-width="${2+i*.6}" fill="none"/>`}return s};
+const sand=(p,y)=>`<path d="M0 ${y} Q300 ${y-40} 620 ${y-10} T1200 ${y-30} V675 H0Z" fill="${p[4]}"/><path d="M0 ${y+4} Q300 ${y-34} 620 ${y-4} T1200 ${y-24}" stroke="#fff" stroke-opacity=".7" stroke-width="5" fill="none"/>`;
+const clouds=(n,seed)=>{let s='';for(let i=0;i<n;i++){const x=(seed*137+i*331)%1100+40,y=60+((seed*53+i*97)%140);s+=`<g fill="#fff" opacity=".75"><ellipse cx="${x}" cy="${y}" rx="70" ry="20"/><ellipse cx="${x+40}" cy="${y-12}" rx="45" ry="22"/><ellipse cx="${x-35}" cy="${y-6}" rx="35" ry="16"/></g>`}return s};
+const scenes={
+  beach:(p,id)=>sky(p,id)+sun(p,id,880,250,62)+clouds(3,id)+sea(p,id,360)+sand(p,560)+palm(150,620,330,60,p[6])+palm(250,640,260,90,p[6])+palm(1080,630,300,-70,p[6])+`<path d="M640 420 l90 0 l-15 14 h-60z" fill="#fff"/><path d="M684 420 v-60 l30 56z" fill="#fff" opacity=".9"/>`,
+  catamaran:(p,id)=>sky(p,id)+sun(p,id,300,230,55)+clouds(2,id)+`<path d="M760 380 Q900 300 1060 380Z" fill="${p[6]}" opacity=".55"/>`+palm(920,372,70,10,p[6])+palm(960,376,55,-12,p[6])+sea(p,id,375)+`<g transform="translate(430 330)"><path d="M0 150 h300 l-22 22 h-256z" fill="#fff"/><path d="M10 188 h280 l-18 18 h-244z" fill="#f0f4f7"/><rect x="20" y="150" width="260" height="38" fill="#e6edf2"/><path d="M150 150 V-40" stroke="#d9dde2" stroke-width="5"/><path d="M155 -35 L260 140 H155Z" fill="#fff"/><path d="M145 -20 L60 140 H145Z" fill="#fdfdfd" opacity=".95"/><path d="M40 210 Q150 226 280 210" stroke="#fff" stroke-opacity=".6" stroke-width="4" fill="none"/></g>`,
+  plane:(p,id)=>sky(p,id)+sun(p,id,1010,170,46)+clouds(4,id)+`<path d="M60 300 Q500 200 860 150" stroke="#fff" stroke-width="5" stroke-opacity=".6" fill="none" stroke-dasharray="2 14"/><g transform="translate(860 150) rotate(-12)" fill="#fff"><path d="M-90 0 Q-90 -12 -70 -12 H60 Q90 -12 100 0 Q90 12 60 12 H-70 Q-90 12 -90 0Z"/><path d="M-10 -8 L-50 -70 H-30 L30 -8Z"/><path d="M-10 8 L-50 70 H-30 L30 8Z"/><path d="M-80 -6 L-100 -40 H-88 L-60 -6Z"/></g>`+sea(p,id,430)+sand(p,600)+palm(120,650,250,50,p[6])+palm(1100,660,280,-60,p[6])+`<rect x="380" y="560" width="440" height="34" fill="${p[6]}" opacity=".85"/><path d="M370 562 L600 520 L830 562Z" fill="${p[6]}" opacity=".85"/>`,
+  road:(p,id)=>sky(p,id)+sun(p,id,600,300,50)+clouds(3,id)+`<rect y="330" width="1200" height="345" fill="#3fae6a"/><path d="M0 330 Q300 300 600 330 T1200 320 V360 H0Z" fill="#2e8f55"/><path d="M560 330 L640 330 L1000 675 L200 675Z" fill="#3b3f46"/><path d="M598 340 L602 340 L612 675 L588 675Z" fill="#ffd166" stroke-dasharray="20 20"/><g fill="#ffd166">${[0,1,2,3,4,5].map(i=>`<rect x="${597-i*2}" y="${350+i*i*10+i*20}" width="${6+i*4}" height="${10+i*6}"/>`).join('')}</g>`+[[90,560,260,30],[260,470,170,20],[380,410,110,12],[1110,560,260,-30],[940,470,170,-20],[820,410,110,-12]].map(a=>palm(a[0],a[1],a[2],a[3],p[6])).join(''),
+  city:(p,id)=>{let s=sky(p,id)+sun(p,id,820,300,70)+clouds(2,id);let x=40;let i=0;while(x<1160){const w=50+(i*37)%60,h=120+(i*71)%200;s+=`<rect x="${x}" y="${420-h}" width="${w}" height="${h}" fill="${p[6]}" opacity=".92"/>`;for(let k=0;k<Math.floor(h/26);k++)s+=`<rect x="${x+8}" y="${420-h+10+k*26}" width="${w-16}" height="6" fill="${p[5]}" opacity="${(i+k)%3?0.15:0.5}"/>`;x+=w+10;i++}return s+sea(p,id,420)+`<path d="M0 470 H1200" stroke="${p[5]}" stroke-opacity=".5" stroke-width="3"/>`},
+  hills:(p,id)=>sky(p,id)+sun(p,id,950,200,48)+clouds(3,id)+sea(p,id,400)+`<path d="M0 420 Q200 260 420 360 T820 330 T1200 300 V675 H0Z" fill="#2f9e5b"/><path d="M0 520 Q300 380 620 470 T1200 430 V675 H0Z" fill="#23824a"/><path d="M320 300 Q330 200 300 150" stroke="#5a3b22" stroke-width="12" fill="none"/><ellipse cx="300" cy="140" rx="90" ry="55" fill="#1f7a3f"/><path d="M250 165 V260 M330 165 V260" stroke="#e9e2cf" stroke-width="3"/><rect x="240" y="258" width="100" height="10" rx="3" fill="#8a5a2b"/>`,
+  marina:(p,id)=>{let s=sky(p,id)+sun(p,id,250,260,58)+clouds(2,id)+`<g>${[0,1,2,3,4,5,6].map(i=>`<rect x="${560+i*90}" y="${250-(i%3)*30}" width="80" height="${170+(i%3)*30}" fill="${['#f6efe2','#f3d9b1','#fbe8d0'][i%3]}"/><rect x="${560+i*90}" y="${240-(i%3)*30}" width="80" height="14" fill="#c8673b"/><rect x="${575+i*90}" y="${290-(i%3)*30}" width="18" height="22" fill="${p[3]}" opacity=".6"/><rect x="${607+i*90}" y="${290-(i%3)*30}" width="18" height="22" fill="${p[3]}" opacity=".6"/>`).join('')}</g>`+sea(p,id,420);[0,1,2,3,4].forEach(i=>{const x=120+i*210,y=500+(i%2)*40;s+=`<path d="M${x} ${y} h150 l-20 20 h-115z" fill="#fff"/><path d="M${x+75} ${y} V${y-150}" stroke="#eee" stroke-width="3"/><path d="M${x+30} ${y-6} h90 v-14 h-80z" fill="#e8eef3"/>`});return s},
+  resort:(p,id)=>sky(p,id)+sun(p,id,1000,190,50)+clouds(3,id)+sea(p,id,350)+`<rect x="160" y="180" width="760" height="230" fill="#fbfaf6"/>${[0,1,2,3].map(r=>[0,1,2,3,4,5,6,7].map(c=>`<rect x="${185+c*92}" y="${200+r*50}" width="62" height="30" fill="${p[3]}" opacity=".55"/>`).join('')).join('')}<rect x="150" y="170" width="780" height="14" fill="#e9e3d6"/><rect x="0" y="410" width="1200" height="40" fill="#efe8da"/><rect x="0" y="450" width="1200" height="120" fill="${p[2]}"/><path d="M0 470 Q300 460 600 470 T1200 470" stroke="#fff" stroke-opacity=".6" stroke-width="4" fill="none"/><rect x="0" y="570" width="1200" height="105" fill="#efe8da"/>`+palm(80,600,300,40,p[6])+palm(1120,610,320,-50,p[6])+palm(1010,420,200,-30,p[6]),
+  island:(p,id)=>`<defs><radialGradient id="r${id}" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="${p[2]}"/><stop offset="1" stop-color="${p[3]}"/></radialGradient></defs><rect width="1200" height="675" fill="url(#r${id})"/><ellipse cx="600" cy="340" rx="420" ry="200" fill="#7fe3e0" opacity=".45"/><ellipse cx="600" cy="340" rx="330" ry="150" fill="#b8f3ee" opacity=".55"/><path d="M330 340 Q360 220 560 230 Q760 200 850 300 Q900 400 720 430 Q520 470 400 420 Q310 390 330 340Z" fill="${p[4]}"/><path d="M380 340 Q420 260 570 262 Q740 245 800 310 Q830 380 700 395 Q540 420 440 390 Q370 370 380 340Z" fill="#2e9e5b"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<circle cx="${450+i*40}" cy="${310+(i%3)*25}" r="${16+(i%2)*6}" fill="#1f7f45"/>`).join('')}<path d="M860 470 l60 0 l-10 9 h-40z" fill="#fff"/><path d="M880 470 Q940 520 1010 540" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none"/>`,
+  docs:(p,id)=>`<rect width="1200" height="675" fill="#efe6d6"/><rect x="560" y="40" width="580" height="400" fill="#fff"/>${sky(p,id).replace('<rect width="1200" height="675"',`<rect x="580" y="60" width="540" height="360"`)}<circle cx="980" cy="170" r="40" fill="${p[5]}"/><rect x="580" y="260" width="540" height="160" fill="${p[2]}"/><path d="M580 290 Q720 282 850 290 T1120 288" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none"/>`+palm(640,425,150,25,p[6])+`<rect x="846" y="60" width="8" height="360" fill="#fff"/><rect x="0" y="470" width="1200" height="205" fill="#b9875a"/><rect x="0" y="470" width="1200" height="12" fill="#a0724a"/><g transform="rotate(-6 420 540)"><rect x="250" y="440" width="320" height="200" fill="#fff" stroke="#e5dccb"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="280" y="${470+i*20}" width="${i%3?240:180}" height="6" fill="#c9ccd3"/>`).join('')}<path d="M300 610 q30 -20 60 0 t60 -4" stroke="#0b2545" stroke-width="3" fill="none"/></g><g transform="translate(700 560) rotate(20)"><circle r="26" fill="none" stroke="${p[5]}" stroke-width="10"/><rect x="22" y="-6" width="90" height="12" fill="#d9b44a"/><rect x="90" y="6" width="10" height="14" fill="#d9b44a"/><rect x="70" y="6" width="8" height="10" fill="#d9b44a"/></g><rect x="880" y="520" width="90" height="70" rx="6" fill="#fff"/><path d="M970 535 q30 0 30 20 t-30 20" stroke="#fff" stroke-width="8" fill="none"/>`,
+  bars:(p,id)=>sky(p,id)+sun(p,id,1020,160,44)+clouds(3,id)+sea(p,id,470)+[0,1,2,3,4,5].map(i=>{const h=80+i*48,x=150+i*130;return `<rect x="${x}" y="${470-h}" width="90" height="${h}" fill="#fff" opacity=".92"/>${Array.from({length:Math.floor(h/34)},(_,k)=>`<rect x="${x+14}" y="${480-h+k*34}" width="62" height="14" fill="${p[3]}" opacity=".5"/>`).join('')}`}).join('')+`<path d="M140 380 L300 330 L430 300 L560 250 L690 205 L840 140" stroke="${p[5]}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M840 140 l-30 4 l18 24z" fill="${p[5]}"/>`+palm(1100,600,260,-50,p[6]),
+  hammock:(p,id)=>sky(p,id)+sun(p,id,600,380,80)+sea(p,id,400)+sand(p,580)+palm(260,640,360,40,p[6])+palm(940,640,360,-40,p[6])+`<path d="M305 330 Q600 470 895 330" stroke="#f4e3c3" stroke-width="10" fill="none"/><path d="M330 340 Q600 520 870 340 Q600 470 330 340Z" fill="#e85d75"/><path d="M360 352 Q600 500 840 352" stroke="#ffd166" stroke-width="5" fill="none"/>`,
+  cliffs:(p,id)=>sky(p,id)+sun(p,id,280,200,50)+clouds(2,id)+sea(p,id,330)+`<path d="M700 330 L760 210 L860 190 L960 230 L1060 200 L1200 230 V560 Q1000 520 880 600 L700 600Z" fill="#c45a3b"/><path d="M700 330 L760 210 L860 190 L960 230 L1060 200 L1200 230 V280 Q1000 300 700 360Z" fill="#2f8f4f"/><path d="M0 560 Q400 500 700 560 L880 600 Q1000 520 1200 560 V675 H0Z" fill="#fbf3e0"/>`+`<path d="M0 520 Q350 470 700 540" stroke="#b8f6f0" stroke-width="16" stroke-opacity=".6" fill="none"/>`,
+  balcony:(p,id)=>sky(p,id)+sun(p,id,860,280,60)+clouds(2,id)+sea(p,id,380)+palm(160,470,160,30,p[6])+palm(1060,480,180,-30,p[6])+`<rect y="470" width="1200" height="205" fill="#f3ede2"/><rect y="440" width="1200" height="14" fill="#fff"/>${Array.from({length:25},(_,i)=>`<rect x="${i*50}" y="454" width="6" height="90" fill="#fff"/>`).join('')}<rect y="540" width="1200" height="8" fill="#fff"/><g transform="translate(760 560)"><path d="M0 0 L200 -40 L210 -20 L20 30Z" fill="#fff"/><rect x="0" y="28" width="8" height="40" fill="#b9875a"/><rect x="190" y="-20" width="8" height="70" fill="#b9875a"/></g><circle cx="520" cy="600" r="40" fill="#fff"/><rect x="514" y="600" width="12" height="60" fill="#d8cdb8"/><rect x="500" y="568" width="10" height="26" fill="#ff7a59"/>`,
+  shallows:(p,id)=>`<defs><linearGradient id="t${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p[1]}"/><stop offset=".5" stop-color="${p[2]}"/><stop offset="1" stop-color="${p[3]}"/></linearGradient></defs><rect width="1200" height="675" fill="url(#t${id})"/>${Array.from({length:14},(_,i)=>`<path d="M${(i*97)%1200} ${(i*61)%675} q60 -20 120 0 t120 0" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none"/>`).join('')}${[[300,330,1],[620,450,.8],[880,260,1.2],[470,560,.7],[1020,520,.9]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k}) rotate(${x%40})">${[0,72,144,216,288].map(a=>`<path d="M0 0 L${Math.cos((a-90)*Math.PI/180)*-14} ${Math.sin((a-90)*Math.PI/180)*-14} L${Math.cos(a*Math.PI/180-Math.PI/2)*55} ${Math.sin(a*Math.PI/180-Math.PI/2)*55}Z" fill="#ff7a3d"/>`).join('')}<circle r="16" fill="#ff7a3d"/>${[0,72,144,216,288].map(a=>`<circle cx="${Math.cos(a*Math.PI/180-Math.PI/2)*30}" cy="${Math.sin(a*Math.PI/180-Math.PI/2)*30}" r="3" fill="#ffd2a8"/>`).join('')}</g>`).join('')}<path d="M0 0 H1200 V80 Q600 140 0 70Z" fill="#fff" opacity=".18"/>`
+};
+const cover=(a,big)=>`<div class="cov" style="position:relative;aspect-ratio:16/9;background:#0b2545">${a.photo?`<img src="${IMG[a.photo]}" alt="${a.alt}" style="display:block;width:100%;height:100%;object-fit:cover;object-position:${a.pos}">`:`<svg viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%" role="img" aria-label="Ilustración: ${a.alt}">${scenes[a.scene](P[a.pal],a.id)}</svg>`}${ov(a,big)}</div>`;
+const ov=(a,big)=>`<div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,20,40,.82) 0%,rgba(6,20,40,.25) 48%,rgba(6,20,40,0) 70%);display:flex;flex-direction:column;justify-content:flex-end;padding:${big?'5%':'4.5%'};color:#fff;font-family:Montserrat,sans-serif">
+<span style="font-size:${big?'clamp(10px,1.3vw,13px)':'10.5px'};font-weight:600;color:#f1e3b9;letter-spacing:.3px">${a.label}</span>
+<span style="font:600 ${big?'clamp(20px,3.4vw,40px)':'clamp(17px,2.1vw,22px)'}/1.05 'Cormorant Garamond',serif;margin:4px 0">${a.gTitle}</span>
+${a.fig?`<span style="align-self:flex-start;background:#c9b98f;color:#0b2545;font-weight:600;font-size:${big?'clamp(11px,1.4vw,15px)':'11px'};padding:4px 10px;border-radius:2px;margin-top:4px">${a.fig}</span>`:''}
+<span style="font-size:${big?'11px':'9px'};color:#cfd8e4;margin-top:8px">Wiktoria Seipolt · Blue Caribbean Properties · +1 829 420 2925</span></div>`;
+
+const cam=`<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="12" width="36" height="26" rx="4" fill="none" stroke="#b9a777" stroke-width="2.5"/><path d="M15 12 l3 -5 h8 l3 5" fill="none" stroke="#b9a777" stroke-width="2.5"/><circle cx="22" cy="25" r="7" fill="none" stroke="#b9a777" stroke-width="2.5"/></svg>`;
+const pic=(f,c)=>`<figure class="ph"><img src="${IMG[f]}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`;
+const photo=t=>`<div class="photo">${cam}<div><b>Foto ${t[0]}</b><span>${t[1]}</span></div></div>`;
+const chart=c=>{const m=Math.max(...c.items.map(i=>i[1]));return `<div class="chart"><h3>${c.title}</h3>${c.items.map(i=>`<div class="bar${i[3]?' hi':''}"><span>${i[0]}</span><i style="width:${(i[1]/m*100).toFixed(1)}%"></i><b>${i[2]}</b></div>`).join('')}${c.note?`<small>${c.note}</small>`:''}</div>`};
+const key=k=>`<div class="keybox"><h3>Datos clave</h3><dl>${k.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`;
+const cta=(t,d)=>`<div class="cta"><h3>${t}</h3><p>${d}</p><div class="btns"><a href="https://wa.me/18294202925">Escríbeme por WhatsApp</a><a class="o" href="#">Formulario de contacto</a></div><div class="contact">+1 829 420 2925 · wiktoria@bluecaribbeanproperties.com</div></div>`;
+
+/* ---------- Artículos ---------- */
+const A=[
+/* ===== Nuevos (programados) ===== */
+{slug:"ley-30-26",cat:"Inversión y leyes",date:"28 dic 2026",sched:1,scene:"docs",pal:"noon",alt:"contrato y llaves sobre una mesa frente a una ventana con vista al mar",
+label:"INVERSIÓN Y LEYES",gTitle:"Ley 30-26: lo que cambia para tu inmueble",fig:"10% de impuesto a la ganancia de capital, antes hasta 25%",
+title:"Ley 30-26: lo que cambia al comprar o vender un inmueble en República Dominicana",dek:"La reforma fiscal más amplia de los últimos años ya está en vigor. Te explico, sin jerga, qué significa para quien compra, vende o alquila.",read:5,
+body:()=>`
+<p>El 18 de junio de 2026 se promulgó la Ley 30-26, de medidas pro crecimiento económico, simplificación fiscal y mitigación de la crisis internacional. Es la reforma tributaria más amplia que ha tenido el país en años y toca de lleno a quien tiene, o quiere tener, una propiedad en República Dominicana.</p>
+<p>Muchos de mis clientes me han preguntado qué cambia para ellos. Aquí va lo esencial.</p>
+<h2>Si vendes: la ganancia de capital baja al 10%</h2>
+<p>Hasta ahora, la ganancia que una persona física obtenía al vender un inmueble se sumaba a su renta y tributaba según la escala del Impuesto Sobre la Renta, que llega al 25%. Con la nueva ley, esa ganancia paga una tasa única del <strong>10%, como pago único y definitivo</strong>. El impuesto se liquida dentro de los seis meses siguientes a la transferencia.</p>
+${chart({title:"Impuesto máximo sobre la ganancia al vender un inmueble (persona física)",items:[["Antes",25,"hasta 25%"],["Con la Ley 30-26",10,"10%",1]],note:"Fuente: Ley 30-26, artículo 14 (nuevo artículo 296-1 del Código Tributario)."})}
+<p>Un ejemplo simplificado: si compraste en US$150.000 y vendes en US$200.000, la ganancia de US$50.000 pagaría US$5.000, en lugar de hasta US$12.500. La forma exacta de calcular la base todavía la está definiendo la DGII, así que tómalo solo como orientación.</p>
+<h2>Exenciones que conviene conocer</h2>
+<ul><li>Las personas mayores de 65 años que venden su vivienda habitual quedan exentas de este impuesto.</li><li>La ley también contempla una exención cuando lo obtenido por la venta de la vivienda habitual se reinvierte en otra vivienda habitual.</li></ul>
+<h2>Si alquilas a empresas: retención del 15%</h2>
+<p>La retención sobre los alquileres pagados a personas físicas sube del 10% al 15%, con carácter de pago definitivo. Afecta sobre todo a quien alquila su propiedad a una empresa.</p>
+<h2>Amnistía fiscal hasta el 31 de diciembre de 2026</h2>
+<p>La ley abrió una amnistía para regularizar deudas y omisiones tributarias. Si tienes algo pendiente con la DGII por una propiedad, este es el momento de revisarlo.</p>
+<h2>Lo que todavía falta por aclarar</h2>
+<p>La ley no define con detalle sobre qué base se calcula el 10%. La DGII sometió a consulta un borrador de norma general para precisarlo. Hasta que salga la versión final, cada venta merece un cálculo hecho por un profesional.</p>
+${key([["Promulgación","18 jun 2026"],["Ganancia de capital (persona física)","10%"],["Plazo para pagarlo","6 meses"],["Retención sobre alquileres a personas físicas","15%"],["Amnistía fiscal","hasta 31 dic 2026"]])}
+
+${pic('obra-edificio','Visitando un proyecto en construcción.')}
+<h2>Mi consejo</h2>
+<p>Antes de vender o de decidir cómo comprar (a tu nombre o a través de una empresa), revisa tu caso con un abogado. Yo trabajo de la mano de un bufete de confianza y te puedo poner en contacto para que la operación quede bien estructurada desde el primer día.</p>
+${cta("¿Vas a vender tu propiedad en RD?","Te ayudo a estimar cuánto te queda neto con la nueva ley.")}`,
+src:"Ley 30-26 (Presidencia de la República); PwC Interamericas; Deloitte Tax Flash, 3 jul 2026; KPMG, Novedades fiscales junio 2026; borrador de Norma General de la DGII sobre ganancias de capital."},
+
+{slug:"turismo-record",cat:"Mercado inmobiliario",date:"4 ene 2027",sched:1,scene:"plane",pal:"turq",alt:"avión sobre una playa caribeña al atardecer",
+label:"MERCADO",gTitle:"Un año récord para el turismo",fig:"11.093.248 visitantes de enero a noviembre de 2026",
+title:"Récord histórico de turistas en RD: qué significa para tu inversión en Punta Cana",dek:"El país cerrará 2026 con la cifra de visitantes más alta de su historia. Estos son los números y lo que implican para el alquiler vacacional.",read:4,
+body:()=>`
+<p>República Dominicana recibió <strong>11.093.248 visitantes entre enero y noviembre de 2026</strong>, un nuevo récord. Y todavía faltaba diciembre, el corazón de la temporada alta. El Ministerio de Turismo espera cerrar el año con 12,5 millones, por encima de los 11.676.901 visitantes de 2025, que ya había sido el mejor año de la historia.</p>
+${chart({title:"Visitantes acumulados en 2026 (millones)",items:[["Ene a may",5.64,"5,64"],["Ene a jun",6.62,"6,62"],["Ene a jul",7.70,"7,70"],["Ene a ago",8.56,"8,56"],["Ene a oct",10.04,"10,04"],["Ene a nov",11.09,"11,09",1]],note:"Fuente: Ministerio de Turismo (MITUR), informes mensuales 2026."})}
+<h2>De dónde vienen</h2>
+<p>Cinco mercados sostienen el récord: Estados Unidos, Canadá, Argentina, Colombia y Francia. Los norteamericanos llegan prácticamente todo el año, mientras que los europeos se concentran en el invierno, justo cuando más se paga por noche.</p>
+<h2>Y quieren volver</h2>
+<p>En la última encuesta del ministerio, la satisfacción de los turistas fue de 4,4 sobre 5 y el 94% dijo que regresaría. Un huésped que vuelve suele reservar directamente, quedarse más días y recomendar el lugar.</p>
+${pic('terraza-villa','Una villa abierta al jardín y la piscina, justo lo que buscan muchos huéspedes.')}
+<h2>Qué significa para quien invierte</h2>
+<p>Cada turista necesita dónde dormir, y una parte creciente elige apartamento en lugar de hotel. En julio la ocupación hotelera llegó al 76%, una señal de que la demanda no se queda solo en la temporada alta.</p>
+<p>La mayor parte de este movimiento se concentra en la costa Este: Bávaro, Punta Cana y Bayahíbe, Dominicus. Ahí es donde un apartamento bien elegido tiene más posibilidades de rentarse durante todo el año.</p>
+<h2>Cómo elegir una propiedad pensada para renta</h2>
+<ul><li>Ubicación cerca de la playa y de servicios, a una distancia razonable del aeropuerto.</li><li>Un condominio con buenas áreas comunes y administración profesional.</li><li>Proyectos con CONFOTUR, que reducen los costos de compra y de mantenimiento.</li></ul>
+<p>Yo no administro alquileres, pero sí te recomiendo empresas de administración de confianza según la zona donde esté tu propiedad.</p>
+${key([["Visitantes enero a noviembre 2026","11.093.248"],["Solo noviembre","1.049.772 (+4,9%)"],["Meta oficial para 2026","12,5 millones"],["Satisfacción","4,4 de 5"],["Volvería","94%"]])}
+
+${cta("¿Quieres ver qué proyectos tienen mejor potencial de alquiler?","Te envío mi selección según tu presupuesto.")}`,
+src:"Ministerio de Turismo / Presidencia de la República, diciembre 2026; El Día; El Caribe; Revista Mercado."},
+
+{slug:"saona-catalina-bayahibe",cat:"Lugares para visitar",date:"11 ene 2027",sched:1,scene:"catamaran",pal:"lagoon",alt:"catamarán blanco sobre agua turquesa frente a una isla con palmeras",
+label:"LUGARES PARA VISITAR",gTitle:"Saona, Catalina y Bayahíbe",fig:"Mis excursiones favoritas",
+title:"Saona, Catalina y Bayahíbe: mis excursiones favoritas, de alguien que organizaba tours en catamarán",dek:"Antes de dedicarme a los bienes raíces pasé años en el mar, organizando catamaranes por la costa. Estos son los lugares a los que siempre vuelvo.",read:5,
+body:()=>`
+<p>Antes de dedicarme a los bienes raíces trabajé organizando tours en catamarán por la costa de Bávaro y Punta Cana. Fueron años de madrugones, de mar en calma y de ver la cara de la gente cuando el agua cambia de azul a turquesa. Desde entonces tengo mis lugares favoritos, y hoy te los cuento.</p>
+${pic('terraza-mar','Frente al mar, donde más a gusto me siento.')}
+<h2>Isla Saona</h2>
+<p>Es la excursión más famosa del país, y con razón. La isla forma parte del Parque Nacional del Este: arena blanca, cocoteros inclinados sobre el agua y casi nada construido. De camino, la mayoría de los barcos para en la piscina natural, un banco de arena en medio del mar donde el agua te llega a la cintura.</p>
+<p>Mi consejo: sal lo más temprano posible. A media mañana llegan los grupos grandes y la magia se reparte entre muchos.</p>
+<h2>Isla Catalina</h2>
+<p>Si te gusta el snorkel o el buceo, Catalina es tu sitio. El agua es tan clara que desde la superficie se ven los corales y los peces. Es más pequeña y tranquila que Saona, ideal para un día más relajado.</p>
+
+<h2>Bayahíbe y Dominicus</h2>
+<p>Bayahíbe es un pueblo de pescadores con barcas de colores, de donde salen muchas de estas excursiones. Al lado está la playa de Dominicus, de agua tranquila y arena fina. Es la cara más calmada de la costa Este, y cada vez más gente la elige para vivir o para invertir.</p>
+<h2>Mis siete consejos prácticos</h2>
+<ul><li>Protector solar que no dañe el arrecife.</li><li>Lleva algo de efectivo en pesos o dólares.</li><li>Sombrero y camiseta de manga larga para el barco.</li><li>Agua, aunque el tour incluya bebidas.</li><li>No toques ni saques las estrellas de mar del agua.</li><li>Elige operadores con buenas reseñas y chalecos para todos.</li><li>Guarda el móvil en una bolsa estanca.</li></ul>
+<h2>¿Y si quisieras quedarte?</h2>
+<p>Muchos de mis clientes conocieron Bayahíbe en una excursión y años después volvieron a comprar. Si te pasa lo mismo, tengo propiedades en Bayahíbe, Dominicus que te puedo enseñar.</p>
+${cta("¿Te enamoraste de Bayahíbe?","Mira mis propiedades en Bayahíbe, Dominicus o escríbeme y te cuento cómo es vivir aquí.")}`,
+src:"Experiencia propia."},
+
+{slug:"confotur-2027",cat:"Inversión y leyes",date:"18 ene 2027",sched:1,scene:"resort",pal:"noon",alt:"condominio blanco con piscina infinita frente al mar",
+label:"INVERSIÓN Y LEYES",gTitle:"CONFOTUR en 2027",fig:"0% de impuesto de transferencia y hasta 15 años sin IPI",
+title:"CONFOTUR en 2027: ¿siguen vigentes las exenciones al comprar en RD?",dek:"Después de la reforma fiscal de 2026 muchos inversionistas se preguntan si CONFOTUR sigue existiendo. La respuesta corta es sí.",read:4,
+body:()=>`
+<p>La Ley 158-01, conocida como CONFOTUR y modificada por la Ley 195-13, es uno de los motivos principales por los que los inversionistas extranjeros eligen República Dominicana. Tras la reforma fiscal de 2026, la pregunta que más escucho es si sigue vigente.</p>
+<h2>Qué te ahorras</h2>
+<p>Si compras en un proyecto con clasificación CONFOTUR vigente:</p>
+<ul><li>No pagas el impuesto de transferencia, que normalmente es el 3% del valor del inmueble.</li><li>Quedas exento del impuesto anual al patrimonio inmobiliario (IPI) durante el período de exención del proyecto, de hasta 15 años desde que termina la construcción.</li></ul>
+${chart({title:"Impuesto de transferencia en una compra de US$200.000",items:[["Sin CONFOTUR",6000,"US$6.000"],["Con CONFOTUR",60,"US$0",1]],note:"Cálculo: 3% del valor del inmueble. A esto se suma el ahorro anual en IPI."})}
+<h2>¿La reforma de 2026 lo eliminó?</h2>
+<p>No. La Ley 30-26 no deroga ningún beneficio de la Ley 158-01 ni modifica sus artículos. Además, el artículo 5 de la Ley 158-01 prohíbe establecer nuevas cargas impositivas durante el período de exención de los proyectos ya clasificados.</p>
+<p>Hay un matiz: la nueva ley incluye una restricción sobre combinar varios incentivos para una misma actividad. Afecta sobre todo a los desarrolladores que estructuran sus proyectos, más que al comprador final, pero conviene seguir cómo la aplica la DGII.</p>
+${pic('garden-breeze','Un condominio con piscina tipo laguna, en Dominicus, Bayahíbe.')}
+<h2>Cómo comprobar que un proyecto tiene CONFOTUR</h2>
+<ul><li>Pide la resolución de clasificación del proyecto, no solo el folleto.</li><li>Comprueba que la resolución está vigente y que corresponde a la etapa donde compras.</li><li>Haz que tu abogado la revise antes de firmar.</li></ul>
+${key([["Ley","158-01, modificada por la 195-13"],["Impuesto de transferencia","0% (normal: 3%)"],["IPI","exento hasta 15 años"],["Afectado por la Ley 30-26","No se deroga"]])}
+${pic('certificado-aei','Con mi certificado de la Asociación de Agentes y Empresas Inmobiliarias (AEI).')}
+<p>Nota: no todos los proyectos tienen CONFOTUR. Es una de las primeras cosas que reviso cuando selecciono propiedades para mis clientes.</p>
+${cta("¿Quieres la lista de proyectos con CONFOTUR aprobado?","Te la envío por WhatsApp, con precios y etapas de construcción.")}`,
+src:"Ley 158-01 (DGII); Pellerano &amp; Herrera, La Ley 158-01 de CONFOTUR bajo la Ley 30-26; inmobiliario.do; Global Property Guide."},
+
+{slug:"precios-punta-cana-2026",cat:"Mercado inmobiliario",date:"25 ene 2027",sched:1,scene:"marina",pal:"gold",alt:"marina con yates y edificios de estilo mediterráneo al atardecer",
+label:"MERCADO INMOBILIARIO",gTitle:"Precios en Punta Cana 2026",fig:"+13,7% interanual, promedio de US$2.643 por m²",
+title:"Precios en Punta Cana 2026: guía por zonas para invertir",dek:"Los apartamentos nuevos de Punta Cana suben más rápido que los de la capital. Te explico qué zona encaja con cada tipo de inversión.",read:5,
+body:()=>`
+<p>Según Global Property Guide, el precio de los apartamentos nuevos en Punta Cana subió un <strong>13,7% interanual</strong> en el tercer trimestre de 2026, hasta un promedio de <strong>US$2.643 por metro cuadrado</strong>. En Santo Domingo el promedio fue de US$2.313, con una subida del 5,4%.</p>
+${chart({title:"Precio medio de apartamentos nuevos, 3er trimestre 2026 (US$ por m²)",items:[["Punta Cana",2643,"US$2.643",1],["Santo Domingo",2313,"US$2.313"]],note:"Fuente: Global Property Guide, actualización de octubre de 2026. Son precios de oferta, no de cierre."})}
+<p>El mercado sigue creciendo, pero es más selectivo que en los años de rebote tras la pandemia. Hoy la ubicación manda más que nunca.</p>
+<h2>Bávaro</h2>
+<p>La zona más demandada para alquiler vacacional. Playa, restaurantes, centros comerciales y la mayor oferta de proyectos, desde estudios hasta penthouses.</p>
+<h2>Cap Cana</h2>
+<p>El segmento de lujo: marina, campos de golf, seguridad y villas de alto nivel. Es la zona que eligen quienes buscan exclusividad y una segunda residencia de primer nivel.</p>
+<h2>Punta Cana Village y alrededores</h2>
+<p>Para vivir todo el año: colegios, clínicas, supermercados y a pocos minutos del aeropuerto. Muy buscada por familias y por quienes trabajan en remoto.</p>
+<h2>Bayahíbe, Dominicus</h2>
+<p>La alternativa tranquila de la costa Este, con playa de aguas calmadas y una ocupación hotelera de las más altas del país. Ideal para quien quiere alejarse del ruido sin renunciar a la rentabilidad.</p>
+
+${key([["Subida interanual, apartamentos nuevos Punta Cana","13,7%"],["Precio medio","US$2.643 / m²"],["Santo Domingo","US$2.313 / m² (+5,4%)"],["Periodo","3er trimestre 2026"]])}
+<h2>¿Cuánto puedes comprar con tu presupuesto?</h2>
+<p>Con mi inventario actual te puedo decir qué hay de verdad en cada rango, de US$150.000, de US$300.000 o de más de US$500.000, y en qué zona rinde más tu dinero.</p>
+${pic('terraza-golf','Terraza con jacuzzi y vista al campo de golf en Cocotal, Bávaro.')}
+${cta("Dime tu presupuesto","Te envío tres opciones reales que encajen contigo.")}`,
+src:"Global Property Guide vía inmobiliario.do, octubre 2026."},
+
+{slug:"miches",cat:"Lugares para visitar",date:"1 feb 2027",sched:1,scene:"hills",pal:"jade",alt:"colinas verdes con un columpio frente a una bahía turquesa",
+label:"NUEVOS DESTINOS",gTitle:"Miches",fig:"US$500 millones en nuevos resorts de lujo",
+title:"Miches: el nuevo destino de lujo de RD. ¿Vale la pena invertir?",dek:"Hace pocos años casi nadie hablaba de Miches. Hoy llegan las grandes cadenas hoteleras. Te cuento qué ver y qué tener en cuenta antes de comprar.",read:4,
+body:()=>`
+<p>Miches, en la provincia de El Seibo, está en la costa noreste, a unas dos horas de Punta Cana por carretera. Durante años fue un secreto bien guardado: playas casi vírgenes, montañas verdes que bajan al mar y muy poco turismo. Eso está cambiando rápido.</p>
+<h2>Qué ver</h2>
+<ul><li><strong>Playa Esmeralda:</strong> arena clara y agua verde esmeralda, con las montañas de fondo.</li><li><strong>Montaña Redonda:</strong> un mirador con columpios y vistas a la bahía y a la Laguna Redonda.</li><li><strong>Laguna Redonda:</strong> manglares y paseos en bote.</li></ul>
+${pic('miches-montana','El camino a Montaña Redonda, con la bahía al fondo. Foto: Seibano17, CC BY-SA 4.0, Wikimedia Commons.')}
+
+<h2>Los hoteles que lo cambiaron todo</h2>
+<p>En los últimos años abrieron el Zemi Miches, de Curio Collection by Hilton, con una inversión de US$225 millones, y los hoteles Dreams y Secrets Playa Esmeralda. En FITUR 2026, Meliá y Grupo Puntacana firmaron el futuro Paradisus Miches, y se anunciaron US$500 millones más en nuevos resorts de lujo.</p>
+${chart({title:"Inversiones hoteleras anunciadas o realizadas en Miches",items:[["Nuevos resorts (FITUR 2026)",500,"US$500 M",1],["Zemi Miches by Hilton",225,"US$225 M"]],note:"Fuentes: Hosteltur; Presidencia de la República."})}
+<p>A largo plazo, el plan de desarrollo de Miches contempla 3.756 habitaciones hoteleras.</p>
+<h2>¿Comprar ahora?</h2>
+<p><strong>A favor:</strong> precios de entrada más bajos que en Punta Cana y un destino que está creciendo con capital de cadenas internacionales.</p>
+<p><strong>A tener en cuenta:</strong> los servicios todavía se están desarrollando y la reventa es menos líquida que en zonas consolidadas. Es una inversión para quien piensa a medio y largo plazo.</p>
+${key([["Ubicación","El Seibo, costa noreste"],["Zemi Miches (Hilton)","US$225 millones"],["Nuevos resorts anunciados en FITUR 2026","US$500 millones"],["Habitaciones previstas a largo plazo","3.756"]])}
+
+${cta("¿Te interesa Miches?","Te aviso cuando salgan proyectos nuevos que valgan la pena.")}`,
+src:"Hosteltur (FITUR 2026); Presidencia de la República; Diario Libre; Revista Mercado."},
+
+{slug:"economia-2026-2027",cat:"Economía y política",date:"8 feb 2027",sched:1,scene:"city",pal:"dusk",alt:"skyline de Santo Domingo al atardecer frente al mar",
+label:"ECONOMÍA Y POLÍTICA",gTitle:"La economía dominicana en 2026 y 2027",fig:"Crecimiento previsto para 2027: entre 4,0% y 4,5%",
+title:"La economía dominicana en 2026 y 2027: por qué RD sigue atrayendo inversionistas",dek:"Tras un 2025 más lento, la economía volvió a acelerar. Estos son los datos oficiales y lo que significan para quien compra en dólares.",read:4,
+body:()=>`
+<p>En 2025 la economía dominicana creció un 2,1%, por debajo de su ritmo habitual. Para 2026 el Banco Central proyectaba volver a un crecimiento cercano al 4%, y los datos del año lo han confirmado: en junio la actividad creció un 6,4% interanual, el mayor ritmo desde abril de 2024.</p>
+${chart({title:"Crecimiento del PIB real (%)",items:[["2024",5.0,"5,0%"],["2025",2.1,"2,1%"],["2026 (estimado)",4.6,"4,6%",1],["2027 (proyección)",4.25,"4,0 a 4,5%"]],note:"Fuentes: Banco Central de la República Dominicana; estimación de cierre 2026 de Vittorio Corbo. 2027: rango del Banco Central, se dibuja el punto medio."})}
+<h2>Líder de la región</h2>
+<p>El Banco Mundial, en su informe de octubre de 2026, prevé un crecimiento del 4,7% para el país, el más alto de América Latina junto con Paraguay. El expresidente del Banco Central de Chile, Vittorio Corbo, estima un 4,6% al cierre de 2026 y coloca a RD como la economía de mayor crecimiento de la región.</p>
+<h2>Inflación bajo control</h2>
+<p>La inflación se mantiene dentro del rango meta del Banco Central, del 4% con un punto de tolerancia hacia arriba o hacia abajo. Para quien invierte, eso significa costos más predecibles.</p>
+
+<h2>Capital extranjero en máximos</h2>
+<p>En 2025 el país atrajo US$5.032 millones en inversión extranjera directa, el cuarto récord seguido. La energía y el turismo concentran buena parte de ese capital, y detrás llegan nuevas carreteras, hoteles y empleos.</p>
+<h2>Qué vigilar</h2>
+<p>Los propios organismos señalan riesgos: los precios de la energía, el comercio internacional y las condiciones de financiamiento. Las proyecciones no son garantías, por eso cualquier compra debe partir de un análisis serio de la ubicación.</p>
+${key([["PIB 2025","2,1%"],["Crecimiento en junio 2026","6,4% interanual"],["Previsión Banco Mundial 2026","4,7%"],["Proyección Banco Central 2027","4,0% a 4,5%"],["Meta de inflación","4% ± 1"]])}
+${pic('boutique-capcana','Render de un nuevo proyecto boutique en Cap Cana.')}
+${cta("¿Quieres invertir con datos y no solo con fotos bonitas?","Hablemos de qué zona y qué tipo de propiedad tienen sentido para ti.")}`,
+src:"Banco Central de la República Dominicana; Ministerio de Hacienda, Panorama macroeconómico 2026 a 2030; Banco Mundial; CEPAL; Presidencia de la República; Infobae; Diario Libre."},
+
+
+{slug:"cap-cana-guia",cat:"Mercado inmobiliario",date:"15 feb 2027",sched:1,scene:"marina",pal:"noon",alt:"marina de Cap Cana con edificios frente al agua",
+label:"MERCADO INMOBILIARIO",gTitle:"Cap Cana",fig:"Más de 9.700 habitaciones en operación y 9.000 en construcción",
+title:"Cap Cana: guía para vivir e invertir en la ciudad destino más exclusiva del país",dek:"Marina, golf, playa y un plan maestro de casi 25 años. Te explico por qué Cap Cana es el segmento de lujo del mercado y qué tener en cuenta antes de comprar.",read:5,
+body:()=>`
+<p>Cap Cana está en el extremo este de República Dominicana, a pocos minutos del Aeropuerto Internacional de Punta Cana. Nació hace casi 25 años con un plan maestro: una ciudad destino privada, con infraestructura propia, seguridad, áreas verdes y servicios, pensada desde el principio para el turismo de lujo y la vida residencial.</p>
+<h2>Qué la hace distinta</h2>
+<ul><li><strong>Marina Cap Cana:</strong> una marina interior con más de 150 muelles y acceso a uno de los mejores bancos de pesca del Caribe, famosa por la pesca deportiva del marlín azul.</li><li><strong>Punta Espada Golf Club:</strong> diseñado por Jack Nicklaus y clasificado entre los mejores campos del Caribe y México. Ocho de sus 18 hoyos tienen vista al mar.</li><li><strong>Playa Juanillo:</strong> arena blanca y agua cristalina, con clubes de playa.</li><li><strong>Vida diaria:</strong> colegio internacional, centro ecuestre, restaurantes, deportes y eventos durante todo el año.</li></ul>
+${pic('rezydencje-capcana','Render de un proyecto residencial en Cap Cana.')}
+<h2>Las cifras de su crecimiento</h2>
+<p>Según su presidente del Consejo, Fernando Hazoury, Cap Cana tiene más de 9.700 habitaciones en operación y más de 9.000 en construcción. La inversión de terceros supera los US$3.000 millones, y la propia Cap Cana ha invertido más de US$1.700 millones en infraestructura.</p>
+${chart({title:"Habitaciones en Cap Cana (hoteleras y residenciales)",items:[["En operación",9700,"más de 9.700",1],["En construcción",9000,"más de 9.000"]],note:"Fuente: Revista Mercado, declaraciones de Fernando Hazoury, 2026."})}
+<p>Uno de los proyectos más grandes en marcha es Juanillo Village, anunciado en FITUR 2024: 22 lotes frente a la playa de Juanillo para hoteles boutique, condohoteles, apartamentos, comercios y clubes de playa, con unas 1.000 unidades y una inversión de más de US$500 millones.</p>
+<h2>Qué se puede comprar</h2>
+<ul><li><strong>Apartamentos</strong> en condominios cerca de Juanillo, la marina o los campos de golf, muchos pensados para alquiler vacacional.</li><li><strong>Villas</strong> junto al golf o en zonas residenciales, para segunda residencia o vivir todo el año.</li><li><strong>Solares</strong> para construir tu propia casa dentro del plan maestro.</li></ul>
+<h2>Lo que debes tener en cuenta</h2>
+<p>Cap Cana es el segmento de lujo: los precios por metro cuadrado y las cuotas de mantenimiento son más altos que en Bávaro. A cambio, ofrece orden, seguridad y un entorno que mantiene su valor. Antes de comprar, revisa si el proyecto tiene CONFOTUR, qué incluye la cuota de mantenimiento y cómo se mueve la reventa en esa zona concreta.</p>
+${key([["Ubicación","Extremo este, junto al Aeropuerto de Punta Cana"],["Habitaciones en operación","más de 9.700"],["En construcción","más de 9.000"],["Golf","Punta Espada (Jack Nicklaus)"],["Juanillo Village","unas 1.000 unidades, más de US$500 millones"]])}
+${cta("¿Te interesa Cap Cana?","Te envío los proyectos que más me gustan hoy, con precios y fechas de entrega.")}`,
+src:"Revista Mercado; El Caribe; elDinero; El Nuevo Diario."},
+
+{slug:"un-dia-en-cap-cana",cat:"Lugares para visitar",date:"22 feb 2027",sched:1,scene:"beach",pal:"lagoon",alt:"playa de arena blanca con palmeras en Cap Cana",
+label:"LUGARES PARA VISITAR",gTitle:"Un día en Cap Cana",fig:"Playa Juanillo, marina y golf de Jack Nicklaus",
+title:"Un día en Cap Cana: Juanillo, la marina y Punta Espada",dek:"Aunque no vayas a comprar, Cap Cana merece una visita. Estos son los planes que recomiendo a mis clientes cuando vienen a conocer la zona.",read:4,
+body:()=>`
+<p>Cuando mis clientes vienen a ver propiedades en Cap Cana, siempre les digo que se reserven un día solo para disfrutarla. Es la mejor forma de entender cómo sería vivir aquí.</p>
+<h2>Mañana: Playa Juanillo</h2>
+<p>Juanillo es una de las playas más bonitas de la costa Este: arena blanca, cocoteros y agua cristalina. Es perfecta para paddleboard, kayak o snorkel, y tiene clubes de playa donde pasar la mañana con calma. Toda esta costa forma parte del Santuario Marino Arrecifes del Sureste, un área marina protegida.</p>
+<h2>Mediodía: la Marina</h2>
+<p>La Marina Cap Cana es el corazón social de la zona: restaurantes frente al agua, paseos y salidas en catamarán. Si te gusta la pesca deportiva, desde aquí salen los barcos que han batido récords de captura y liberación del marlín azul en el Atlántico.</p>
+<h2>Tarde: golf o naturaleza</h2>
+<ul><li><strong>Punta Espada:</strong> el campo de Jack Nicklaus, con ocho hoyos frente al mar Caribe. Aunque no juegues, la vista merece la pena.</li><li><strong>Scape Park:</strong> aventura y naturaleza, con el cenote Hoyo Azul como gran atracción.</li><li><strong>Centro ecuestre:</strong> para paseos a caballo y clases.</li></ul>
+<h2>Eventos durante el año</h2>
+<p>Cap Cana tiene una agenda deportiva muy activa: el Ironman 70.3 Cap Cana, torneos de golf, campeonatos de pesca, polo y pádel. Si coincides con alguno, el ambiente es especial.</p>
+<h2>Mis consejos</h2>
+<ul><li>El acceso a Cap Cana es controlado: lleva tu documento de identidad.</li><li>Reserva con antelación los clubes de playa en temporada alta.</li><li>Ven por la tarde a la marina para ver el atardecer.</li></ul>
+${key([["Playa","Juanillo"],["Golf","Punta Espada, Jack Nicklaus"],["Marina","más de 150 muelles"],["Naturaleza","Scape Park y Hoyo Azul"]])}
+${cta("¿Vienes a conocer Cap Cana?","Organizo visitas a proyectos para que veas la zona con calma.")}`,
+src:"El Nuevo Diario; El Caribe; Revista Mercado; elDinero."},
+
+{slug:"puntacana-resort-historia",cat:"Lugares para visitar",date:"1 mar 2027",sched:1,scene:"beach",pal:"noon",alt:"costa de Punta Cana con playa y palmeras",
+label:"LUGARES PARA VISITAR",gTitle:"Puntacana Resort",fig:"Desde 1969",
+title:"Puntacana Resort: la historia del lugar que dio nombre al destino",dek:"Todo empezó en 1969 con selva, una playa y una idea. Así nació el Punta Cana que hoy recibe a la mayoría de los turistas que llegan al país.",read:4,
+body:()=>`
+<p>Hoy Punta Cana es la marca turística dominicana más conocida del mundo. Pero en 1969, cuando el empresario dominicano Frank Rainieri y el abogado neoyorquino Theodore Kheel compraron tierras en el extremo este de la isla, la zona se llamaba Yauya o Punta Borrachón y era casi todo selva y playa.</p>
+<h2>De diez cabañas a un destino</h2>
+<p>El primer proyecto fue muy pequeño: un club de playa con cabañas para unos 40 huéspedes, inaugurado a principios de los años setenta. Después llegaron una escuela para la comunidad, el Club Med en 1980 y, sobre todo, el Aeropuerto Internacional de Punta Cana en 1984, con un primer vuelo desde San Juan, Puerto Rico.</p>
+${key([["1969","compra de las tierras"],["1971","primer club de playa"],["1984","abre el Aeropuerto Internacional de Punta Cana"],["1997","Julio Iglesias y Oscar de la Renta se unen como socios"],["2021","Frank Elías Rainieri asume la presidencia del grupo"]])}
+<p>Ese aeropuerto privado lo cambió todo. Hoy Punta Cana recibe alrededor del 60% de los turistas que llegan al país por vía aérea.</p>
+<h2>Puntacana Resort & Club hoy</h2>
+<p>El resort ocupa más de 15.000 acres e incluye el hotel Tortuga Bay, el único con cinco diamantes AAA en el país, The Westin Puntacana y Four Points by Sheraton Puntacana Village, además de campos de golf, marina y zonas residenciales.</p>
+<p>El Grupo Puntacana sigue creciendo fuera de su casa: participa en el desarrollo de Cabo Rojo, en Pedernales, y en el futuro Paradisus Miches junto a Meliá.</p>
+<h2>Por qué importa para quien invierte</h2>
+<p>La historia de Puntacana demuestra algo que veo cada día: donde hay infraestructura y una visión de largo plazo, el valor se mantiene. Comprar cerca del aeropuerto y de comunidades consolidadas sigue siendo una de las decisiones más seguras en la zona Este.</p>
+${cta("¿Quieres conocer la zona de Puntacana?","Te muestro las opciones que hay hoy dentro y alrededor del resort.")}`,
+src:"Wikipedia (Frank Rainieri; Puntacana Resort and Club); puntacana.com; Grupo Puntacana; Revista Mercado; inmobiliario.do."},
+
+{slug:"vivir-en-puntacana-resort",cat:"Mercado inmobiliario",date:"8 mar 2027",sched:1,scene:"hills",pal:"noon",alt:"campo de golf Corales frente al mar",
+label:"MERCADO INMOBILIARIO",gTitle:"Vivir en Puntacana Resort & Club",fig:"Corales: sede del PGA TOUR",
+title:"Vivir en Puntacana Resort & Club: golf, mar y comunidad",dek:"Una de las comunidades residenciales más consolidadas del Caribe. Qué ofrece y para quién tiene sentido comprar aquí.",read:4,
+body:()=>`
+<p>Puntacana Resort & Club no es solo un hotel: es una comunidad residencial con más de cinco décadas de historia, junto al Aeropuerto Internacional de Punta Cana. Muchas familias viven aquí todo el año y otras la eligen como segunda residencia.</p>
+<h2>Golf de nivel mundial</h2>
+<p>El gran emblema es Corales, diseñado por Tom Fazio y abierto en 2010, con hoyos sobre los acantilados frente al mar. Es la sede del Corales Puntacana Championship del PGA TOUR, que en 2026 se jugó en julio con una bolsa de US$4 millones. La próxima edición está prevista del 15 al 18 de julio de 2027.</p>
+${key([["Campo","Corales, diseño de Tom Fazio"],["Par","72"],["Longitud","7.670 yardas"],["Bolsa 2026","US$4 millones"],["Próximo torneo","15 al 18 de julio de 2027"]])}
+<p>El resort tiene además el campo La Cana, diseñado por P.B. Dye.</p>
+<h2>Hoteles, playa y servicios</h2>
+<p>Dentro del resort están Tortuga Bay, The Westin Puntacana y Four Points by Sheraton Puntacana Village. En Puntacana Village encuentras restaurantes, tiendas y servicios a pocos minutos de casa y del aeropuerto.</p>
+${pic('villa-tuluminati','Render de villas en Punta Cana, cerca de la playa.')}
+<h2>¿Para quién tiene sentido?</h2>
+<ul><li>Familias que quieren vivir todo el año en un entorno seguro y consolidado.</li><li>Golfistas y amantes del mar.</li><li>Quien busca una segunda residencia de alto nivel, a minutos del aeropuerto.</li></ul>
+<h2>Lo que debes tener en cuenta</h2>
+<p>Como en Cap Cana, los precios y las cuotas de mantenimiento están en la parte alta del mercado. Conviene comparar ambas comunidades, que son vecinas, según tu estilo de vida y tu presupuesto. Y antes de decidir, verifica siempre los reglamentos de la comunidad y qué servicios incluye la cuota.</p>
+${cta("¿Cap Cana o Puntacana Resort?","Te ayudo a comparar las dos zonas con propiedades reales.")}`,
+src:"PGA TOUR; puntacana.com; Grupo Puntacana; Golf Magic; Country Life."},
+/* ===== Publicaciones de LinkedIn ===== */
+{slug:"94-por-ciento-quiere-volver",li:1,lang:"PL",cat:"Mercado inmobiliario",date:"18 dic 2026",scene:"balcony",pal:"coral",alt:"balcón con tumbona frente al mar",label:"MERCADO",gTitle:"El 94% de los turistas quiere volver",fig:"35% EE. UU. · 18% Canadá",
+title:"El 94% de los turistas quiere volver a República Dominicana",dek:"Quiénes son los visitantes y por qué es una buena noticia para el propietario de un apartamento en alquiler.",read:2,
+body:()=>`
+<p>El 94% de los turistas que visitaron República Dominicana en 2026 dice que quiere volver. Así lo muestra la encuesta del Ministerio de Turismo, publicada junto con los datos de noviembre.</p>
+<p>¿Quiénes son estos visitantes? El 35% son estadounidenses y el 18% canadienses, seguidos de Colombia (8%) y Argentina (7%). Los europeos prefieren venir en invierno: en enero de 2026 representaron el 14,1% de los turistas extranjeros, y las llegadas desde Europa crecieron un 12% interanual.</p>
+${chart({title:"Origen de los visitantes",items:[["Estados Unidos",35,"35%",1],["Canadá",18,"18%"],["Colombia",8,"8%"],["Argentina",7,"7%"]],note:"Fuente: Ministerio de Turismo RD."})}
+<p>Para el dueño de un apartamento en alquiler es una muy buena noticia. Estadounidenses y canadienses llegan prácticamente todo el año, y los europeos suman la temporada de invierno. Los huéspedes que vuelven suelen reservar directamente, se quedan más tiempo y recomiendan el lugar a sus amigos.</p>
+<p>Por eso, cuando elijo una propiedad para alquilar, no miro solo el precio, también quién va a vivir en ella.</p>
+${cta("¿Tienes preguntas sobre el alquiler a corto plazo?","En Bávaro, Punta Cana o Bayahíbe, Dominicus. Escríbeme.")}`,
+src:"Ministerio de Turismo RD, Banco Central RD, elDinero."},
+
+{slug:"cabo-rojo-pedernales",li:1,lang:"EN",cat:"Lugares para visitar",date:"18 dic 2026",scene:"cliffs",pal:"noon",alt:"acantilados rojizos sobre una playa de arena blanca y agua turquesa",label:"NUEVOS DESTINOS",gTitle:"Cabo Rojo, Pedernales",fig:"Unos US$3.000 millones de inversión prevista",
+title:"Cabo Rojo, Pedernales: un destino nuevo construido desde cero",dek:"Mientras todas las miradas están en la costa Este, el gobierno desarrolla un polo turístico completamente nuevo en el suroeste.",read:3,
+body:()=>`
+<p>En República Dominicana se está construyendo un destino desde cero: Cabo Rojo, en Pedernales. Mientras la mayor parte de la atención se la lleva la costa Este, el gobierno desarrolla un polo turístico nuevo en el suroeste, cerca de Bahía de las Águilas.</p>
+<p>El objetivo oficial es abrir el Aeropuerto Internacional de Cabo Rojo, en Oviedo, en febrero de 2027. La fecha ya se ha movido varias veces, así que lo veo como un plan, no como una promesa.</p>
+<p>La primera fase incluye tres hoteles frente al mar, un Iberostar más Secrets y Dreams de Hyatt, con unas 1.600 habitaciones. El plan maestro prevé unas 12.000 habitaciones en la próxima década, y la inversión total se estima en unos US$3.000 millones. El puerto de cruceros recibe barcos desde enero de 2024.</p>
+${chart({title:"Habitaciones hoteleras en Cabo Rojo",items:[["Primera fase",1600,"1.600"],["Plan maestro (10 años)",12000,"12.000",1]]})}
+<p>Desde 2026 el proyecto se gestiona junto con el Consorcio Cabo Rojo, liderado por Grupo Puntacana, el mismo grupo que construyó el destino Punta Cana, junto a AFI Reservas y AFI Popular.</p>
+<h2>¿Qué significa para los inversionistas?</h2>
+<p>Muestra cómo planea seguir creciendo el país: nuevos aeropuertos, nuevos destinos y capital privado que sigue a la infraestructura pública. Cabo Rojo es una historia en etapa temprana y de largo plazo. Si buscas un mercado que ya funciona hoy, con aeropuertos internacionales, demanda todo el año y un mercado de alquiler consolidado, Bávaro, Punta Cana y Bayahíbe, Dominicus siguen siendo las opciones probadas.</p>
+<p>Los grandes proyectos públicos suelen cambiar sus plazos, así que vale la pena seguir las actualizaciones oficiales antes de decidir en base a ellos.</p>
+${cta("¿Quieres saber más?","Escríbeme y lo hablamos.")}`,
+src:"Publicación original en inglés en LinkedIn."},
+
+{slug:"bayahibe-ocupacion",li:1,lang:"PL",cat:"Mercado inmobiliario",date:"16 dic 2026",scene:"shallows",pal:"lagoon",alt:"aguas cristalinas con estrellas de mar",label:"MERCADO",gTitle:"Bayahíbe, Dominicus: hoteles llenos",fig:"92% de ocupación media de enero a mayo",
+title:"Bayahíbe, Dominicus y La Romana: donde los hoteles están más llenos",dek:"La zona con mayor ocupación hotelera del país no es la que la mayoría imagina.",read:2,
+body:()=>`
+<p>¿Dónde están más llenos los hoteles en República Dominicana? En Bayahíbe, Dominicus y La Romana.</p>
+<p>De enero a mayo de 2026, la ocupación media de los hoteles de Bayahíbe fue del 92%, la más alta de todo el país. Según el Banco Central, en el primer semestre la zona de La Romana y Bayahíbe tuvo un 88,6%, y Bávaro y Punta Cana quedaron muy cerca, con un 88,2%.</p>
+${chart({title:"Ocupación hotelera, primer semestre de 2026",items:[["La Romana y Bayahíbe",88.6,"88,6%",1],["Bávaro y Punta Cana",88.2,"88,2%"]],note:"Fuente: Banco Central RD."})}
+<p>Cada vez más viajeros eligen también el Aeropuerto Internacional de La Romana. En el primer semestre atendió a 518.288 pasajeros internacionales, un 14,5% más que un año antes.</p>
+<p>Bayahíbe, Dominicus es el lado más tranquilo e íntimo de la costa Este: agua turquesa, un parque nacional y la isla Saona justo al lado. Cada vez más clientes me preguntan por esta zona, porque buscan un lugar lejos del tráfico, pero con una demanda de alquiler igual de fuerte.</p>
+${pic('carretera-dominicus','Recorriendo Dominicus, Bayahíbe.')}
+${cta("¿Quieres saber más sobre invertir en Bayahíbe, Dominicus?","Escríbeme.")}`,
+src:"Banco Central RD, Ministerio de Turismo RD, Dominican Today, El Caribe, Revista Mercado."},
+
+{slug:"aeropuerto-punta-cana-skytrax",li:1,lang:"PL",cat:"Mercado inmobiliario",date:"15 dic 2026",scene:"plane",pal:"noon",alt:"avión despegando sobre la costa",label:"MERCADO",gTitle:"El mejor aeropuerto de la región",fig:"6.378.931 pasajeros internacionales en el 1er semestre",
+title:"Punta Cana, el mejor aeropuerto de Centroamérica y el Caribe en 2026",dek:"Así lo decidieron los pasajeros en los Skytrax World Airport Awards 2026. Y las cifras lo respaldan.",read:2,
+body:()=>`
+<p>¿El mejor aeropuerto de Centroamérica y el Caribe en 2026? Punta Cana. Así lo decidieron los pasajeros en el ranking Skytrax World Airport Awards 2026.</p>
+<p>Detrás del premio están los números. En el primer semestre de 2026, el aeropuerto de Punta Cana atendió 6.378.931 llegadas y salidas internacionales, un 19,3% más que un año antes. Ningún otro aeropuerto del país sumó tantos pasajeros nuevos.</p>
+${key([["Premio","Skytrax World Airport Awards 2026"],["Pasajeros internacionales, 1er semestre","6.378.931"],["Crecimiento","+19,3%"]])}
+<p>Al elegir una ubicación, para mí es uno de los indicadores más importantes. Las buenas conexiones aéreas te facilitan llegar a ti y a tus huéspedes y, en el futuro, también al comprador cuando quieras vender. Bávaro y Punta Cana están cerca de este aeropuerto, y Bayahíbe, Dominicus tiene además a mano el Aeropuerto Internacional de La Romana.</p>
+${cta("¿Te preguntas qué ubicación es la mejor para ti?","Agenda una breve conversación inicial conmigo.")}`,
+src:"Skytrax, Diario Libre, Bloomberg Línea, El Caribe, Revista Mercado."},
+
+{slug:"11-millones-visitantes",li:1,lang:"PL",cat:"Mercado inmobiliario",date:"14 dic 2026",scene:"beach",pal:"turq",alt:"playa con palmeras al atardecer",label:"MERCADO",gTitle:"11.093.248 visitantes",fig:"Nuevo récord histórico",
+title:"11.093.248 visitantes: República Dominicana bate su récord",dek:"De enero a noviembre de 2026, y todavía faltaba diciembre, el pico de la temporada.",read:2,
+body:()=>`
+<p>11.093.248. Esa es la cantidad de visitantes que recibió República Dominicana de enero a noviembre de 2026. Es un nuevo récord en la historia del país, y todavía faltaba diciembre, el pico de la temporada.</p>
+<p>Solo noviembre trajo 1.049.772 visitantes, un 4,9% más que un año antes. El Ministerio de Turismo prevé cerrar el año con 12,5 millones.</p>
+<p>¿Por qué es importante para un inversionista? Cada turista es alguien que busca alojamiento, restaurantes y excursiones. La mayor parte de este movimiento llega a la costa Este, a Bávaro, Punta Cana y Bayahíbe, Dominicus. Ahí la demanda de alquiler crece junto con el número de llegadas.</p>
+<p>Lo veo a diario en mis conversaciones con propietarios de apartamentos y administradores de alquiler. La temporada 2026 y 2027 se anuncia muy fuerte.</p>
+${cta("¿Quieres ver la rentabilidad del alquiler en estas zonas?","Escríbeme.")}`,
+src:"Ministerio de Turismo RD, diciembre 2026."},
+
+{slug:"nuevas-carreteras-bavaro",li:1,lang:"EN",cat:"Economía y política",date:"10 dic 2026",scene:"road",pal:"noon",alt:"carretera entre palmeras hacia el horizonte",label:"INFRAESTRUCTURA",gTitle:"Nuevas carreteras en Bávaro y Punta Cana",fig:"Hasta 1 hora menos de Higüey a Bávaro",
+title:"Nuevas carreteras, distancias más cortas: así cambia la infraestructura en Bávaro y Punta Cana",dek:"La circunvalación Verón Bávaro ya está abierta y vienen más obras.",read:2,
+body:()=>`
+<p>La circunvalación Verón Bávaro ya está abierta. Son 9,26 km de carretera nueva, construidos con una inversión de RD$499 millones, y ahorran hasta una hora en el trayecto de Higüey a Bávaro.</p>
+${key([["Circunvalación Verón Bávaro","9,26 km"],["Inversión","RD$499 millones"],["Ahorro de tiempo Higüey a Bávaro","hasta 1 hora"],["Inversión de MITUR en La Altagracia","más de RD$1.600 millones"]])}
+<p>Y vienen más. Empezó la construcción del bulevar de La Otra Banda, que conectará con la Autovía del Coral, dejará esta zona en crecimiento a unos 8 minutos del Aeropuerto Internacional de Punta Cana y descongestionará el Boulevard Turístico del Este.</p>
+<p>El Ministerio de Turismo también ha invertido más de RD$1.600 millones en obras en la provincia La Altagracia, con más proyectos previstos para Bávaro y Punta Cana.</p>
+<h2>¿Qué significa para los inversionistas?</h2>
+<p>Un mejor acceso eleva el valor de zonas completas, no solo de primera línea de playa. Lugares que ayer parecían demasiado lejos hoy resultan prácticos. Entre las zonas que los inversionistas siguen de cerca están Bávaro, Punta Cana y Macao.</p>
+${cta("¿Planeas una compra?","Hablemos en una llamada corta.")}`,
+src:"Publicación original en inglés en LinkedIn."},
+
+{slug:"uno-de-cada-tres-apartamento",li:1,lang:"PL",cat:"Mercado inmobiliario",date:"10 dic 2026",scene:"balcony",pal:"mint",alt:"terraza de apartamento con vista al mar",label:"MERCADO",gTitle:"Uno de cada tres turistas elige apartamento",fig:"34% durmió en alquiler a corto plazo en 2025",
+title:"Uno de cada tres turistas en RD elige apartamento en lugar de hotel",dek:"El alquiler a corto plazo crece y el mercado madura también en lo legal.",read:2,
+body:()=>`
+<p>Uno de cada tres turistas en República Dominicana elige un apartamento en vez de un hotel. En 2025, el 34% de los turistas extranjeros se alojó en alquiler a corto plazo, un 17,6% más de huéspedes que el año anterior.</p>
+<p>El mercado también madura en lo legal. En 2026 el Ministerio de Turismo preparó un proyecto de registro de estas propiedades. Tras las observaciones del sector lo retiró, para mejorar las normas junto con propietarios y plataformas. La regulación sigue en conversación, así que conviene seguir los cambios.</p>
+<h2>¿Qué significa para el inversionista?</h2>
+<p>Un apartamento para alquiler a corto plazo puede ser una buena fuente de ingresos, sobre todo en Bávaro, Punta Cana y Bayahíbe, Dominicus. La ubicación es clave, pero también cuentan las amenidades del condominio y una buena gestión.</p>
+${cta("¿Tienes preguntas sobre el alquiler?","Escríbeme.")}`,
+src:"Publicación original en polaco en LinkedIn."},
+
+{slug:"record-inversion-extranjera",li:1,lang:"PL",cat:"Economía y política",date:"9 dic 2026",scene:"bars",pal:"gold",alt:"edificios que crecen como un gráfico frente al mar",label:"ECONOMÍA",gTitle:"Récord de inversión extranjera",fig:"US$5.032 millones en 2025",
+title:"Capital récord llega a República Dominicana",dek:"La inversión extranjera directa marca su cuarto récord seguido.",read:2,
+body:()=>`
+<p>En 2025 República Dominicana atrajo US$5.032 millones en inversión extranjera directa. Es el cuarto récord consecutivo, y en cinco años el flujo de inversión casi se ha duplicado.</p>
+<p>2026 también pinta bien. De enero a septiembre llegaron al país US$4.525 millones, un 3,7% más que un año antes. El Banco Central espera cerrar el año con más de US$5.300 millones.</p>
+${chart({title:"Inversión extranjera directa (millones de US$)",items:[["2025",5032,"5.032"],["2026, ene a sep",4525,"4.525"],["2026, previsión",5300,"más de 5.300",1]],note:"Fuente: Banco Central RD."})}
+<p>La mayor parte del capital va a energía y turismo, que en el primer semestre concentraron casi la mitad de toda la inversión.</p>
+<h2>¿Qué significa para el inversionista?</h2>
+<p>Donde llega mucho dinero se construyen hoteles, carreteras y empleos, y detrás crece la demanda de viviendas y de alquiler. Se ve claramente en Bávaro, Punta Cana y Bayahíbe, Dominicus.</p>
+${cta("¿Quieres saber dónde invertir hoy tu capital?","Agenda una breve conversación inicial conmigo.")}`,
+src:"Publicación original en polaco en LinkedIn."},
+
+{slug:"jubilarse-en-rd",li:1,lang:"PL",cat:"Inversión y leyes",date:"8 dic 2026",scene:"hammock",pal:"rose",alt:"hamaca entre palmeras al atardecer",label:"INVERSIÓN Y LEYES",gTitle:"Jubilarse en República Dominicana",fig:"Ley 171-07: desde US$1.500 al mes de pensión",
+title:"Jubilarse en República Dominicana: ¿sueño o plan realista?",dek:"Cada vez más europeos y norteamericanos planean su jubilación en el Caribe. La ley dominicana tiene soluciones concretas.",read:2,
+body:()=>`
+<p>Cada vez más personas de Europa y Norteamérica planean pasar su jubilación en el Caribe, y República Dominicana tiene soluciones legales concretas para ellas.</p>
+<p>La Ley 171-07 permite a los jubilados extranjeros obtener la residencia permanente y beneficiarse de incentivos fiscales. El requisito es una pensión de al menos US$1.500 al mes o un ingreso privado de al menos US$2.000 al mes.</p>
+${key([["Ley","171-07"],["Pensión mínima","US$1.500 al mes"],["Ingreso privado mínimo (rentista)","US$2.000 al mes"]])}
+<p>La ley prevé además, entre otras cosas, la exención de aranceles para el ajuar del hogar y los efectos personales, para jubilados de cualquier país.</p>
+<p>No por casualidad Forbes incluyó a República Dominicana entre los mejores lugares para jubilarse en 2025, mencionando entre otros Punta Cana y Las Terrenas.</p>
+<h2>¿Qué significa para el inversionista?</h2>
+<p>Crece la demanda de alquiler a largo plazo en lugares tranquilos y bien conectados, especialmente en Bávaro, Punta Cana, Bayahíbe, Dominicus y Las Terrenas, Samaná.</p>
+<p>Los requisitos y procedimientos pueden cambiar, así que antes de decidir conviene hablar con un abogado de migración.</p>
+<p>Vivo en República Dominicana desde 2011 y cada día veo cómo cambia este país.</p>
+${cta("¿Tienes preguntas?","Escríbeme.")}`,
+src:"Publicación original en polaco en LinkedIn."},
+
+{slug:"mito-residencia-automatica",li:1,lang:"EN",cat:"Inversión y leyes",date:"5 dic 2026",scene:"villa" in scenes?"villa":"resort",pal:"coral",alt:"edificio residencial con piscina",label:"INVERSIÓN Y LEYES",gTitle:"¿Comprar da residencia automática?",fig:"Mito. Inversión mínima de US$200.000",
+title:"Mito o realidad: ¿comprar una propiedad en RD da residencia automática?",dek:"Es uno de los malentendidos más comunes entre los compradores internacionales.",read:2,
+body:()=>`
+<p>Es un mito, y uno de los malentendidos más comunes que escucho entre los compradores internacionales.</p>
+<p>Los extranjeros pueden comprar propiedades libremente, pero un título de propiedad, por sí solo, no da ningún estatus migratorio.</p>
+<p>La residencia por inversión es un proceso aparte. Requiere una inversión mínima de US$200.000 (Decreto 631-11), certificada como inversión extranjera, además de un visado de residencia y una solicitud ante la Dirección General de Migración (DGM).</p>
+<p>Los jubilados también pueden calificar, con una pensión extranjera de al menos US$1.500 al mes (Ley 171-07).</p>
+${key([["¿Comprar da residencia?","No, por sí solo"],["Residencia por inversión","desde US$200.000 (Decreto 631-11)"],["Jubilados","pensión desde US$1.500 al mes (Ley 171-07)"]])}
+<h2>¿Qué significa para los inversionistas?</h2>
+<p>Una propiedad bien elegida puede formar parte de tu plan de residencia, pero solo si se estructura correctamente desde el primer día. Zonas que los inversionistas suelen mirar son Bávaro, Punta Cana, Bayahíbe, Dominicus, Cabarete y Las Terrenas.</p>
+<p>Las reglas y tasas cambian, así que confirma siempre los requisitos actuales con un abogado de migración antes de comprar.</p>
+${cta("¿Quieres saber más?","Escríbeme.")}`,
+src:"Publicación original en inglés en LinkedIn."},
+
+{slug:"confotur-exencion",li:1,lang:"PL",cat:"Inversión y leyes",date:"4 dic 2026",scene:"island",pal:"lagoon",alt:"vista aérea de una isla con arrecife",label:"INVERSIÓN Y LEYES",gTitle:"CONFOTUR: la exención que conviene conocer",fig:"Unos US$6.000 de ahorro en una compra de US$200.000",
+title:"CONFOTUR, la exención fiscal que conviene conocer",dek:"Uno de los motivos principales por los que los inversionistas extranjeros eligen República Dominicana.",read:2,
+body:()=>`
+<p>La Ley 158-01, conocida como CONFOTUR, es uno de los motivos más importantes por los que los inversionistas extranjeros eligen República Dominicana.</p>
+<p>Si compras en un proyecto con clasificación CONFOTUR vigente, no pagas el impuesto de transferencia, que normalmente es el 3% del valor de la propiedad.</p>
+<p>Además, durante un período de hasta 15 años desde que termina la construcción del proyecto, estás exento del impuesto anual sobre la propiedad (IPI).</p>
+<p>Ejemplo: en una propiedad de US$200.000, solo la exención del impuesto de transferencia supone un ahorro de unos US$6.000 desde el inicio.</p>
+${chart({title:"Impuesto de transferencia en una compra de US$200.000",items:[["Sin CONFOTUR",6000,"US$6.000"],["Con CONFOTUR",60,"US$0",1]]})}
+<h2>¿Qué significa para el inversionista?</h2>
+<p>Menores costos de compra y mantenimiento y, a largo plazo, mejor rentabilidad del alquiler. Encontrarás muchos de estos proyectos en Bávaro, Punta Cana, Cabarete o Las Terrenas.</p>
+<p>Recuerda que no todos los proyectos tienen CONFOTUR. Antes de firmar, revisa siempre con tu abogado la resolución del proyecto.</p>
+${cta("Agenda una breve conversación inicial","Con gusto respondo tus preguntas.")}`,
+src:"Publicación original en polaco en LinkedIn."},
+
+{slug:"economia-crece-mas-rapido",li:1,lang:"PL",cat:"Economía y política",date:"3 dic 2026",scene:"city",pal:"night",alt:"skyline nocturno frente al mar",label:"ECONOMÍA",gTitle:"La economía que más crece en la región",fig:"4,7% previsto para 2026, Banco Mundial",
+title:"La economía dominicana crece más rápido que toda América Latina. Y no es casualidad",dek:"El último informe del Banco Mundial lo muestra con claridad.",read:2,
+body:()=>`
+<p>El último informe del Banco Mundial, de octubre de 2026, lo muestra con mucha claridad.</p>
+<p>Se espera que el PIB de República Dominicana crezca un 4,7% en 2026, junto con Paraguay el resultado más alto de la región. La media de América Latina y el Caribe es del 2,2%, así que RD crece más del doble de rápido.</p>
+${chart({title:"Crecimiento previsto del PIB en 2026",items:[["República Dominicana",4.7,"4,7%",1],["América Latina y el Caribe",2.2,"2,2%"]],note:"Fuente: Banco Mundial, octubre de 2026."})}
+<p>No es un salto puntual. De 1972 a 2022 la economía dominicana creció de media un 4,9% al año, la más rápida de América Latina.</p>
+<h2>¿Qué significa para el inversionista?</h2>
+<p>Una economía estable y en crecimiento significa una demanda constante de vivienda y alquiler. Detrás de la inversión extranjera llegan nuevas carreteras, aeropuertos y servicios. Además, el mercado inmobiliario se mueve en dólares.</p>
+<p>Las previsiones no son una garantía, por eso antes de comprar siempre conviene analizar bien la ubicación, sobre todo en Bávaro, Punta Cana y Bayahíbe, Dominicus.</p>
+${cta("¿Quieres saber más sobre el mercado?","Escríbeme.")}`,
+src:"Publicación original en polaco en LinkedIn."},
+
+{slug:"record-turistico-2025",li:1,lang:"PL",cat:"Mercado inmobiliario",date:"2 dic 2026",scene:"shallows",pal:"turq",alt:"aguas turquesas poco profundas desde arriba",label:"MERCADO",gTitle:"RD vuelve a batir récords turísticos",fig:"11.676.901 visitantes en 2025",
+title:"República Dominicana vuelve a batir récords turísticos: qué significa para el mercado inmobiliario",dek:"Algunas cifras que conviene conocer.",read:2,
+body:()=>`
+<p>Algunas cifras que conviene conocer:</p>
+<ul><li><strong>2025:</strong> 11.676.901 visitantes, el mejor resultado de la historia del país (Ministerio de Turismo).</li><li>Según ONU Turismo, República Dominicana es el segundo país más visitado de América Latina, justo después de México y por delante de Brasil.</li><li><strong>2026:</strong> de enero a septiembre llegaron más de 9,24 millones de personas, un 7,5% más que un año antes.</li><li>El aeropuerto de Punta Cana (PUJ) atendió en 2025 más de 11 millones de pasajeros, y en diciembre de 2025 batió un récord: 896 vuelos en una semana. Es la principal puerta turística del país: de enero a noviembre de 2025 recibió cerca del 62% de todas las llegadas.</li></ul>
+<h2>¿Qué significa para el inversionista?</h2>
+<ul><li>Una demanda estable de alquiler a corto plazo, sobre todo en Bávaro, Punta Cana y Bayahíbe, Dominicus.</li><li>Detrás del turismo llega la infraestructura: nuevas carreteras, comercio y servicios.</li><li>Un mercado en dólares, transparente y predecible.</li></ul>
+<p>Pero los números no lo son todo. Antes de comprar siempre conviene analizar la ubicación, la ocupación real y los costos de mantenimiento.</p>
+<p>Vivo en República Dominicana desde 2011 y cada día veo cómo cambia este país.</p>
+${cta("¿Tienes preguntas sobre el mercado?","Escríbeme.")}`,
+src:"Publicación original en polaco en LinkedIn."},
+
+{slug:"real-estate-mi-lifestyle",li:1,lang:"PL",cat:"Lifestyle",date:"28 nov 2026",scene:"hammock",pal:"gold",alt:"atardecer dorado en la playa con hamaca",label:"LIFESTYLE",gTitle:"El real estate no es solo mi trabajo",fig:"Es mi lifestyle",
+title:"El real estate no es solo mi trabajo… es mi lifestyle",dek:"Amo lo que hago. Cada día trae algo nuevo.",read:1,
+body:()=>`
+<p>Amo lo que hago. Cada día trae algo nuevo: gente nueva, historias nuevas, inversiones nuevas, negociaciones nuevas. En este trabajo de verdad no hay lugar para el aburrimiento.</p>
+<p>Cada operación es una experiencia más, nuevo conocimiento y una oportunidad para crecer. En este sector descubro constantemente nuevos aspectos del mercado y gano experiencia que me permite ser cada vez mejor en lo que hago.</p>
+<p>Y todo esto en República Dominicana, un país que he tenido la oportunidad de ver crecer y cambiar a lo largo de los años. Hoy vive uno de los mejores momentos de su desarrollo, sobre todo en el mercado inmobiliario.</p>
+<p>Me alegra poder ser parte de estos cambios, crecer junto con este mercado y hacer cada día lo que de verdad me gusta.</p>
+${cta("¿Hablamos?","Si estás pensando en tu lugar en el Caribe, escríbeme.")}`,
+src:"Publicación original en polaco en LinkedIn."}
+];
+A.forEach((a,i)=>a.id=i);
+const COV={"cap-cana-guia":"capcana-marina-wiki","un-dia-en-cap-cana":"capcana-playa","puntacana-resort-historia":"puntacana-costa","vivir-en-puntacana-resort":"corales-golf","ley-30-26": "reunion-abogados", "turismo-record": "bavaro-aerea", "saona-catalina-bayahibe": "bayahibe-barcas", "confotur-2027": "emerald-pool", "precios-punta-cana-2026": "marina-capcana", "miches": "miches-aerea", "economia-2026-2027": "obra-gruas", "94-por-ciento-quiere-volver": "proyecto-playa", "cabo-rojo-pedernales": "playa-dominikana", "bayahibe-ocupacion": "dominicus-resort", "aeropuerto-punta-cana-skytrax": "aeropuerto-pool", "11-millones-visitantes": "retrato-palmeras", "nuevas-carreteras-bavaro": "palmeras-proyecto", "uno-de-cada-tres-apartamento": "apartamento-interior", "record-inversion-extranjera": "obra-casco", "jubilarse-en-rd": "villa-perro", "mito-residencia-automatica": "villa-capcana", "confotur-exencion": "proyecto-laguna", "economia-crece-mas-rapido": "whitesands-noche", "record-turistico-2025": "piscina-proyecto", "real-estate-mi-lifestyle": "trabajo-playa"},POS={"retrato-palmeras": "center 35%", "villa-perro": "center 40%", "aeropuerto-pool": "center 55%", "obra-casco": "center 30%", "trabajo-playa": "center 40%", "palmeras-proyecto": "center 60%", "reunion-abogados": "center 45%"};
+const CRED={'miches':'Foto: Максим Улитин, CC BY 3.0, Wikimedia Commons.','cap-cana-guia':'Foto: uira (Flickr), CC BY-SA 2.0, Wikimedia Commons.','un-dia-en-cap-cana':'Foto: Mary Mark Ockerbloom, CC0, Wikimedia Commons.','puntacana-resort-historia':'Foto: CT Cooper, dominio público, Wikimedia Commons.','vivir-en-puntacana-resort':'Foto: PuntacanaResort, CC BY-SA 4.0, Wikimedia Commons.'};
+A.forEach(a=>{a.credit=CRED[a.slug];a.photo=COV[a.slug];a.pos=POS[a.photo]||'center'});
+const TODAY=new Date();TODAY.setHours(23,59,59,0);
+const PUB=A.filter(a=>pd(a.date)<=TODAY.getTime());PUB.forEach(a=>a.sched=0);
+const order=PUB.slice().sort((x,y)=>pd(y.date)-pd(x.date));
+function pd(s){const m={ene:0,feb:1,mar:2,abr:3,may:4,jun:5,jul:6,ago:7,sep:8,oct:9,nov:10,dic:11};const [d,mo,y]=s.split(' ');return new Date(+y,m[mo],+d).getTime()}
+
+/* ---------- Render ---------- */
+const $=id=>document.getElementById(id);
+const cats=["Todas","Inversión y leyes","Mercado inmobiliario","Economía y política","Lifestyle","Lugares para visitar"];
+let cur="Todas";
+const card=a=>`<a class="card" href="#${a.slug}"><div class="k" style="background-image:url(${IMG['card-'+a.photo]})"><div class="glass"><span class="lab">${a.label}</span><b>${a.gTitle}</b>${a.fig?`<span class="fig">${a.fig}</span>`:''}</div></div><div class="meta"><span class="c">${a.cat}</span><span>${a.sched?'Programado: ':''}${a.date}</span><span>${a.read} min</span>${a.li?'<span class="tag">De LinkedIn</span>':'<span class="tag">Nuevo</span>'}</div><h3>${a.title}</h3><p>${a.dek}</p></a>`;
+function list(){
+  $('filters').innerHTML=cats.map(c=>`<button class="${c===cur?'on':''}" data-c="${c}">${c}</button>`).join('');
+  const L=order.filter(a=>cur==="Todas"||a.cat===cur);
+  $('grid').innerHTML=L.map(card).join('');
+  $('count').textContent=`${L.length} entradas`;
+}
+const f=order[0];
+$('blogHero').style.backgroundImage=`url(${IMG['hero-'+f.photo]})`;
+$('featured').innerHTML=`<a class="ft" href="#${f.slug}"><span>Destacado</span><b>${f.title}</b><span>→</span></a>`;
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;list()}});
+
+function show(){
+  const s=location.hash.slice(1),a=PUB.find(x=>x.slug===s);
+  if(!a){$('post').style.display='none';$('list').style.display='';$('blogHero').style.display='';list();return}
+  $('list').style.display='none';$('blogHero').style.display='none';
+  const rel=order.filter(x=>x!==a&&x.cat===a.cat).slice(0,3);
+  $('post').innerHTML=`<section class="phero" style="background-image:url(${IMG['hero-'+a.photo]})"><a class="bk" href="#blog">← Volver al blog</a><div class="ptxt"><div class="box"><div class="lab">${a.cat.toUpperCase()} · ${a.sched?'PROGRAMADO PARA EL ':''}${a.date.toUpperCase()} · ${a.read} MIN</div><h1>${a.title}</h1><div class="row">${a.fig?`<span class="fig">${a.fig}</span>`:''}<span>Por Wiktoria Seipolt · Blue Caribbean Properties</span></div></div></div></section><p class="hcred">${a.credit?a.credit:'Foto: Instagram de Wiktoria Seipolt.'}</p>
+  <div class="pbody"><p class="dek" style="font-size:20px;color:var(--muted);margin:10px 0 24px">${a.dek}</p>
+  ${a.body()}
+  <div class="author"><img class="av" src="${IMG.avatar}" alt="Wiktoria Seipolt"><div><b>Wiktoria Seipolt</b><p>Asesora inmobiliaria certificada en Blue Caribbean Properties. Vive en República Dominicana desde 2011. Habla polaco, español e inglés.</p></div></div>
+  ${a.li?`<a class="li" href="https://www.linkedin.com/in/wiktoria-seipolt-778129293/recent-activity/all/"><svg width="18" height="18" viewBox="0 0 24 24" fill="#0a66c2" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>Ver la publicación original en LinkedIn</a>`:''}
+  <div class="src"><b>Fuentes:</b> ${a.src}</div></div>
+  ${rel.length?`<div class="related"><h2>Te puede interesar</h2><div class="grid">${rel.map(card).join('')}</div></div>`:''}`;
+  $('post').style.display='block';scrollTo(0,0);
+}
+{const q=new URLSearchParams(location.search);let L=q.get('lang');if(!/^(pl|es|en)$/.test(L||'')){try{L=localStorage.getItem('ws_lang')}catch(e){}}if(!/^(pl|es|en)$/.test(L||''))L='pl';try{localStorage.setItem('ws_lang',L)}catch(e){}
+const N={pl:['Strona główna','Nieruchomości','Wybrane oferty','O mnie','Usługi','Opinie','Blog','Kontakt'],es:['Inicio','Propiedades','Mi selección','Sobre mí','Servicios','Opiniones','Blog','Contacto'],en:['Home','Properties','My picks','About','Services','Reviews','Blog','Contact']}[L];
+const U=['index.html','propiedades.html','oferty.html','o-mnie.html','uslugi.html','opinie.html','blog.html','kontakt.html'];
+$('nav').innerHTML=U.map((u,i)=>`<a href="${u}?lang=${L}"${u==='blog.html'?' class="on"':' target="_blank" rel="noopener"'}>${N[i]}</a>`).join('');
+$('langs').innerHTML=['pl','es','en'].map(x=>`<a href="blog.html?lang=${x}" class="${x===L?'on':''}">${x.toUpperCase()}</a>`).join('');}
+addEventListener('hashchange',show);
+show();
+}
+</script>
+</body>
+</html>
