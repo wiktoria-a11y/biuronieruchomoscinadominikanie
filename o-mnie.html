@@ -12,7 +12,7 @@
 <link rel="icon" href="img/e8256e051239.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=c32d4085">
+<link rel="stylesheet" href="style.css?v=47f38fee">
 </head>
 <body>
 <div id="dc-root"></div>
@@ -107,6 +107,66 @@
 </template>
 
 
+<template data-if="{{show.ohero}}">
+<section id="top" class="ohero">
+  <img class="ohero-bg" src="img/miches-hero.jpg" alt="{{t.heroAlt}}">
+  <div class="ohero-in">
+    <span class="ohero-k">{{t.kicker}}</span>
+    <h1>{{t.h1}}</h1>
+    <p class="ohero-l">{{t.lead}}</p>
+    <div class="ohero-search">
+      <div style="display: flex; gap: 28px; flex-wrap: wrap; margin-top: 36px; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase">
+        <a class="lnk" href="#properties" onClick="{{tBuy}}" style="color: #fff; text-decoration: none; border-bottom: 2px solid #c9b98f; padding: 10px 0">{{t.tBuy}}</a>
+        <a class="lnk" href="#properties" onClick="{{tInvest}}" style="color: #c8d2df; text-decoration: none; padding: 10px 0">{{t.tInvest}}</a>
+        <a class="lnk" href="#contact" onClick="{{tSell}}" style="color: #c8d2df; text-decoration: none; padding: 10px 0">{{t.tSell}}</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #5f7a9c; margin-top: 14px; max-width: 560px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c8d2df" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{t.searchPh}}</label>
+        <input id="q" type="search" value="{{qv}}" onInput="{{setQ}}" placeholder="{{t.searchPh}}" style="flex: 1; min-width: 0; background: transparent; border: 0; color: #fff; font: 400 18px 'Cormorant Garamond', Georgia, serif; padding: 16px 0; outline-offset: 4px">
+        <a href="#properties" aria-label="{{t.searchBtn}}" style="color: #fff; text-decoration: none; font-size: 22px; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center">→</a>
+      </div>
+    </div>
+    <div class="ohero-cta">
+      <a class="btn" href="https://wa.me/18294202925" style="background: #c9b98f; color: #0b2545" target="_blank" rel="noopener">{{t.cta1}}</a>
+      <a class="btn" href="#properties" style="border: 1px solid #fff; color: #fff">{{t.cta2}}</a>
+    </div>
+  </div>
+  <span class="ohero-cue" aria-hidden="true"></span>
+</section>
+</template>
+
+<template data-if="{{show.oabout}}">
+<section class="oabout" aria-label="{{t.navAbout}}">
+  <div class="oab-ph"><img src="img/wiktoria-natural.jpg" alt="Wiktoria Seipolt · Blue Caribbean Real Estate"></div>
+  <div class="oab-tx">
+    <span class="oey">{{t.navAbout}}</span>
+    <h2>{{t.aboutH}}</h2>
+    <p>{{t.about1}}</p>
+    <div class="oab-stats">
+      <div><strong>6</strong><span>{{t.statExp}}</span></div>
+      <div><strong>16</strong><span>{{t.statYears}}</span></div>
+      <div><strong>2</strong><span>{{t.statCountries}}</span></div>
+    </div>
+    <div class="badges" style="display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); gap: 12px; width: 100%; max-width: 600px">
+        <div style="background: #fff; color: #0b2545; padding: 16px 18px; display: flex; flex-direction: column; justify-content: center; gap: 3px; box-shadow: 0 10px 30px rgba(11,37,69,.12)">
+          <span style="font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #8a7350">{{t.cert}}</span>
+          <strong style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 24px; line-height: 1.15">Wiktoria Seipolt</strong>
+          <span style="font-size: 12.5px; color: #5b6b76">Senior Executive Sales · Punta Cana</span>
+        </div>
+        <a href="https://aei.com.do" title="Asociación de Agentes y Empresas Inmobiliarias (AEI)" style="background: #fff; color: #0b2545; text-decoration: none; padding: 14px 14px; display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 30px rgba(11,37,69,.12)" target="_blank" rel="noopener">
+          <img src="img/84404690b5c7.png" alt="Logo AEI" style="display: block; width: 72px; height: 72px; object-fit: contain; flex: none">
+          <span style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+            <strong style="font-size: 12.5px; font-weight: 700; line-height: 1.25; letter-spacing: .02em; text-transform: uppercase; color: #f47b20">Asociación de Agentes y Empresas Inmobiliarias</strong>
+            <span style="font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #5b6b76">{{t.aeiMember}} · <strong style="color: #0b2545; font-size: 12px">Nº 4609</strong></span>
+          </span>
+        </a>
+      </div>
+    <a class="btn" href="o-mnie.html" style="background: #0b2545; color: #fff; align-self: flex-start" target="_blank" rel="noopener">{{t.moreAbout}} →</a>
+  </div>
+</section>
+</template>
+
 <template data-if="{{show.hero}}">
 <section id="top" style="background: #0b2545; color: #fff">
   <div class="hero" style="display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,0.95fr); min-height: 680px">
@@ -143,32 +203,6 @@
             <span style="font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #5b6b76">{{t.aeiMember}} · <strong style="color: #0b2545; font-size: 12px">Nº 4609</strong></span>
           </span>
         </a>
-      </div>
-    </div>
-  </div>
-</section>
-</template>
-
-<template data-if="{{show.feat}}">
-<section aria-label="{{t.featH}}" style="background: #f6f3ec; padding: clamp(48px,6vw,96px) max(4vw,20px)">
-  <div class="feat" style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(28px,5vw,72px); align-items: center">
-    <div class="{{feat.arc}}" style="background: #0b2545; aspect-ratio: 4 / 3; position: relative; overflow: hidden; max-height: 640px; justify-self: center; width: 100%; max-width: 512px">
-      <img src="{{feat.img}}" alt="{{feat.name}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%">
-    </div>
-    <div style="display: flex; flex-direction: column; gap: 16px">
-      <span style="font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #8a7350">{{t.featH}}</span>
-      <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(32px,3.8vw,50px); line-height: 1.1">{{feat.name}}</h2>
-      <span style="font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #5b6b76">{{feat.loc}}</span>
-      <p style="margin: 0; color: #4a5a65">{{feat.specs}}</p>
-      <strong style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 30px">{{feat.price}}</strong>
-      <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px">
-        <a class="btn" href="{{feat.href}}" style="background: #0b2545; color: #fff; font-weight: 600; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; min-height: 50px; padding: 0 28px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center" target="_blank" rel="noopener">{{t.viewListing}}</a>
-        <a class="btn" href="https://wa.me/18294202925" style="border: 1px solid #0b2545; color: #0b2545; font-weight: 600; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; min-height: 50px; padding: 0 28px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center" target="_blank" rel="noopener">{{t.ask}}</a>
-      </div>
-      <div style="display: flex; align-items: center; gap: 4px; margin-top: 18px">
-        <button type="button" onClick="{{fPrev}}" aria-label="{{t.prev}}" style="width: 44px; height: 44px; border: 1px solid #0b2545; background: transparent; color: #0b2545; font-size: 18px; cursor: pointer">←</button>
-        <template data-for="{{dots}}" data-as="d"><button type="button" onClick="{{d.pick}}" aria-label="{{d.label}}" aria-pressed="{{d.on}}" style="{{d.style}}"><span style="{{d.bar}}"></span></button></template>
-        <button type="button" onClick="{{fNext}}" aria-label="{{t.next}}" style="width: 44px; height: 44px; border: 1px solid #0b2545; background: transparent; color: #0b2545; font-size: 18px; cursor: pointer">→</button>
       </div>
     </div>
   </div>
@@ -270,7 +304,7 @@
           </div>
           <div style="padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1">
             <span style="font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #8a7350">{{p.loc}}</span>
-            <h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 24px; line-height: 1.2; min-height: 2.4em"><a href="{{p.href}}" style="color: #0b2545; text-decoration: none" target="_blank" rel="noopener">{{p.name}}</a></h3>
+            <h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 24px; line-height: 1.2; min-height: 2.4em"><a href="{{feat.href}}" style="color: #0b2545; text-decoration: none" target="_blank" rel="noopener">{{p.name}}</a></h3>
             <span style="font-size: 15px; color: #4a5a65; padding-bottom: 6px">{{p.specs}}</span>
             <div style="margin-top: auto; padding-top: 18px; border-top: 1px solid #eef1f3; display: flex; flex-direction: column; align-items: stretch; gap: 14px">
               <strong style="font-size: 17px; font-weight: 600; white-space: nowrap; color: #0b2545">{{p.price}}</strong>
@@ -287,6 +321,23 @@
       <a class="btn" href="https://www.instagram.com/wiktorias_bluecaribbeanp/" style="font-weight: 600; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #0b2545; text-decoration: none; border: 1px solid #cfd8dc; padding: 13px 20px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center" target="_blank" rel="noopener">{{t.propsAll}} →</a>
     </div>
   </div>
+</section>
+</template>
+
+<template data-if="{{show.ozones}}">
+<section class="ozones" aria-label="{{t.popH}}">
+  <div class="oz-head"><span class="oey">{{t.popEy}}</span><h2>{{t.popH}}</h2></div>
+  <template data-for="{{popZones}}" data-as="z">
+    <div class="ochap">
+      <div class="ochap-bg"><img src="{{z.img}}" alt="" loading="lazy"></div>
+      <div class="ochap-tx">
+        <span>{{z.n}} {{t.count}}</span>
+        <h3>{{z.label}}</h3>
+        <p>{{z.desc}}</p>
+        <a class="btn" href="#properties" onClick="{{z.pick}}" style="border: 1px solid #fff; color: #fff">{{t.explore}} →</a>
+      </div>
+    </div>
+  </template>
 </section>
 </template>
 
@@ -369,7 +420,7 @@
 </template>
 
 <template data-if="{{show.services}}">
-<section id="services" style="background: #0b2545; color: #fff; padding: clamp(56px,7vw,112px) max(4vw,20px)">
+<section id="services" class="osvc" style="background: #04121f; color: #fff; padding: clamp(56px,7vw,112px) max(4vw,20px)">
   <div style="max-width: 1280px; margin: 0 auto">
     <span style="font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #c9b98f">{{t.navServ}}</span>
     <h2 style="margin: 8px 0 12px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(32px,3.8vw,50px); line-height: 1.1; letter-spacing: 0">{{t.servH}}</h2>
@@ -396,18 +447,51 @@
 </section>
 </template>
 
-<template data-if="{{show.process}}">
-<section id="process" style="padding: clamp(56px,7vw,112px) max(4vw,20px)">
-  <div style="max-width: 1280px; margin: 0 auto">
-    <span style="font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #8a7350">{{t.navProc}}</span>
-    <h2 style="margin: 8px 0 12px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(32px,3.8vw,50px); line-height: 1.1; letter-spacing: 0">{{t.procH}}</h2>
-    <p style="margin: 0 0 48px; max-width: 60ch; color: #5b6b76">{{t.procSub}}</p>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,230px), 1fr)); gap: 32px">
-      <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #e8ecee; padding-top: 22px; position: relative"><span style="position: absolute; top: -6px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: #0b2545"></span><strong style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 19px">{{t.p1t}}</strong><span style="color: #5b6b76; font-size: 15.5px">{{t.p1d}}</span></div>
-      <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #e8ecee; padding-top: 22px; position: relative"><span style="position: absolute; top: -6px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: #0b2545"></span><strong style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 19px">{{t.p2t}}</strong><span style="color: #5b6b76; font-size: 15.5px">{{t.p2d}}</span></div>
-      <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #e8ecee; padding-top: 22px; position: relative"><span style="position: absolute; top: -6px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: #0b2545"></span><strong style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 19px">{{t.p3t}}</strong><span style="color: #5b6b76; font-size: 15.5px">{{t.p3d}}</span></div>
-      <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #e8ecee; padding-top: 22px; position: relative"><span style="position: absolute; top: -6px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: #0b2545"></span><strong style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 19px">{{t.p4t}}</strong><span style="color: #5b6b76; font-size: 15.5px">{{t.p4d}}</span></div>
+<template data-if="{{show.feat}}">
+<section aria-label="{{t.featH}}" style="background: #f6f3ec; padding: clamp(48px,6vw,96px) max(4vw,20px)">
+  <div class="feat" style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(28px,5vw,72px); align-items: center">
+    <div class="{{feat.arc}}" style="background: #0b2545; aspect-ratio: 4 / 3; position: relative; overflow: hidden; max-height: 640px; justify-self: center; width: 100%; max-width: 512px">
+      <img src="{{feat.img}}" alt="{{feat.name}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%">
     </div>
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #8a7350">{{t.featH}}</span>
+      <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(32px,3.8vw,50px); line-height: 1.1">{{feat.name}}</h2>
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #5b6b76">{{feat.loc}}</span>
+      <p style="margin: 0; color: #4a5a65">{{feat.specs}}</p>
+      <strong style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 30px">{{feat.price}}</strong>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px">
+        <a class="btn" href="{{p.href}}" style="background: #0b2545; color: #fff; font-weight: 600; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; min-height: 50px; padding: 0 28px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center" target="_blank" rel="noopener">{{t.viewListing}}</a>
+        <a class="btn" href="https://wa.me/18294202925" style="border: 1px solid #0b2545; color: #0b2545; font-weight: 600; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; min-height: 50px; padding: 0 28px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center" target="_blank" rel="noopener">{{t.ask}}</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 4px; margin-top: 18px">
+        <button type="button" onClick="{{fPrev}}" aria-label="{{t.prev}}" style="width: 44px; height: 44px; border: 1px solid #0b2545; background: transparent; color: #0b2545; font-size: 18px; cursor: pointer">←</button>
+        <template data-for="{{dots}}" data-as="d"><button type="button" onClick="{{d.pick}}" aria-label="{{d.label}}" aria-pressed="{{d.on}}" style="{{d.style}}"><span style="{{d.bar}}"></span></button></template>
+        <button type="button" onClick="{{fNext}}" aria-label="{{t.next}}" style="width: 44px; height: 44px; border: 1px solid #0b2545; background: transparent; color: #0b2545; font-size: 18px; cursor: pointer">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+</template>
+
+<template data-if="{{show.reviews}}">
+<section id="reviews" style="background: #f6f3ec; padding: clamp(56px,7vw,112px) max(4vw,20px)">
+  <div style="max-width: 1280px; margin: 0 auto">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #8a7350">{{t.navReviews}}</span>
+    <h2 style="margin: 10px 0 12px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(32px,3.8vw,50px); line-height: 1.1">{{t.revH}}</h2>
+    <p style="margin: 0 0 44px; max-width: 60ch; color: #5b6b76">{{t.revSub}}</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,320px), 1fr)); gap: 24px">
+      <template data-for="{{reviews}}" data-as="r">
+        <figure style="margin: 0; background: #fff; padding: 32px; display: flex; flex-direction: column; gap: 18px; border-top: 2px solid #c9b98f">
+          <span aria-label="5/5" style="color: #b0924f; font-size: 15px; letter-spacing: .2em">★★★★★</span>
+          <blockquote style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; line-height: 1.45; color: #0b2545">“{{r.text}}”</blockquote>
+          <template data-if="{{r.hasOrig}}">
+            <p style="margin: 0; font-size: 13.5px; color: #6b7a85; font-style: italic">{{t.original}}: “{{r.orig}}”</p>
+          </template>
+          <figcaption style="margin-top: auto; padding-top: 16px; border-top: 1px solid #eee7d8; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px"><strong style="color: #0b2545">{{r.name}}</strong><span style="color: #6b7a85">{{r.src}} · {{r.date}}</span></figcaption>
+        </figure>
+      </template>
+    </div>
+    <div style="display: flex; gap: 28px; flex-wrap: wrap; margin-top: 28px"><a href="https://www.google.com/maps?cid=14205025072666851931" style="font-weight: 600; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #0b2545" target="_blank" rel="noopener">{{t.revG}} →</a><a href="https://www.facebook.com/WiktoriaSeipolt/reviews" style="font-weight: 600; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #0b2545" target="_blank" rel="noopener">{{t.revAll}} →</a></div>
   </div>
 </section>
 </template>
@@ -449,25 +533,18 @@
 </section>
 </template>
 
-<template data-if="{{show.reviews}}">
-<section id="reviews" style="background: #f6f3ec; padding: clamp(56px,7vw,112px) max(4vw,20px)">
+<template data-if="{{show.process}}">
+<section id="process" style="padding: clamp(56px,7vw,112px) max(4vw,20px)">
   <div style="max-width: 1280px; margin: 0 auto">
-    <span style="font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #8a7350">{{t.navReviews}}</span>
-    <h2 style="margin: 10px 0 12px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(32px,3.8vw,50px); line-height: 1.1">{{t.revH}}</h2>
-    <p style="margin: 0 0 44px; max-width: 60ch; color: #5b6b76">{{t.revSub}}</p>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,320px), 1fr)); gap: 24px">
-      <template data-for="{{reviews}}" data-as="r">
-        <figure style="margin: 0; background: #fff; padding: 32px; display: flex; flex-direction: column; gap: 18px; border-top: 2px solid #c9b98f">
-          <span aria-label="5/5" style="color: #b0924f; font-size: 15px; letter-spacing: .2em">★★★★★</span>
-          <blockquote style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; line-height: 1.45; color: #0b2545">“{{r.text}}”</blockquote>
-          <template data-if="{{r.hasOrig}}">
-            <p style="margin: 0; font-size: 13.5px; color: #6b7a85; font-style: italic">{{t.original}}: “{{r.orig}}”</p>
-          </template>
-          <figcaption style="margin-top: auto; padding-top: 16px; border-top: 1px solid #eee7d8; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px"><strong style="color: #0b2545">{{r.name}}</strong><span style="color: #6b7a85">{{r.src}} · {{r.date}}</span></figcaption>
-        </figure>
-      </template>
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #8a7350">{{t.navProc}}</span>
+    <h2 style="margin: 8px 0 12px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(32px,3.8vw,50px); line-height: 1.1; letter-spacing: 0">{{t.procH}}</h2>
+    <p style="margin: 0 0 48px; max-width: 60ch; color: #5b6b76">{{t.procSub}}</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,230px), 1fr)); gap: 32px">
+      <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #e8ecee; padding-top: 22px; position: relative"><span style="position: absolute; top: -6px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: #0b2545"></span><strong style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 19px">{{t.p1t}}</strong><span style="color: #5b6b76; font-size: 15.5px">{{t.p1d}}</span></div>
+      <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #e8ecee; padding-top: 22px; position: relative"><span style="position: absolute; top: -6px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: #0b2545"></span><strong style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 19px">{{t.p2t}}</strong><span style="color: #5b6b76; font-size: 15.5px">{{t.p2d}}</span></div>
+      <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #e8ecee; padding-top: 22px; position: relative"><span style="position: absolute; top: -6px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: #0b2545"></span><strong style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 19px">{{t.p3t}}</strong><span style="color: #5b6b76; font-size: 15.5px">{{t.p3d}}</span></div>
+      <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #e8ecee; padding-top: 22px; position: relative"><span style="position: absolute; top: -6px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: #0b2545"></span><strong style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 19px">{{t.p4t}}</strong><span style="color: #5b6b76; font-size: 15.5px">{{t.p4d}}</span></div>
     </div>
-    <div style="display: flex; gap: 28px; flex-wrap: wrap; margin-top: 28px"><a href="https://www.google.com/maps?cid=14205025072666851931" style="font-weight: 600; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #0b2545" target="_blank" rel="noopener">{{t.revG}} →</a><a href="https://www.facebook.com/WiktoriaSeipolt/reviews" style="font-weight: 600; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #0b2545" target="_blank" rel="noopener">{{t.revAll}} →</a></div>
   </div>
 </section>
 </template>
@@ -528,8 +605,8 @@
 </footer>
 </div>
 </template>
-<script src="runtime.js?v=c32d4085"></script>
-<script src="app.js?v=c32d4085"></script>
+<script src="runtime.js?v=47f38fee"></script>
+<script src="app.js?v=47f38fee"></script>
 <script>
 (function () {
   var q = new URLSearchParams(location.search);

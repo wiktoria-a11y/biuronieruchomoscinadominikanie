@@ -29,3 +29,63 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
   .hdr-social a { width: 34px !important; height: 34px !important; } .hdr-social a svg { width: 22px !important; height: 22px !important; }
   .lang-switch { padding: 3px; } .lang-flag { width: 20px; height: 20px; } .lang-btn { height: 28px; }
 }
+
+/* ===== Kino oceanu ===== */
+.ohero{position:relative;min-height:calc(100svh - 112px);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;color:#fff;text-align:center;background:#04121f}
+.ohero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 15%}
+.ohero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,18,31,.45),rgba(4,18,31,.15) 35%,rgba(4,18,31,.85))}
+.ohero-in{position:relative;z-index:1;max-width:980px;padding:0 20px clamp(48px,9vh,110px)}
+.ohero-k{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#c9b98f}
+.ohero h1{margin:14px auto 16px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:clamp(38px,4.8vw,70px);line-height:1.05;text-wrap:balance}
+.ohero-l{margin:0 auto 24px;max-width:58ch;color:#dbe4ee}
+.ohero-search{max-width:620px;margin:0 auto;text-align:left;padding:6px 22px 4px;background:rgba(4,18,31,.38);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ohero-search>div:first-child{margin-top:4px !important;justify-content:center}
+.ohero-search>div:last-child{max-width:none !important}
+.ohero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.ohero-cta .btn{font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;min-height:50px;padding:0 28px;display:inline-flex;align-items:center}
+.ohero-cue{position:absolute;z-index:1;bottom:18px;left:50%;width:1px;height:42px;background:linear-gradient(#c9b98f,transparent);animation:ocue 2.2s infinite}
+@keyframes ocue{0%{transform:scaleY(0);transform-origin:top}60%{transform:scaleY(1);transform-origin:top}100%{opacity:0}}
+.oey{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#8a7350}
+.oabout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#f4efe6;align-items:center}
+.oab-ph{display:flex;justify-content:center;align-items:center;padding:clamp(28px,5vh,64px) max(3vw,16px)}
+.oab-ph img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100svh - 190px);box-shadow:0 30px 60px rgba(11,37,69,.2)}
+.oab-tx{display:flex;flex-direction:column;gap:18px;padding:clamp(40px,6vw,90px) max(5vw,20px)}
+.oab-tx h2{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(32px,3.8vw,52px);line-height:1.08;color:#0b2545;text-wrap:balance}
+.oab-tx p{margin:0;color:#33434e}
+.oab-stats{display:flex;gap:clamp(20px,3vw,40px);flex-wrap:wrap;margin:6px 0}
+.oab-stats strong{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(44px,5vw,64px);line-height:1;color:#0b2545}
+.oab-stats span{display:block;max-width:16ch;font-size:13px;color:#5b6b76;margin-top:6px}
+.oab-tx .badges{max-width:620px !important}
+.oab-tx .btn{font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;min-height:50px;padding:0 28px;display:inline-flex;align-items:center}
+.ozones{background:#04121f;color:#fff}
+.oz-head{max-width:1280px;margin:0 auto;padding:clamp(64px,8vw,110px) max(4vw,20px) 24px}
+.oz-head .oey{color:#c9b98f}
+.oz-head h2{margin:10px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(36px,5vw,64px);line-height:1.05}
+.ochap{position:relative;height:150svh}
+.ochap-bg{position:sticky;top:0;height:100svh;overflow:hidden}
+.ochap-bg img{width:100%;height:100%;object-fit:cover}
+.ochap-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,18,31,.88),rgba(4,18,31,.15) 72%)}
+.ochap-tx{position:absolute;left:max(6vw,20px);right:max(6vw,20px);top:58svh;max-width:500px;z-index:1}
+.ochap-tx span{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#c9b98f}
+.ochap-tx h3{margin:10px 0 14px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(40px,6vw,78px);line-height:1}
+.ochap-tx p{margin:0 0 24px;color:#dbe4ee;font-size:17px}
+.ochap-tx .btn{font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;min-height:50px;padding:0 28px;display:inline-flex;align-items:center}
+.osvc .svc{gap:2px !important;background:transparent !important;border:0 !important}
+.osvc .svc>div{position:relative;min-height:420px;justify-content:flex-end;overflow:hidden;background:#0b2545 !important}
+.osvc .svc>div::before{content:"";position:absolute;inset:0;background:center/cover no-repeat;opacity:.35;transform:scale(1.08);transition:opacity .6s ease,transform 1.2s ease}
+.osvc .svc>div:nth-child(1)::before{background-image:url(img/11f6b9120e76.jpg)}
+.osvc .svc>div:nth-child(2)::before{background-image:url(img/078eb9210224.jpg)}
+.osvc .svc>div:nth-child(3)::before{background-image:url(img/926ea3556998.jpg)}
+.osvc .svc>div:nth-child(4)::before{background-image:url(img/a30b36d93f1b.jpg);background-position:55% 15%}
+.osvc .svc>div::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(4,18,31,.95))}
+.osvc .svc>div:hover::before{opacity:.9;transform:scale(1)}
+.osvc .svc>div>*{position:relative;z-index:1}
+.osvc .svc h3{font-size:30px !important;color:#c9b98f}
+#properties img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+#properties a:hover img{transform:scale(1.06)}
+@supports (animation-timeline: view()) {
+  .oab-tx>*,.oz-head,#properties h2,#properties .pg>*,#services h2,#services .svc>div,#reviews figure,#process h2,#process li,#contact h2{animation:orv linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  @keyframes orv{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+}
+@media (max-width:860px){.ohero-bg{object-position:72% 62%}.oabout{grid-template-columns:1fr}.oab-ph img{max-height:none}.ochap{height:130svh}.ochap-tx{top:48svh}}
+@media (prefers-reduced-motion:reduce){.ohero-cue{animation:none}.oab-tx>*,.oz-head,#properties h2,#properties .pg>*,#services h2,#services .svc>div,#reviews figure,#process h2,#process li,#contact h2{animation:none}}
