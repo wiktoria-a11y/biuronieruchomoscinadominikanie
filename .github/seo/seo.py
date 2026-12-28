@@ -20,7 +20,11 @@ for dp, dn, fn in os.walk(root):
         rel = os.path.relpath(p, root).replace(os.sep, '/')
         s = open(p, encoding='utf-8').read()
         s = OLD.sub(NEW, s)
-        if rel == '404.html':
+        if rel == 'detalle.html':
+            # una sola URL para todas las fichas (?id=N): sin canonical fijo,
+            # si no Google uniria todas las propiedades en una sola pagina
+            pass
+        elif rel == '404.html':
             if 'name="robots"' not in s:
                 s = s.replace('</head>', '<meta name="robots" content="noindex">\n</head>', 1)
         else:
