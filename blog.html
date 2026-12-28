@@ -75,7 +75,7 @@ nav a.on{color:#fff;border-color:var(--gold)}
 .feat h2{color:#fff;font-size:28px;margin-top:14px}
 @media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
 </style>
-<section class="bhero" id="blogHero"><div class="in"><div class="box"><div class="kicker" style="color:#f6e7bd">Blog</div><h1>Noticias, inversión y vida en el Caribe dominicano</h1><p>Datos del mercado inmobiliario, leyes que afectan a quien compra, la economía del país y los lugares que más me gustan de República Dominicana. Escrito por mí, desde Punta Cana, donde vivo desde 2011.</p><span id="featured"></span></div></div></section>
+<section class="bhero" id="blogHero"><div class="in"><div class="box"><div class="kicker" style="color:#f6e7bd">Blog</div><h1 id="hT">Noticias, inversión y vida en el Caribe dominicano</h1><p id="hP">Datos del mercado inmobiliario, leyes que afectan a quien compra, la economía del país y los lugares que más me gustan de República Dominicana. Escrito por mí, desde Punta Cana, donde vivo desde 2011.</p><span id="featured"></span></div></div></section>
 
 <style>
 .filters{display:flex;flex-wrap:wrap;gap:8px;padding:28px 0 8px}
@@ -95,7 +95,7 @@ nav a.on{color:#fff;border-color:var(--gold)}
 </style>
 <main id="list">
   <div class="wrap">
-    <div class="sechead"><h2>Todas las entradas</h2><span class="meta" id="count"></span></div>
+    <div class="sechead"><h2 id="allT">Todas las entradas</h2><span class="meta" id="count"></span></div>
     <div class="filters" id="filters"></div>
     <div class="grid" id="grid"></div>
   </div>
@@ -157,13 +157,20 @@ footer b{color:#fff;font:600 22px "Cormorant Garamond",serif}
 </style>
 <footer>
   <div class="wrap">
-    <div><b>Wiktoria Seipolt</b><br>Asesora inmobiliaria certificada · Miembro AEI #4609<br>Blue Caribbean Properties</div>
-    <div>WhatsApp: +1 829 420 2925<br>wiktoria@bluecaribbeanproperties.com<br>Bávaro, Punta Cana · República Dominicana</div>
+    <div id="fA"><b>Wiktoria Seipolt</b><br>Asesora inmobiliaria certificada · Miembro AEI #4609<br>Blue Caribbean Properties</div>
+    <div>WhatsApp: +1 829 420 2925<br>wiktoria@bluecaribbeanproperties.com<br><span id="fC">Bávaro, Punta Cana · República Dominicana</span></div>
   </div>
 </footer>
 
 <script>
 {
+const LG=(()=>{const q=new URLSearchParams(location.search);let x=q.get('lang');if(!/^(pl|es|en)$/.test(x||'')){try{x=localStorage.getItem('ws_lang')}catch(e){}}return /^(pl|es|en)$/.test(x||'')?x:'pl'})();
+const T={
+es:{title:"Blog – Wiktoria Seipolt",h1:"Noticias, inversión y vida en el Caribe dominicano",hp:"Datos del mercado inmobiliario, leyes que afectan a quien compra, la economía del país y los lugares que más me gustan de República Dominicana. Escrito por mí, desde Punta Cana, donde vivo desde 2011.",all:"Todas las entradas",cats:{"Todas":"Todas"},n:k=>k+" entradas",feat:"Destacado",back:"Volver al blog",by:"Por",ig:"Foto: Instagram de Wiktoria Seipolt.",photo:"Foto:",pd:"dominio público",bio:"Asesora inmobiliaria certificada en Blue Caribbean Properties. Vive en República Dominicana desde 2011. Habla polaco, español e inglés.",orig:"Ver la publicación original en LinkedIn",src:"Fuentes:",rel:"Te puede interesar",key:"Datos clave",wa:"Escríbeme por WhatsApp",form:"Formulario de contacto",li:"De LinkedIn",nw:"Nuevo",fa:"<b>Wiktoria Seipolt</b><br>Asesora inmobiliaria certificada · Miembro AEI #4609<br>Blue Caribbean Properties",fc:"Bávaro, Punta Cana · República Dominicana",mon:["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],date:(d,m,y)=>d+" "+m+" "+y},
+en:{title:"Blog – Wiktoria Seipolt",h1:"News, investment and life in the Dominican Caribbean",hp:"Real estate market data, laws that affect buyers, the country's economy and my favourite places in the Dominican Republic. Written by me from Punta Cana, where I've lived since 2011.",all:"All posts",cats:{"Todas":"All","Inversión y leyes":"Investment and law","Mercado inmobiliario":"Real estate market","Economía y política":"Economy and politics","Lifestyle":"Lifestyle","Lugares para visitar":"Places to visit"},n:k=>k+" posts",feat:"Featured",back:"Back to the blog",by:"By",ig:"Photo: Wiktoria Seipolt's Instagram.",photo:"Photo:",pd:"public domain",bio:"Certified real estate advisor at Blue Caribbean Properties. Living in the Dominican Republic since 2011. Speaks Polish, Spanish and English.",orig:"See the original post on LinkedIn",src:"Sources:",rel:"You may also like",key:"Key facts",wa:"Message me on WhatsApp",form:"Contact form",li:"From LinkedIn",nw:"New",fa:"<b>Wiktoria Seipolt</b><br>Certified real estate advisor · AEI member #4609<br>Blue Caribbean Properties",fc:"Bávaro, Punta Cana · Dominican Republic",mon:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],date:(d,m,y)=>m+" "+d+", "+y},
+pl:{title:"Blog – Wiktoria Seipolt",h1:"Wiadomości, inwestycje i życie na dominikańskich Karaibach",hp:"Dane z rynku nieruchomości, przepisy ważne dla kupujących, gospodarka kraju i moje ulubione miejsca na Dominikanie. Piszę z Punta Cana, gdzie mieszkam od 2011 roku.",all:"Wszystkie wpisy",cats:{"Todas":"Wszystkie","Inversión y leyes":"Inwestycje i prawo","Mercado inmobiliario":"Rynek nieruchomości","Economía y política":"Gospodarka i polityka","Lifestyle":"Styl życia","Lugares para visitar":"Miejsca warte odwiedzenia"},n:k=>k+" wpisów",feat:"Polecane",back:"Wróć do bloga",by:"Autorka:",ig:"Zdjęcie: Instagram Wiktorii Seipolt.",photo:"Zdjęcie:",pd:"domena publiczna",bio:"Certyfikowana doradczyni ds. nieruchomości w Blue Caribbean Properties. Mieszka na Dominikanie od 2011 roku. Mówi po polsku, hiszpańsku i angielsku.",orig:"Zobacz oryginalny post na LinkedIn",src:"Źródła:",rel:"Może Cię zainteresować",key:"Najważniejsze dane",wa:"Napisz do mnie na WhatsApp",form:"Formularz kontaktowy",li:"Z LinkedIn",nw:"Nowy",fa:"<b>Wiktoria Seipolt</b><br>Certyfikowana doradczyni ds. nieruchomości · Członkini AEI nr 4609<br>Blue Caribbean Properties",fc:"Bávaro, Punta Cana · Dominikana",mon:["sty","lut","mar","kwi","maj","cze","lip","sie","wrz","paź","lis","gru"],date:(d,m,y)=>d+" "+m+" "+y}
+}[LG];
+
 const IMG=new Proxy({},{get:(_,k)=>'img/blog-'+String(k)+'.jpg'});
 /* ---------- Ilustraciones de portada (SVG, sin texto en la imagen) ---------- */
 const P = {
@@ -220,13 +227,13 @@ const cam=`<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><r
 const pic=(f,c)=>`<figure class="ph"><img src="${IMG[f]}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`;
 const photo=t=>`<div class="photo">${cam}<div><b>Foto ${t[0]}</b><span>${t[1]}</span></div></div>`;
 const chart=c=>{const m=Math.max(...c.items.map(i=>i[1]));return `<div class="chart"><h3>${c.title}</h3>${c.items.map(i=>`<div class="bar${i[3]?' hi':''}"><span>${i[0]}</span><i style="width:${(i[1]/m*100).toFixed(1)}%"></i><b>${i[2]}</b></div>`).join('')}${c.note?`<small>${c.note}</small>`:''}</div>`};
-const key=k=>`<div class="keybox"><h3>Datos clave</h3><dl>${k.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`;
-const cta=(t,d)=>`<div class="cta"><h3>${t}</h3><p>${d}</p><div class="btns"><a href="https://wa.me/18294202925">Escríbeme por WhatsApp</a><a class="o" href="#">Formulario de contacto</a></div><div class="contact">+1 829 420 2925 · wiktoria@bluecaribbeanproperties.com</div></div>`;
+const key=k=>`<div class="keybox"><h3>${T.key}</h3><dl>${k.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`;
+const cta=(t,d)=>`<div class="cta"><h3>${t}</h3><p>${d}</p><div class="btns"><a href="https://wa.me/18294202925" target="_blank" rel="noopener">${T.wa}</a><a class="o" href="kontakt.html?lang=${LG}" target="_blank" rel="noopener">${T.form}</a></div><div class="contact">+1 829 420 2925 · wiktoria@bluecaribbeanproperties.com</div></div>`;
 
 /* ---------- Artículos ---------- */
 const A=[
 /* ===== Nuevos (programados) ===== */
-{slug:"ley-30-26",cat:"Inversión y leyes",date:"28 dic 2026",sched:1,scene:"docs",pal:"noon",alt:"contrato y llaves sobre una mesa frente a una ventana con vista al mar",
+{slug:"ley-30-26",cat:"Inversión y leyes",date:"27 dic 2026",sched:0,scene:"docs",pal:"noon",alt:"contrato y llaves sobre una mesa frente a una ventana con vista al mar",
 label:"INVERSIÓN Y LEYES",gTitle:"Ley 30-26: lo que cambia para tu inmueble",fig:"10% de impuesto a la ganancia de capital, antes hasta 25%",
 title:"Ley 30-26: lo que cambia al comprar o vender un inmueble en República Dominicana",dek:"La reforma fiscal más amplia de los últimos años ya está en vigor. Te explico, sin jerga, qué significa para quien compra, vende o alquila.",read:5,
 body:()=>`
@@ -252,7 +259,7 @@ ${pic('obra-edificio','Visitando un proyecto en construcción.')}
 ${cta("¿Vas a vender tu propiedad en RD?","Te ayudo a estimar cuánto te queda neto con la nueva ley.")}`,
 src:"Ley 30-26 (Presidencia de la República); PwC Interamericas; Deloitte Tax Flash, 3 jul 2026; KPMG, Novedades fiscales junio 2026; borrador de Norma General de la DGII sobre ganancias de capital."},
 
-{slug:"turismo-record",cat:"Mercado inmobiliario",date:"4 ene 2027",sched:1,scene:"plane",pal:"turq",alt:"avión sobre una playa caribeña al atardecer",
+{slug:"turismo-record",cat:"Mercado inmobiliario",date:"27 dic 2026",sched:0,scene:"plane",pal:"turq",alt:"avión sobre una playa caribeña al atardecer",
 label:"MERCADO",gTitle:"Un año récord para el turismo",fig:"11.093.248 visitantes de enero a noviembre de 2026",
 title:"Récord histórico de turistas en RD: qué significa para tu inversión en Punta Cana",dek:"El país cerrará 2026 con la cifra de visitantes más alta de su historia. Estos son los números y lo que implican para el alquiler vacacional.",read:4,
 body:()=>`
@@ -274,7 +281,7 @@ ${key([["Visitantes enero a noviembre 2026","11.093.248"],["Solo noviembre","1.0
 ${cta("¿Quieres ver qué proyectos tienen mejor potencial de alquiler?","Te envío mi selección según tu presupuesto.")}`,
 src:"Ministerio de Turismo / Presidencia de la República, diciembre 2026; El Día; El Caribe; Revista Mercado."},
 
-{slug:"saona-catalina-bayahibe",cat:"Lugares para visitar",date:"11 ene 2027",sched:1,scene:"catamaran",pal:"lagoon",alt:"catamarán blanco sobre agua turquesa frente a una isla con palmeras",
+{slug:"saona-catalina-bayahibe",cat:"Lugares para visitar",date:"27 dic 2026",sched:0,scene:"catamaran",pal:"lagoon",alt:"catamarán blanco sobre agua turquesa frente a una isla con palmeras",
 label:"LUGARES PARA VISITAR",gTitle:"Saona, Catalina y Bayahíbe",fig:"Mis excursiones favoritas",
 title:"Saona, Catalina y Bayahíbe: mis excursiones favoritas, de alguien que organizaba tours en catamarán",dek:"Antes de dedicarme a los bienes raíces pasé años en el mar, organizando catamaranes por la costa. Estos son los lugares a los que siempre vuelvo.",read:5,
 body:()=>`
@@ -295,7 +302,7 @@ ${pic('terraza-mar','Frente al mar, donde más a gusto me siento.')}
 ${cta("¿Te enamoraste de Bayahíbe?","Mira mis propiedades en Bayahíbe, Dominicus o escríbeme y te cuento cómo es vivir aquí.")}`,
 src:"Experiencia propia."},
 
-{slug:"confotur-2027",cat:"Inversión y leyes",date:"18 ene 2027",sched:1,scene:"resort",pal:"noon",alt:"condominio blanco con piscina infinita frente al mar",
+{slug:"confotur-2027",cat:"Inversión y leyes",date:"27 dic 2026",sched:0,scene:"resort",pal:"noon",alt:"condominio blanco con piscina infinita frente al mar",
 label:"INVERSIÓN Y LEYES",gTitle:"CONFOTUR en 2027",fig:"0% de impuesto de transferencia y hasta 15 años sin IPI",
 title:"CONFOTUR en 2027: ¿siguen vigentes las exenciones al comprar en RD?",dek:"Después de la reforma fiscal de 2026 muchos inversionistas se preguntan si CONFOTUR sigue existiendo. La respuesta corta es sí.",read:4,
 body:()=>`
@@ -316,7 +323,7 @@ ${pic('certificado-aei','Con mi certificado de la Asociación de Agentes y Empre
 ${cta("¿Quieres la lista de proyectos con CONFOTUR aprobado?","Te la envío por WhatsApp, con precios y etapas de construcción.")}`,
 src:"Ley 158-01 (DGII); Pellerano &amp; Herrera, La Ley 158-01 de CONFOTUR bajo la Ley 30-26; inmobiliario.do; Global Property Guide."},
 
-{slug:"precios-punta-cana-2026",cat:"Mercado inmobiliario",date:"25 ene 2027",sched:1,scene:"marina",pal:"gold",alt:"marina con yates y edificios de estilo mediterráneo al atardecer",
+{slug:"precios-punta-cana-2026",cat:"Mercado inmobiliario",date:"27 dic 2026",sched:0,scene:"marina",pal:"gold",alt:"marina con yates y edificios de estilo mediterráneo al atardecer",
 label:"MERCADO INMOBILIARIO",gTitle:"Precios en Punta Cana 2026",fig:"+13,7% interanual, promedio de US$2.643 por m²",
 title:"Precios en Punta Cana 2026: guía por zonas para invertir",dek:"Los apartamentos nuevos de Punta Cana suben más rápido que los de la capital. Te explico qué zona encaja con cada tipo de inversión.",read:5,
 body:()=>`
@@ -339,7 +346,7 @@ ${pic('terraza-golf','Terraza con jacuzzi y vista al campo de golf en Cocotal, B
 ${cta("Dime tu presupuesto","Te envío tres opciones reales que encajen contigo.")}`,
 src:"Global Property Guide vía inmobiliario.do, octubre 2026."},
 
-{slug:"miches",cat:"Lugares para visitar",date:"1 feb 2027",sched:1,scene:"hills",pal:"jade",alt:"colinas verdes con un columpio frente a una bahía turquesa",
+{slug:"miches",cat:"Lugares para visitar",date:"27 dic 2026",sched:0,scene:"hills",pal:"jade",alt:"colinas verdes con un columpio frente a una bahía turquesa",
 label:"NUEVOS DESTINOS",gTitle:"Miches",fig:"US$500 millones en nuevos resorts de lujo",
 title:"Miches: el nuevo destino de lujo de RD. ¿Vale la pena invertir?",dek:"Hace pocos años casi nadie hablaba de Miches. Hoy llegan las grandes cadenas hoteleras. Te cuento qué ver y qué tener en cuenta antes de comprar.",read:4,
 body:()=>`
@@ -360,7 +367,7 @@ ${key([["Ubicación","El Seibo, costa noreste"],["Zemi Miches (Hilton)","US$225 
 ${cta("¿Te interesa Miches?","Te aviso cuando salgan proyectos nuevos que valgan la pena.")}`,
 src:"Hosteltur (FITUR 2026); Presidencia de la República; Diario Libre; Revista Mercado."},
 
-{slug:"economia-2026-2027",cat:"Economía y política",date:"8 feb 2027",sched:1,scene:"city",pal:"dusk",alt:"skyline de Santo Domingo al atardecer frente al mar",
+{slug:"economia-2026-2027",cat:"Economía y política",date:"27 dic 2026",sched:0,scene:"city",pal:"dusk",alt:"skyline de Santo Domingo al atardecer frente al mar",
 label:"ECONOMÍA Y POLÍTICA",gTitle:"La economía dominicana en 2026 y 2027",fig:"Crecimiento previsto para 2027: entre 4,0% y 4,5%",
 title:"La economía dominicana en 2026 y 2027: por qué RD sigue atrayendo inversionistas",dek:"Tras un 2025 más lento, la economía volvió a acelerar. Estos son los datos oficiales y lo que significan para quien compra en dólares.",read:4,
 body:()=>`
@@ -381,7 +388,7 @@ ${cta("¿Quieres invertir con datos y no solo con fotos bonitas?","Hablemos de q
 src:"Banco Central de la República Dominicana; Ministerio de Hacienda, Panorama macroeconómico 2026 a 2030; Banco Mundial; CEPAL; Presidencia de la República; Infobae; Diario Libre."},
 
 
-{slug:"cap-cana-guia",cat:"Mercado inmobiliario",date:"15 feb 2027",sched:1,scene:"marina",pal:"noon",alt:"marina de Cap Cana con edificios frente al agua",
+{slug:"cap-cana-guia",cat:"Mercado inmobiliario",date:"27 dic 2026",sched:0,scene:"marina",pal:"noon",alt:"marina de Cap Cana con edificios frente al agua",
 label:"MERCADO INMOBILIARIO",gTitle:"Cap Cana",fig:"Más de 9.700 habitaciones en operación y 9.000 en construcción",
 title:"Cap Cana: guía para vivir e invertir en la ciudad destino más exclusiva del país",dek:"Marina, golf, playa y un plan maestro de casi 25 años. Te explico por qué Cap Cana es el segmento de lujo del mercado y qué tener en cuenta antes de comprar.",read:5,
 body:()=>`
@@ -401,7 +408,7 @@ ${key([["Ubicación","Extremo este, junto al Aeropuerto de Punta Cana"],["Habita
 ${cta("¿Te interesa Cap Cana?","Te envío los proyectos que más me gustan hoy, con precios y fechas de entrega.")}`,
 src:"Revista Mercado; El Caribe; elDinero; El Nuevo Diario."},
 
-{slug:"un-dia-en-cap-cana",cat:"Lugares para visitar",date:"22 feb 2027",sched:1,scene:"beach",pal:"lagoon",alt:"playa de arena blanca con palmeras en Cap Cana",
+{slug:"un-dia-en-cap-cana",cat:"Lugares para visitar",date:"27 dic 2026",sched:0,scene:"beach",pal:"lagoon",alt:"playa de arena blanca con palmeras en Cap Cana",
 label:"LUGARES PARA VISITAR",gTitle:"Un día en Cap Cana",fig:"Playa Juanillo, marina y golf de Jack Nicklaus",
 title:"Un día en Cap Cana: Juanillo, la marina y Punta Espada",dek:"Aunque no vayas a comprar, Cap Cana merece una visita. Estos son los planes que recomiendo a mis clientes cuando vienen a conocer la zona.",read:4,
 body:()=>`
@@ -420,7 +427,7 @@ ${key([["Playa","Juanillo"],["Golf","Punta Espada, Jack Nicklaus"],["Marina","m�
 ${cta("¿Vienes a conocer Cap Cana?","Organizo visitas a proyectos para que veas la zona con calma.")}`,
 src:"El Nuevo Diario; El Caribe; Revista Mercado; elDinero."},
 
-{slug:"puntacana-resort-historia",cat:"Lugares para visitar",date:"1 mar 2027",sched:1,scene:"beach",pal:"noon",alt:"costa de Punta Cana con playa y palmeras",
+{slug:"puntacana-resort-historia",cat:"Lugares para visitar",date:"27 dic 2026",sched:0,scene:"beach",pal:"noon",alt:"costa de Punta Cana con playa y palmeras",
 label:"LUGARES PARA VISITAR",gTitle:"Puntacana Resort",fig:"Desde 1969",
 title:"Puntacana Resort: la historia del lugar que dio nombre al destino",dek:"Todo empezó en 1969 con selva, una playa y una idea. Así nació el Punta Cana que hoy recibe a la mayoría de los turistas que llegan al país.",read:4,
 body:()=>`
@@ -437,7 +444,7 @@ ${key([["1969","compra de las tierras"],["1971","primer club de playa"],["1984",
 ${cta("¿Quieres conocer la zona de Puntacana?","Te muestro las opciones que hay hoy dentro y alrededor del resort.")}`,
 src:"Wikipedia (Frank Rainieri; Puntacana Resort and Club); puntacana.com; Grupo Puntacana; Revista Mercado; inmobiliario.do."},
 
-{slug:"vivir-en-puntacana-resort",cat:"Mercado inmobiliario",date:"8 mar 2027",sched:1,scene:"hills",pal:"noon",alt:"campo de golf Corales frente al mar",
+{slug:"vivir-en-puntacana-resort",cat:"Mercado inmobiliario",date:"27 dic 2026",sched:0,scene:"hills",pal:"noon",alt:"campo de golf Corales frente al mar",
 label:"MERCADO INMOBILIARIO",gTitle:"Vivir en Puntacana Resort & Club",fig:"Corales: sede del PGA TOUR",
 title:"Vivir en Puntacana Resort & Club: golf, mar y comunidad",dek:"Una de las comunidades residenciales más consolidadas del Caribe. Qué ofrece y para quién tiene sentido comprar aquí.",read:4,
 body:()=>`
@@ -623,31 +630,988 @@ body:()=>`
 <p>Y todo esto en República Dominicana, un país que he tenido la oportunidad de ver crecer y cambiar a lo largo de los años. Hoy vive uno de los mejores momentos de su desarrollo, sobre todo en el mercado inmobiliario.</p>
 <p>Me alegra poder ser parte de estos cambios, crecer junto con este mercado y hacer cada día lo que de verdad me gusta.</p>
 ${cta("¿Hablamos?","Si estás pensando en tu lugar en el Caribe, escríbeme.")}`,
-src:"Publicación original en polaco en LinkedIn."}
+src:"Publicación original en polaco en LinkedIn."},
+{slug:"bayahibe-mayor-ocupacion",li:1,lang:"PL",cat:"Mercado inmobiliario",date:"20 dic 2026",scene:"beach",pal:"lagoon",alt:"condominio con piscina tipo laguna en Dominicus",label:"MERCADO",gTitle:"Bayahíbe, Dominicus: la mayor ocupación",fig:"92% de enero a mayo de 2026",
+title:"Bayahíbe, Dominicus, con la mayor ocupación hotelera del país",dek:"No es un resultado aislado: esta costa lleva dos años por delante de Bávaro y Punta Cana.",read:2,
+body:()=>`
+<p>De enero a mayo de 2026, los hoteles de Bayahíbe tuvieron una ocupación media del 92%, la más alta de toda República Dominicana. Justo detrás quedaron La Romana, con un 90%, y Bávaro, Punta Cana, con un 88%.</p>
+${chart({title:"Ocupación hotelera, enero a mayo de 2026",items:[["Bayahíbe",92,"92%",1],["La Romana",90,"90%"],["Bávaro, Punta Cana",88,"88%"]]})}
+<p>No es un resultado puntual. Ya en 2025 la zona de La Romana y Bayahíbe tuvo una ocupación media del 82,4%, por encima de Bávaro, Punta Cana, con un 81,6%.</p>
+<h2>¿Qué significa para el inversionista?</h2>
+<p>Una ocupación alta significa demanda turística estable durante todo el año. El carácter más tranquilo de esta parte de la costa atrae a huéspedes que buscan calma, buceo y excursiones a la isla Saona.</p>
+${cta("¿Piensas comprar en esta costa?","Escríbeme y te cuento más.")}`,
+src:"Publicación original en polaco en LinkedIn."},
+
+{slug:"record-remesas",li:1,lang:"PL",cat:"Economía y política",date:"21 dic 2026",scene:"beach",pal:"gold",alt:"villas con piscina en Punta Cana",label:"ECONOMÍA",gTitle:"Récord de remesas",fig:"US$11.613,3 millones de enero a noviembre",
+title:"Récord de remesas hacia República Dominicana",dek:"Uno de los pilares menos visibles, pero más importantes, del mercado.",read:2,
+body:()=>`
+<p>De enero a noviembre de 2026, los dominicanos que viven en el extranjero enviaron al país US$11.613,3 millones. Son US$845,3 millones más que un año antes, un 7,9%, y el resultado más alto de la historia para ese periodo. El Banco Central espera cerrar el año con más de US$12.600 millones.</p>
+${key([["Remesas enero a noviembre 2026","US$11.613,3 millones"],["Aumento","+US$845,3 millones (+7,9%)"],["Previsión para todo 2026","más de US$12.600 millones"]])}
+<p>Ese dinero llega a familias de todo el país y, junto con el turismo, las exportaciones y la inversión extranjera, forma un flujo constante de dólares hacia la economía.</p>
+<h2>¿Qué significa para el inversionista?</h2>
+<p>La entrada constante de dólares apoya la estabilidad del peso y el poder adquisitivo de las familias. Además, buena parte de la diáspora invierte en inmuebles en el país, lo que sostiene la demanda de vivienda.</p>
+${cta("¿Quieres entender qué mueve el mercado inmobiliario en RD?","Escríbeme y te lo explico.")}`,
+src:"Publicación original en polaco en LinkedIn."},
+
+{slug:"construccion-crece",li:1,lang:"PL",cat:"Economía y política",date:"22 dic 2026",scene:"city",pal:"noon",alt:"render de un edificio boutique en Cap Cana",label:"ECONOMÍA",gTitle:"La construcción acelera",fig:"+15,6% interanual en octubre",
+title:"La construcción en República Dominicana acelera",dek:"En octubre fue el sector que más creció de toda la economía.",read:2,
+body:()=>`
+<p>En octubre de 2026, el sector de la construcción creció un 15,6% interanual. Es el mejor resultado de todos los sectores del país, según datos del Banco Central.</p>
+${chart({title:"Crecimiento interanual, octubre de 2026",items:[["Construcción",15.6,"15,6%",1],["Economía total",5.4,"5,4%"]],note:"Fuente: Banco Central RD. Previsión para todo 2026: alrededor del 4,5%."})}
+<p>La economía en su conjunto creció un 5,4% ese mes, y la previsión para todo 2026 ronda el 4,5%. El impulso viene de la inversión privada en vivienda y locales comerciales y de los proyectos públicos de infraestructura.</p>
+<h2>¿Qué significa para el inversionista?</h2>
+<p>Más obras significan más proyectos nuevos donde elegir, pero también más competencia. Cada vez importa más quién construye, en qué ubicación y con qué fecha de entrega. Conviene revisar bien al desarrollador antes de firmar.</p>
+${cta("¿Buscas un proyecto confiable en Bávaro, Punta Cana o Bayahíbe, Dominicus?","Agenda una breve conversación inicial conmigo.")}`,
+src:"Publicación original en polaco en LinkedIn."},
+
+{slug:"feliz-navidad-caribe",li:1,lang:"PL",cat:"Lifestyle",date:"24 dic 2026",scene:"hammock",pal:"coral",alt:"Wiktoria en una terraza frente al mar",label:"LIFESTYLE",gTitle:"Feliz Navidad desde el Caribe",fig:"",
+title:"Feliz Navidad desde el Caribe",dek:"En República Dominicana la Navidad huele a mar.",read:1,
+body:()=>`
+<p>En República Dominicana la Navidad huele a mar, y la cena de Nochebuena muchas veces se celebra en el jardín o en la terraza, con merengue y bachata de fondo.</p>
+<p>Gracias a todos los que este año confiaron en mí para elegir su propiedad, y a quienes simplemente leen mis publicaciones y me hacen preguntas. Cada conversación con ustedes me motiva.</p>
+<p>Les deseo unas fiestas tranquilas y cálidas, mucha salud y valor para cumplir sus planes en el nuevo año. Quizás en 2027 hagan realidad el sueño de tener su propio lugar en el Caribe o en otro rincón del mundo.</p>
+${cta("¿Hablamos después de las fiestas?","Estoy a tu disposición.")}`,
+src:"Publicación original en polaco en LinkedIn."},
+
+{slug:"la-altagracia-habitaciones",li:1,lang:"PL",cat:"Mercado inmobiliario",date:"25 dic 2026",scene:"resort",pal:"noon",alt:"campo de golf y edificios en Cocotal, Bávaro",label:"MERCADO",gTitle:"25.825 habitaciones en construcción",fig:"La Altagracia: 54.962 habitaciones hoteleras",
+title:"En La Altagracia se construyen más de 25.000 habitaciones",dek:"La provincia de Bávaro y Punta Cana ya tiene más de la mitad de la oferta hotelera del país.",read:2,
+body:()=>`
+<p>La Altagracia, la provincia donde están Bávaro y Punta Cana, tiene hoy 54.962 habitaciones hoteleras y una ocupación media del 78,6%. Es más de la mitad de toda la oferta hotelera de República Dominicana.</p>
+<p>Según el sistema de información turística del Ministerio de Turismo (Situr), hay otras 25.825 habitaciones en construcción. Solo en 2025 se aprobaron en la provincia proyectos turísticos por US$2.375 millones, y en 2026 se esperan unas 5.000 habitaciones hoteleras nuevas.</p>
+${chart({title:"Habitaciones hoteleras en La Altagracia",items:[["En operación",54962,"54.962",1],["En construcción",25825,"25.825"]],note:"Fuente: Situr, Ministerio de Turismo."})}
+<h2>¿Qué significa para el inversionista?</h2>
+<p>Los inversionistas hoteleros apuestan por esta región a largo plazo. Los nuevos hoteles atraen más aerolíneas, trabajadores y servicios, y eso sostiene la demanda de vivienda y alquiler. A la vez crece la competencia, por eso la ubicación y la calidad del proyecto pesan cada vez más.</p>
+${cta("¿Buscas una propiedad en Bávaro, Punta Cana o Bayahíbe, Dominicus?","Agenda una breve conversación inicial conmigo.")}`,
+src:"Publicación original en polaco en LinkedIn."},
+
+{slug:"tasas-de-interes",li:1,lang:"PL",cat:"Economía y política",date:"26 dic 2026",scene:"balcony",pal:"jade",alt:"terraza con jacuzzi y vista al golf",label:"ECONOMÍA",gTitle:"Tasas de interés sin cambios",fig:"Tasa de referencia: 5,50%",
+title:"Las tasas de interés en República Dominicana, sin cambios",dek:"El Banco Central mantuvo su tasa de referencia en noviembre de 2026.",read:2,
+body:()=>`
+<p>En noviembre de 2026, el Banco Central de República Dominicana mantuvo su tasa de política monetaria en el 5,50%. Es la segunda decisión seguida sin cambios, después de la subida de septiembre.</p>
+<p>El banco destaca la buena salud de la economía y espera que la inflación vuelva a su meta.</p>
+${key([["Tasa de política monetaria","5,50%"],["Decisión","sin cambios, por segunda vez seguida"],["Último cambio","subida en septiembre de 2026"]])}
+<h2>¿Qué significa para el inversionista?</h2>
+<p>Una política monetaria estable da previsibilidad. La mayoría de los inmuebles en las zonas turísticas se compran en dólares, y los desarrolladores ofrecen planes de pago cómodos durante la construcción, así que el comprador extranjero no necesita un préstamo local.</p>
+${cta("¿Piensas comprar en Bávaro, Punta Cana o Bayahíbe, Dominicus?","Escríbeme y te explico cómo funcionan los planes de pago.")}`,
+src:"Publicación original en polaco en LinkedIn."},
+
 ];
+const TR={pl:{
+"ley-30-26":{label:"PRAWO I PODATKI",gTitle:"Nowe prawo podatkowe na Dominikanie",fig:"10% podatku od zysku ze sprzedaży, wcześniej do 25%",
+title:"Nowe prawo podatkowe na Dominikanie (ustawa 30-26): co zmienia się przy zakupie i sprzedaży nieruchomości",dek:"Najszersza reforma podatkowa ostatnich lat już obowiązuje. Wyjaśniam bez żargonu, co oznacza dla tych, którzy kupują, sprzedają lub wynajmują.",
+body:()=>`
+<p>18 czerwca 2026 roku podpisano ustawę 30-26 o środkach na rzecz wzrostu gospodarczego, uproszczenia podatków i łagodzenia skutków kryzysu międzynarodowego. To najszersza reforma podatkowa od lat i bezpośrednio dotyczy każdego, kto ma lub chce mieć nieruchomość na Dominikanie.</p>
+<p>Wielu moich klientów pyta, co się dla nich zmienia. Oto najważniejsze punkty.</p>
+<h2>Sprzedajesz: podatek od zysku spada do 10%</h2>
+<p>Do tej pory zysk osoby fizycznej ze sprzedaży nieruchomości doliczano do jej dochodu i opodatkowywano według skali podatku dochodowego, sięgającej 25%. Według nowej ustawy ten zysk podlega jednolitej stawce <strong>10%, jako płatność jednorazowa i ostateczna</strong>. Podatek rozlicza się w ciągu sześciu miesięcy od przeniesienia własności.</p>
+${chart({title:"Maksymalny podatek od zysku ze sprzedaży nieruchomości (osoba fizyczna)",items:[["Wcześniej",25,"do 25%"],["Według ustawy 30-26",10,"10%",1]],note:"Źródło: ustawa 30-26, artykuł 14 (nowy artykuł 296-1 Kodeksu podatkowego)."})}
+<p>Uproszczony przykład: jeśli kupiłeś za 150 000 USD i sprzedajesz za 200 000 USD, od zysku 50 000 USD zapłacisz 5 000 USD zamiast nawet 12 500 USD. Dokładny sposób liczenia podstawy wciąż określa DGII, więc traktuj to tylko orientacyjnie.</p>
+<h2>Zwolnienia, które warto znać</h2>
+<ul><li>Osoby powyżej 65 roku życia, które sprzedają swoje główne miejsce zamieszkania, są zwolnione z tego podatku.</li><li>Ustawa przewiduje też zwolnienie, gdy pieniądze ze sprzedaży głównego miejsca zamieszkania zostaną zainwestowane w inne główne miejsce zamieszkania.</li></ul>
+${pic('obra-edificio','Wizyta na budowie jednego z projektów.')}
+<h2>Wynajmujesz firmom: potrącenie 15%</h2>
+<p>Potrącenie od czynszu płaconego osobom fizycznym rośnie z 10% do 15% i ma charakter płatności ostatecznej. Dotyczy to przede wszystkim osób wynajmujących nieruchomość firmie.</p>
+<h2>Amnestia podatkowa do 31 grudnia 2026</h2>
+<p>Ustawa otworzyła amnestię, która pozwala uregulować zaległości i zaniedbania podatkowe. Jeśli masz coś do wyjaśnienia z DGII w związku z nieruchomością, to dobry moment, żeby to sprawdzić.</p>
+<h2>Co jeszcze wymaga wyjaśnienia</h2>
+<p>Ustawa nie określa szczegółowo, od jakiej podstawy liczy się 10%. DGII przedstawiła do konsultacji projekt normy, która ma to doprecyzować. Do czasu wersji ostatecznej każda sprzedaż zasługuje na wyliczenie przez specjalistę.</p>
+${key([["Podpisanie ustawy","18 cze 2026"],["Zysk kapitałowy (osoba fizyczna)","10%"],["Termin zapłaty","6 miesięcy"],["Potrącenie od czynszu dla osób fizycznych","15%"],["Amnestia podatkowa","do 31 gru 2026"]])}
+<h2>Moja rada</h2>
+<p>Zanim sprzedasz albo zdecydujesz, jak kupić (na siebie czy przez firmę), skonsultuj swoją sytuację z prawnikiem. Współpracuję z zaufaną kancelarią i mogę Cię z nią skontaktować, żeby transakcja była dobrze przygotowana od pierwszego dnia.</p>
+${cta("Sprzedajesz nieruchomość na Dominikanie?","Pomogę Ci oszacować, ile zostanie Ci na czysto po nowych przepisach.")}`,
+src:"Ustawa 30-26 (Prezydencja Republiki); PwC Interamericas; Deloitte Tax Flash, 3 lipca 2026; KPMG, Novedades fiscales czerwiec 2026; projekt normy ogólnej DGII o zyskach kapitałowych."},
+
+"turismo-record":{label:"RYNEK",gTitle:"Rekordowy rok turystyki",fig:"11 093 248 odwiedzających od stycznia do listopada 2026",
+title:"Rekordowy rok turystyki na Dominikanie: co to oznacza dla Twojej inwestycji w Punta Cana",dek:"Kraj zamknie 2026 rok najwyższą liczbą odwiedzających w historii. Oto liczby i ich znaczenie dla wynajmu wakacyjnego.",
+body:()=>`
+<p>Dominikana przyjęła <strong>11 093 248 odwiedzających od stycznia do listopada 2026 roku</strong>, co jest nowym rekordem. A przed nami był jeszcze grudzień, serce wysokiego sezonu. Ministerstwo Turystyki zakłada zamknięcie roku wynikiem 12,5 miliona, powyżej 11 676 901 odwiedzających z 2025 roku, który był dotąd najlepszy w historii.</p>
+${chart({title:"Odwiedzający narastająco w 2026 roku (mln)",items:[["Sty do maj",5.64,"5,64"],["Sty do cze",6.62,"6,62"],["Sty do lip",7.70,"7,70"],["Sty do sie",8.56,"8,56"],["Sty do paź",10.04,"10,04"],["Sty do lis",11.09,"11,09",1]],note:"Źródło: Ministerstwo Turystyki (MITUR), raporty miesięczne 2026."})}
+<h2>Skąd przyjeżdżają</h2>
+<p>Rekord napędza pięć rynków: Stany Zjednoczone, Kanada, Argentyna, Kolumbia i Francja. Amerykanie przylatują właściwie przez cały rok, a Europejczycy głównie zimą, kiedy ceny za noc są najwyższe.</p>
+<h2>I chcą wracać</h2>
+<p>W ostatniej ankiecie ministerstwa zadowolenie turystów wyniosło 4,4 na 5, a 94% zadeklarowało, że wróci. Gość, który wraca, często rezerwuje bezpośrednio, zostaje dłużej i poleca miejsce innym.</p>
+${pic('terraza-villa','Willa otwarta na ogród i basen, czyli to, czego szuka wielu gości.')}
+<h2>Co to oznacza dla inwestora</h2>
+<p>Każdy turysta potrzebuje noclegu, a coraz więcej z nich wybiera apartament zamiast hotelu. W lipcu obłożenie hoteli sięgnęło 76%, co pokazuje, że popyt nie kończy się na wysokim sezonie.</p>
+<p>Większość tego ruchu skupia się na wschodnim wybrzeżu: w Bávaro, Punta Cana oraz Bayahíbe, Dominicus. Tam dobrze wybrany apartament ma największe szanse na wynajem przez cały rok.</p>
+<h2>Jak wybrać nieruchomość pod wynajem</h2>
+<ul><li>Lokalizacja blisko plaży i usług, w rozsądnej odległości od lotniska.</li><li>Osiedle z dobrymi częściami wspólnymi i profesjonalnym zarządem.</li><li>Projekty z CONFOTUR, które obniżają koszty zakupu i utrzymania.</li></ul>
+<p>Sama nie zajmuję się zarządzaniem najmem, ale polecam zaufane firmy zarządzające, w zależności od lokalizacji nieruchomości.</p>
+${key([["Odwiedzający od stycznia do listopada 2026","11 093 248"],["Sam listopad","1 049 772 (+4,9%)"],["Oficjalny cel na 2026","12,5 mln"],["Zadowolenie","4,4 na 5"],["Chce wrócić","94%"]])}
+${cta("Chcesz zobaczyć projekty z największym potencjałem wynajmu?","Wyślę Ci mój wybór dopasowany do budżetu.")}`,
+src:"Ministerstwo Turystyki / Prezydencja Republiki, grudzień 2026; El Día; El Caribe; Revista Mercado."},
+
+"saona-catalina-bayahibe":{label:"MIEJSCA WARTE ODWIEDZENIA",gTitle:"Saona, Catalina i Bayahíbe",fig:"Moje ulubione wycieczki",
+title:"Saona, Catalina i Bayahíbe: moje ulubione wycieczki (od osoby, która sama organizowała rejsy katamaranem)",dek:"Zanim zajęłam się nieruchomościami, spędziłam lata na morzu, organizując rejsy katamaranem wzdłuż wybrzeża. Oto miejsca, do których zawsze wracam.",
+body:()=>`
+<p>Zanim zajęłam się nieruchomościami, organizowałam rejsy katamaranem wzdłuż wybrzeża Bávaro i Punta Cana. To były lata wczesnych pobudek, spokojnego morza i obserwowania twarzy ludzi, gdy woda zmienia kolor z niebieskiego na turkusowy. Od tamtej pory mam swoje ulubione miejsca i dziś o nich opowiem.</p>
+${pic('terraza-mar','Nad morzem, gdzie czuję się najlepiej.')}
+<h2>Wyspa Saona</h2>
+<p>To najbardziej znana wycieczka w kraju i nie bez powodu. Wyspa należy do Parku Narodowego Wschodu: biały piasek, palmy pochylone nad wodą i prawie żadnej zabudowy. Po drodze większość łodzi zatrzymuje się przy naturalnym basenie, piaszczystej płyciźnie na środku morza, gdzie woda sięga do pasa.</p>
+<p>Moja rada: wypłyń jak najwcześniej. Przed południem przypływają duże grupy i magia rozkłada się na wiele osób.</p>
+<h2>Wyspa Catalina</h2>
+<p>Jeśli lubisz snorkeling albo nurkowanie, Catalina jest dla Ciebie. Woda jest tak przejrzysta, że z powierzchni widać koralowce i ryby. Jest mniejsza i spokojniejsza niż Saona, idealna na bardziej relaksujący dzień.</p>
+<h2>Bayahíbe i Dominicus</h2>
+<p>Bayahíbe to wioska rybacka z kolorowymi łodziami, z której wypływa wiele takich wycieczek. Tuż obok jest plaża Dominicus, ze spokojną wodą i drobnym piaskiem. To najspokojniejsza strona wschodniego wybrzeża i coraz więcej osób wybiera ją do życia lub na inwestycję.</p>
+<h2>Moje siedem praktycznych rad</h2>
+<ul><li>Krem z filtrem bezpieczny dla rafy.</li><li>Trochę gotówki w peso lub dolarach.</li><li>Kapelusz i koszulka z długim rękawem na łódź.</li><li>Woda, nawet jeśli wycieczka obejmuje napoje.</li><li>Nie dotykaj rozgwiazd i nie wyjmuj ich z wody.</li><li>Wybieraj organizatorów z dobrymi opiniami i kamizelkami dla wszystkich.</li><li>Telefon trzymaj w wodoszczelnym etui.</li></ul>
+<h2>A gdybyś chciał zostać?</h2>
+<p>Wielu moich klientów poznało Bayahíbe podczas wycieczki, a po latach wróciło, żeby kupić nieruchomość. Jeśli masz podobnie, mogę pokazać Ci nieruchomości w Bayahíbe, Dominicus.</p>
+${cta("Zakochałeś się w Bayahíbe?","Zobacz moje nieruchomości w Bayahíbe, Dominicus albo napisz, a opowiem Ci, jak się tu żyje.")}`,
+src:"Własne doświadczenie."},
+
+"confotur-2027":{label:"PRAWO I PODATKI",gTitle:"CONFOTUR w 2027 roku",fig:"0% podatku od przeniesienia własności i do 15 lat bez IPI",
+title:"CONFOTUR w 2027 roku: czy ulgi podatkowe przy zakupie nieruchomości na Dominikanie nadal obowiązują?",dek:"Po reformie podatkowej z 2026 roku wielu inwestorów pyta, czy CONFOTUR wciąż istnieje. Krótka odpowiedź brzmi: tak.",
+body:()=>`
+<p>Ustawa 158-01, znana jako CONFOTUR i zmieniona ustawą 195-13, to jeden z głównych powodów, dla których zagraniczni inwestorzy wybierają Dominikanę. Po reformie podatkowej z 2026 roku najczęściej słyszę pytanie, czy nadal obowiązuje.</p>
+<h2>Ile oszczędzasz</h2>
+<p>Jeśli kupujesz w projekcie z aktualną klasyfikacją CONFOTUR:</p>
+<ul><li>Nie płacisz podatku od przeniesienia własności, który standardowo wynosi 3% wartości nieruchomości.</li><li>Jesteś zwolniony z rocznego podatku od nieruchomości (IPI) w okresie zwolnienia projektu, do 15 lat od zakończenia budowy.</li></ul>
+${chart({title:"Podatek od przeniesienia własności przy zakupie za 200 000 USD",items:[["Bez CONFOTUR",6000,"6 000 USD"],["Z CONFOTUR",60,"0 USD",1]],note:"Wyliczenie: 3% wartości nieruchomości. Do tego dochodzi roczna oszczędność na IPI."})}
+<h2>Czy reforma z 2026 roku go zlikwidowała?</h2>
+<p>Nie. Ustawa 30-26 nie uchyla żadnych ulg z ustawy 158-01 ani nie zmienia jej artykułów. Co więcej, artykuł 5 ustawy 158-01 zakazuje wprowadzania nowych obciążeń podatkowych w okresie zwolnienia już sklasyfikowanych projektów.</p>
+<p>Jest jeden niuans: nowa ustawa ogranicza łączenie kilku ulg dla tej samej działalności. Dotyczy to głównie deweloperów, a nie kupującego, ale warto śledzić, jak zastosuje to DGII.</p>
+${pic('garden-breeze','Osiedle z basenem w stylu laguny w Dominicus, Bayahíbe.')}
+<h2>Jak sprawdzić, czy projekt ma CONFOTUR</h2>
+<ul><li>Poproś o rezolucję klasyfikacyjną projektu, nie tylko o broszurę.</li><li>Sprawdź, czy rezolucja jest aktualna i dotyczy etapu, w którym kupujesz.</li><li>Niech Twój prawnik ją sprawdzi przed podpisaniem umowy.</li></ul>
+${key([["Ustawa","158-01, zmieniona ustawą 195-13"],["Podatek od przeniesienia własności","0% (standardowo 3%)"],["IPI","zwolnienie do 15 lat"],["Wpływ ustawy 30-26","nie uchyla ulg"]])}
+${pic('certificado-aei','Z moim certyfikatem Stowarzyszenia Agentów i Firm Nieruchomości (AEI).')}
+<p>Uwaga: nie każdy projekt ma CONFOTUR. To jedna z pierwszych rzeczy, które sprawdzam, wybierając nieruchomości dla moich klientów.</p>
+${cta("Chcesz listę projektów z zatwierdzonym CONFOTUR?","Wyślę Ci ją na WhatsApp, z cenami i etapami budowy.")}`,
+src:"Ustawa 158-01 (DGII); Pellerano &amp; Herrera, ustawa 158-01 CONFOTUR a ustawa 30-26; inmobiliario.do; Global Property Guide."},
+
+"precios-punta-cana-2026":{label:"RYNEK NIERUCHOMOŚCI",gTitle:"Ceny nieruchomości w Punta Cana 2026",fig:"+13,7% rok do roku, średnio 2 643 USD za m²",
+title:"Ceny nieruchomości w Punta Cana w 2026 roku: przewodnik po okolicach",dek:"Nowe apartamenty w Punta Cana drożeją szybciej niż w stolicy. Wyjaśniam, która okolica pasuje do jakiego rodzaju inwestycji.",
+body:()=>`
+<p>Według Global Property Guide ceny nowych apartamentów w Punta Cana wzrosły w trzecim kwartale 2026 roku o <strong>13,7% rok do roku</strong>, do średnio <strong>2 643 USD za metr kwadratowy</strong>. W Santo Domingo średnia wyniosła 2 313 USD, przy wzroście o 5,4%.</p>
+${chart({title:"Średnia cena nowych apartamentów, III kwartał 2026 (USD za m²)",items:[["Punta Cana",2643,"2 643 USD",1],["Santo Domingo",2313,"2 313 USD"]],note:"Źródło: Global Property Guide, aktualizacja z października 2026. To ceny ofertowe, nie transakcyjne."})}
+<p>Rynek nadal rośnie, ale jest bardziej wymagający niż w latach odbicia po pandemii. Dziś lokalizacja liczy się bardziej niż kiedykolwiek.</p>
+<h2>Bávaro</h2>
+<p>Najbardziej poszukiwana okolica pod wynajem wakacyjny. Plaża, restauracje, centra handlowe i największa oferta projektów, od studiów po penthouse’y.</p>
+<h2>Cap Cana</h2>
+<p>Segment luksusowy: marina, pola golfowe, bezpieczeństwo i wille najwyższej klasy. Wybierają ją ci, którzy szukają ekskluzywności i drugiego domu na najwyższym poziomie.</p>
+<h2>Punta Cana Village i okolice</h2>
+<p>Do życia przez cały rok: szkoły, przychodnie, supermarkety i kilka minut do lotniska. Bardzo popularne wśród rodzin i osób pracujących zdalnie.</p>
+<h2>Bayahíbe, Dominicus</h2>
+<p>Spokojna alternatywa na wschodnim wybrzeżu, z plażą o łagodnej wodzie i jednym z najwyższych obłożeń hoteli w kraju. Idealna dla tych, którzy chcą uciec od zgiełku, nie rezygnując z rentowności.</p>
+${key([["Wzrost rok do roku, nowe apartamenty w Punta Cana","13,7%"],["Średnia cena","2 643 USD / m²"],["Santo Domingo","2 313 USD / m² (+5,4%)"],["Okres","III kwartał 2026"]])}
+<h2>Ile możesz kupić za swój budżet?</h2>
+<p>Na podstawie mojej aktualnej oferty mogę Ci powiedzieć, co naprawdę jest dostępne w każdym przedziale, za 150 000 USD, 300 000 USD albo ponad 500 000 USD, i gdzie Twoje pieniądze pracują najlepiej.</p>
+${pic('terraza-golf','Taras z jacuzzi i widokiem na pole golfowe w Cocotal, Bávaro.')}
+${cta("Podaj mi swój budżet","Wyślę Ci trzy prawdziwe propozycje dopasowane do Ciebie.")}`,
+src:"Global Property Guide przez inmobiliario.do, październik 2026."},
+
+"miches":{label:"NOWE KIERUNKI",gTitle:"Miches",fig:"500 mln USD w nowe luksusowe resorty",
+title:"Miches: nowy luksusowy kierunek na Dominikanie. Czy warto tu inwestować?",dek:"Jeszcze kilka lat temu prawie nikt nie mówił o Miches. Dziś przyjeżdżają tu wielkie sieci hotelowe. Opowiem, co zobaczyć i na co uważać przed zakupem.",
+body:()=>`
+<p>Miches, w prowincji El Seibo, leży na północno wschodnim wybrzeżu, około dwóch godzin jazdy od Punta Cana. Przez lata było dobrze strzeżonym sekretem: prawie dzikie plaże, zielone góry schodzące do morza i bardzo mało turystów. To szybko się zmienia.</p>
+<h2>Co zobaczyć</h2>
+<ul><li><strong>Playa Esmeralda:</strong> jasny piasek i szmaragdowa woda, z górami w tle.</li><li><strong>Montaña Redonda:</strong> punkt widokowy z huśtawkami i widokiem na zatokę i lagunę Redonda.</li><li><strong>Laguna Redonda:</strong> namorzyny i przejażdżki łodzią.</li></ul>
+${pic('miches-montana','Droga na Montaña Redonda z zatoką w tle. Zdjęcie: Seibano17, CC BY-SA 4.0, Wikimedia Commons.')}
+<h2>Hotele, które wszystko zmieniły</h2>
+<p>W ostatnich latach otwarto Zemi Miches z Curio Collection by Hilton, inwestycję o wartości 225 mln USD, oraz hotele Dreams i Secrets Playa Esmeralda. Na targach FITUR 2026 Meliá i Grupo Puntacana podpisały umowę na przyszły Paradisus Miches i ogłoszono kolejne 500 mln USD w nowe luksusowe resorty.</p>
+${chart({title:"Inwestycje hotelowe ogłoszone lub zrealizowane w Miches",items:[["Nowe resorty (FITUR 2026)",500,"500 mln USD",1],["Zemi Miches by Hilton",225,"225 mln USD"]],note:"Źródła: Hosteltur; Prezydencja Republiki."})}
+<p>W dłuższej perspektywie plan rozwoju Miches przewiduje 3 756 pokoi hotelowych.</p>
+<h2>Kupować teraz?</h2>
+<p><strong>Za:</strong> niższe ceny wejścia niż w Punta Cana i kierunek, który rośnie dzięki kapitałowi międzynarodowych sieci.</p>
+<p><strong>Na co uważać:</strong> usługi wciąż się rozwijają, a odsprzedaż jest mniej płynna niż w ugruntowanych okolicach. To inwestycja dla osób myślących średnio i długoterminowo.</p>
+${key([["Lokalizacja","El Seibo, północno wschodnie wybrzeże"],["Zemi Miches (Hilton)","225 mln USD"],["Nowe resorty ogłoszone na FITUR 2026","500 mln USD"],["Planowane pokoje w dłuższej perspektywie","3 756"]])}
+${cta("Interesuje Cię Miches?","Dam Ci znać, gdy pojawią się nowe projekty warte uwagi.")}`,
+src:"Hosteltur (FITUR 2026); Prezydencja Republiki; Diario Libre; Revista Mercado."},
+
+"economia-2026-2027":{label:"GOSPODARKA I POLITYKA",gTitle:"Gospodarka Dominikany 2026 i 2027",fig:"Prognoza wzrostu PKB na 2027 rok: od 4,0% do 4,5%",
+title:"Gospodarka Dominikany w 2026 i 2027 roku: dlaczego inwestorzy wciąż wybierają ten kraj",dek:"Po wolniejszym 2025 roku gospodarka znów przyspieszyła. Oto oficjalne dane i ich znaczenie dla kupujących w dolarach.",
+body:()=>`
+<p>W 2025 roku gospodarka Dominikany urosła o 2,1%, poniżej swojego zwykłego tempa. Na 2026 rok Bank Centralny prognozował powrót do wzrostu bliskiego 4%, a dane z roku to potwierdziły: w czerwcu aktywność wzrosła o 6,4% rok do roku, najszybciej od kwietnia 2024.</p>
+${chart({title:"Wzrost realnego PKB (%)",items:[["2024",5.0,"5,0%"],["2025",2.1,"2,1%"],["2026 (szacunek)",4.6,"4,6%",1],["2027 (prognoza)",4.25,"4,0 do 4,5%"]],note:"Źródła: Bank Centralny Republiki Dominikany; szacunek na koniec 2026 Vittorio Corbo. 2027: przedział Banku Centralnego, pokazany jego środek."})}
+<h2>Lider regionu</h2>
+<p>Bank Światowy w raporcie z października 2026 przewiduje dla kraju wzrost o 4,7%, najwyższy w Ameryce Łacińskiej razem z Paragwajem. Były prezes Banku Centralnego Chile, Vittorio Corbo, szacuje 4,6% na koniec 2026 roku i stawia Dominikanę na czele regionu.</p>
+<h2>Inflacja pod kontrolą</h2>
+<p>Inflacja utrzymuje się w przedziale docelowym Banku Centralnego, czyli 4% z tolerancją jednego punktu w górę lub w dół. Dla inwestora oznacza to bardziej przewidywalne koszty.</p>
+<h2>Kapitał zagraniczny na rekordowym poziomie</h2>
+<p>W 2025 roku kraj przyciągnął 5 032 mln USD bezpośrednich inwestycji zagranicznych, czwarty rekord z rzędu. Energetyka i turystyka skupiają dużą część tego kapitału, a za nimi idą nowe drogi, hotele i miejsca pracy.</p>
+<h2>Na co uważać</h2>
+<p>Same instytucje wskazują ryzyka: ceny energii, handel międzynarodowy i warunki finansowania. Prognozy to nie gwarancje, dlatego każdy zakup powinien zaczynać się od rzetelnej analizy lokalizacji.</p>
+${key([["PKB 2025","2,1%"],["Wzrost w czerwcu 2026","6,4% rok do roku"],["Prognoza Banku Światowego na 2026","4,7%"],["Prognoza Banku Centralnego na 2027","od 4,0% do 4,5%"],["Cel inflacyjny","4% ± 1"]])}
+${pic('boutique-capcana','Wizualizacja nowego butikowego projektu w Cap Cana.')}
+${cta("Chcesz inwestować w oparciu o dane, a nie tylko piękne zdjęcia?","Porozmawiajmy, która lokalizacja i jaki typ nieruchomości mają sens dla Ciebie.")}`,
+src:"Bank Centralny Republiki Dominikany; Ministerstwo Finansów, Panorama makroekonomiczna 2026 do 2030; Bank Światowy; CEPAL; Prezydencja Republiki; Infobae; Diario Libre."},
+
+"cap-cana-guia":{label:"RYNEK NIERUCHOMOŚCI",gTitle:"Cap Cana",fig:"Ponad 9 700 pokoi działających i 9 000 w budowie",
+title:"Cap Cana: przewodnik dla tych, którzy chcą tu mieszkać i inwestować",dek:"Marina, golf, plaża i plan zagospodarowania realizowany od prawie 25 lat. Wyjaśniam, dlaczego Cap Cana to segment luksusowy rynku i na co zwrócić uwagę przed zakupem.",
+body:()=>`
+<p>Cap Cana leży na samym wschodnim krańcu Dominikany, kilka minut od Międzynarodowego Lotniska Punta Cana. Powstała prawie 25 lat temu według planu: prywatne miasto kurort z własną infrastrukturą, bezpieczeństwem, terenami zielonymi i usługami, od początku pomyślane dla luksusowej turystyki i życia na stałe.</p>
+<h2>Co ją wyróżnia</h2>
+<ul><li><strong>Marina Cap Cana:</strong> wewnętrzna marina z ponad 150 miejscami cumowniczymi i dostępem do jednego z najlepszych łowisk na Karaibach, słynna z wędkarstwa na marlina błękitnego.</li><li><strong>Punta Espada Golf Club:</strong> projekt Jacka Nicklausa, zaliczany do najlepszych pól na Karaibach i w Meksyku. Osiem z 18 dołków ma widok na morze.</li><li><strong>Playa Juanillo:</strong> biały piasek i krystalicznie czysta woda, z klubami plażowymi.</li><li><strong>Codzienne życie:</strong> międzynarodowa szkoła, ośrodek jeździecki, restauracje, sport i wydarzenia przez cały rok.</li></ul>
+${pic('rezydencje-capcana','Wizualizacja projektu mieszkaniowego w Cap Cana.')}
+<h2>Liczby, które pokazują wzrost</h2>
+<p>Według przewodniczącego rady, Fernanda Hazoury’ego, Cap Cana ma ponad 9 700 działających pokoi i ponad 9 000 w budowie. Inwestycje podmiotów zewnętrznych przekraczają 3 000 mln USD, a sama Cap Cana zainwestowała w infrastrukturę ponad 1 700 mln USD.</p>
+${chart({title:"Pokoje w Cap Cana (hotelowe i mieszkalne)",items:[["Działające",9700,"ponad 9 700",1],["W budowie",9000,"ponad 9 000"]],note:"Źródło: Revista Mercado, wypowiedzi Fernanda Hazoury’ego, 2026."})}
+<p>Jednym z największych projektów w realizacji jest Juanillo Village, ogłoszony na FITUR 2024: 22 działki przy plaży Juanillo pod butikowe hotele, condohotele, apartamenty, sklepy i kluby plażowe, z około 1 000 jednostek i inwestycją ponad 500 mln USD.</p>
+<h2>Co można kupić</h2>
+<ul><li><strong>Apartamenty</strong> na osiedlach przy Juanillo, marinie lub polach golfowych, często z myślą o wynajmie wakacyjnym.</li><li><strong>Wille</strong> przy polu golfowym lub w strefach mieszkalnych, jako drugi dom albo do życia przez cały rok.</li><li><strong>Działki</strong> pod budowę własnego domu w ramach planu zagospodarowania.</li></ul>
+<h2>Na co zwrócić uwagę</h2>
+<p>Cap Cana to segment luksusowy: ceny za metr i opłaty administracyjne są wyższe niż w Bávaro. W zamian dostajesz porządek, bezpieczeństwo i otoczenie, które utrzymuje wartość. Przed zakupem sprawdź, czy projekt ma CONFOTUR, co obejmuje opłata administracyjna i jak wygląda odsprzedaż w danej okolicy.</p>
+${key([["Lokalizacja","wschodni kraniec, przy lotnisku Punta Cana"],["Pokoje działające","ponad 9 700"],["W budowie","ponad 9 000"],["Golf","Punta Espada (Jack Nicklaus)"],["Juanillo Village","ok. 1 000 jednostek, ponad 500 mln USD"]])}
+${cta("Interesuje Cię Cap Cana?","Wyślę Ci projekty, które najbardziej lubię, z cenami i terminami oddania.")}`,
+src:"Revista Mercado; El Caribe; elDinero; El Nuevo Diario."},
+
+"un-dia-en-cap-cana":{label:"MIEJSCA WARTE ODWIEDZENIA",gTitle:"Jeden dzień w Cap Cana",fig:"Playa Juanillo, marina i golf Jacka Nicklausa",
+title:"Jeden dzień w Cap Cana: Juanillo, marina i Punta Espada",dek:"Nawet jeśli nie planujesz zakupu, Cap Cana warto odwiedzić. Oto plany, które polecam moim klientom, gdy przyjeżdżają poznać okolicę.",
+body:()=>`
+<p>Kiedy moi klienci przyjeżdżają oglądać nieruchomości w Cap Cana, zawsze radzę im zarezerwować jeden dzień tylko na odpoczynek. To najlepszy sposób, żeby zrozumieć, jak by się tu żyło.</p>
+<h2>Rano: Playa Juanillo</h2>
+<p>Juanillo to jedna z najpiękniejszych plaż wschodniego wybrzeża: biały piasek, palmy i krystalicznie czysta woda. Idealna na paddleboard, kajak albo snorkeling, z klubami plażowymi, w których można spokojnie spędzić poranek. Całe to wybrzeże należy do Sanktuarium Morskiego Arrecifes del Sureste, chronionego obszaru morskiego.</p>
+<h2>Południe: marina</h2>
+<p>Marina Cap Cana to towarzyskie serce okolicy: restauracje nad wodą, spacery i rejsy katamaranem. Jeśli lubisz wędkarstwo sportowe, stąd wypływają łodzie, które biły rekordy połowu i wypuszczania marlina błękitnego na Atlantyku.</p>
+<h2>Popołudnie: golf albo natura</h2>
+<ul><li><strong>Punta Espada:</strong> pole Jacka Nicklausa, z ośmioma dołkami nad Morzem Karaibskim. Nawet jeśli nie grasz, widok jest tego wart.</li><li><strong>Scape Park:</strong> przygoda i natura, z cenote Hoyo Azul jako główną atrakcją.</li><li><strong>Ośrodek jeździecki:</strong> przejażdżki konne i lekcje.</li></ul>
+<h2>Wydarzenia w ciągu roku</h2>
+<p>Cap Cana ma bardzo aktywny kalendarz sportowy: Ironman 70.3 Cap Cana, turnieje golfowe, zawody wędkarskie, polo i padel. Jeśli trafisz na któreś z nich, atmosfera jest wyjątkowa.</p>
+<h2>Moje rady</h2>
+<ul><li>Wjazd do Cap Cana jest kontrolowany: zabierz dokument tożsamości.</li><li>W wysokim sezonie rezerwuj kluby plażowe z wyprzedzeniem.</li><li>Przyjedź po południu do mariny, żeby zobaczyć zachód słońca.</li></ul>
+${key([["Plaża","Juanillo"],["Golf","Punta Espada, Jack Nicklaus"],["Marina","ponad 150 miejsc cumowniczych"],["Natura","Scape Park i Hoyo Azul"]])}
+${cta("Przyjeżdżasz poznać Cap Cana?","Organizuję wizyty w projektach, żebyś mógł spokojnie zobaczyć okolicę.")}`,
+src:"El Nuevo Diario; El Caribe; Revista Mercado; elDinero."},
+
+"puntacana-resort-historia":{label:"MIEJSCA WARTE ODWIEDZENIA",gTitle:"Puntacana Resort",fig:"Od 1969 roku",
+title:"Puntacana Resort: historia miejsca, które dało nazwę całemu kierunkowi",dek:"Wszystko zaczęło się w 1969 roku od dżungli, plaży i pomysłu. Tak powstała Punta Cana, która dziś przyjmuje większość turystów przylatujących do kraju.",
+body:()=>`
+<p>Dziś Punta Cana to najbardziej znana na świecie dominikańska marka turystyczna. Ale w 1969 roku, kiedy dominikański przedsiębiorca Frank Rainieri i nowojorski prawnik Theodore Kheel kupili ziemię na wschodnim krańcu wyspy, okolica nazywała się Yauya albo Punta Borrachón i była prawie w całości dżunglą i plażą.</p>
+<h2>Od dziesięciu domków do kierunku turystycznego</h2>
+<p>Pierwszy projekt był bardzo mały: klub plażowy z domkami dla około 40 gości, otwarty na początku lat siedemdziesiątych. Potem powstały szkoła dla lokalnej społeczności, Club Med w 1980 roku i przede wszystkim Międzynarodowe Lotnisko Punta Cana w 1984 roku, z pierwszym lotem z San Juan w Portoryko.</p>
+${key([["1969","zakup ziemi"],["1971","pierwszy klub plażowy"],["1984","otwarcie Międzynarodowego Lotniska Punta Cana"],["1997","Julio Iglesias i Oscar de la Renta zostają wspólnikami"],["2021","Frank Elías Rainieri obejmuje prezesurę grupy"]])}
+<p>To prywatne lotnisko zmieniło wszystko. Dziś Punta Cana przyjmuje około 60% turystów przylatujących do kraju drogą lotniczą.</p>
+<h2>Puntacana Resort & Club dziś</h2>
+<p>Resort zajmuje ponad 15 000 akrów i obejmuje hotel Tortuga Bay, jedyny w kraju z pięcioma diamentami AAA, The Westin Puntacana i Four Points by Sheraton Puntacana Village, a także pola golfowe, marinę i strefy mieszkalne.</p>
+<p>Grupo Puntacana rozwija się też poza swoim domem: uczestniczy w budowie Cabo Rojo w Pedernales i w przyszłym Paradisus Miches razem z Meliá.</p>
+<h2>Dlaczego to ważne dla inwestora</h2>
+<p>Historia Puntacana pokazuje coś, co widzę każdego dnia: tam, gdzie jest infrastruktura i długoterminowa wizja, wartość się utrzymuje. Zakup blisko lotniska i ugruntowanych społeczności to wciąż jedna z najbezpieczniejszych decyzji na wschodnim wybrzeżu.</p>
+${cta("Chcesz poznać okolice Puntacana?","Pokażę Ci, co jest dziś dostępne w resorcie i wokół niego.")}`,
+src:"Wikipedia (Frank Rainieri; Puntacana Resort and Club); puntacana.com; Grupo Puntacana; Revista Mercado; inmobiliario.do."},
+
+"vivir-en-puntacana-resort":{label:"RYNEK NIERUCHOMOŚCI",gTitle:"Życie w Puntacana Resort & Club",fig:"Corales: gospodarz turnieju PGA TOUR",
+title:"Życie w Puntacana Resort & Club: golf, morze i społeczność",dek:"Jedna z najbardziej ugruntowanych społeczności mieszkaniowych na Karaibach. Co oferuje i dla kogo zakup tutaj ma sens.",
+body:()=>`
+<p>Puntacana Resort & Club to nie tylko hotel: to społeczność mieszkaniowa z ponad pięćdziesięcioletnią historią, tuż przy Międzynarodowym Lotnisku Punta Cana. Wiele rodzin mieszka tu przez cały rok, inne wybierają ją jako drugi dom.</p>
+<h2>Golf światowej klasy</h2>
+<p>Największym symbolem jest Corales, zaprojektowane przez Toma Fazio i otwarte w 2010 roku, z dołkami na klifach nad morzem. To gospodarz turnieju Corales Puntacana Championship z cyklu PGA TOUR, który w 2026 roku rozegrano w lipcu z pulą nagród 4 mln USD. Następna edycja jest planowana od 15 do 18 lipca 2027 roku.</p>
+${key([["Pole","Corales, projekt Toma Fazio"],["Par","72"],["Długość","7 670 jardów"],["Pula nagród 2026","4 mln USD"],["Następny turniej","15 do 18 lipca 2027"]])}
+<p>Resort ma też pole La Cana, zaprojektowane przez P.B. Dye’a.</p>
+<h2>Hotele, plaża i usługi</h2>
+<p>Na terenie resortu znajdują się Tortuga Bay, The Westin Puntacana i Four Points by Sheraton Puntacana Village. W Puntacana Village są restauracje, sklepy i usługi, kilka minut od domu i od lotniska.</p>
+${pic('villa-tuluminati','Wizualizacja willi w Punta Cana, blisko plaży.')}
+<h2>Dla kogo to ma sens?</h2>
+<ul><li>Dla rodzin, które chcą mieszkać przez cały rok w bezpiecznym, ugruntowanym otoczeniu.</li><li>Dla golfistów i miłośników morza.</li><li>Dla osób szukających drugiego domu na wysokim poziomie, kilka minut od lotniska.</li></ul>
+<h2>Na co zwrócić uwagę</h2>
+<p>Podobnie jak w Cap Cana, ceny i opłaty administracyjne są w górnej części rynku. Warto porównać obie społeczności, które ze sobą sąsiadują, pod kątem stylu życia i budżetu. Przed decyzją zawsze sprawdź regulamin wspólnoty i to, jakie usługi obejmuje opłata.</p>
+${cta("Cap Cana czy Puntacana Resort?","Pomogę Ci porównać obie okolice na prawdziwych nieruchomościach.")}`,
+src:"PGA TOUR; puntacana.com; Grupo Puntacana; Golf Magic; Country Life."},
+
+"94-por-ciento-quiere-volver":{label:"RYNEK",gTitle:"94% turystów chce wrócić",fig:"35% USA · 18% Kanada",
+title:"94% turystów chce wrócić na Dominikanę",dek:"Kim są odwiedzający i dlaczego to dobra wiadomość dla właściciela apartamentu na wynajem.",
+body:()=>`
+<p>94% turystów, którzy odwiedzili Dominikanę w 2026 roku, deklaruje, że chce wrócić. Tak wynika z ankiety Ministerstwa Turystyki, opublikowanej razem z danymi za listopad.</p>
+<p>Kim są ci goście? 35% to Amerykanie, 18% Kanadyjczycy, dalej Kolumbia (8%) i Argentyna (7%). Europejczycy najchętniej przylatują zimą: w styczniu 2026 stanowili 14,1% zagranicznych turystów, a przyjazdy z Europy wzrosły o 12% rok do roku.</p>
+${chart({title:"Skąd przyjeżdżają odwiedzający",items:[["Stany Zjednoczone",35,"35%",1],["Kanada",18,"18%"],["Kolumbia",8,"8%"],["Argentyna",7,"7%"]],note:"Źródło: Ministerstwo Turystyki RD."})}
+<p>Dla właściciela apartamentu na wynajem to bardzo dobra wiadomość. Amerykanie i Kanadyjczycy przylatują właściwie przez cały rok, a Europejczycy dokładają do tego zimowy sezon. Goście, którzy wracają, często rezerwują bezpośrednio, zostają dłużej i polecają miejsce znajomym.</p>
+<p>Dlatego przy wyborze nieruchomości pod wynajem zawsze patrzę nie tylko na cenę, ale też na to, kto będzie w niej mieszkał.</p>
+${cta("Masz pytania o wynajem krótkoterminowy?","W Bávaro, Punta Cana albo Bayahíbe, Dominicus. Napisz do mnie.")}`,
+src:"Ministerstwo Turystyki RD, Bank Centralny RD, elDinero."},
+
+"cabo-rojo-pedernales":{label:"NOWE KIERUNKI",gTitle:"Cabo Rojo, Pedernales",fig:"Ok. 3 mld USD planowanych inwestycji",
+title:"Cabo Rojo, Pedernales: nowy kierunek budowany od zera",dek:"Podczas gdy cała uwaga skupia się na wschodnim wybrzeżu, rząd rozwija zupełnie nowe centrum turystyczne na południowym zachodzie.",
+body:()=>`
+<p>Na Dominikanie powstaje od zera nowy kierunek turystyczny: Cabo Rojo w Pedernales. Podczas gdy większość uwagi skupia się na wschodnim wybrzeżu, rząd rozwija zupełnie nowe centrum turystyczne na południowym zachodzie, w pobliżu Bahía de las Águilas.</p>
+<p>Oficjalny cel to otwarcie Międzynarodowego Lotniska Cabo Rojo w Oviedo w lutym 2027 roku. Termin przesuwano już kilka razy, więc traktuję go jako plan, a nie obietnicę.</p>
+<p>Pierwszy etap obejmuje trzy hotele przy plaży, Iberostar oraz Secrets i Dreams marki Hyatt, z około 1 600 pokojami. Plan zagospodarowania przewiduje około 12 000 pokoi w ciągu najbliższej dekady, a łączną inwestycję szacuje się na około 3 mld USD. Port wycieczkowy przyjmuje statki od stycznia 2024 roku.</p>
+${chart({title:"Pokoje hotelowe w Cabo Rojo",items:[["Pierwszy etap",1600,"1 600"],["Plan zagospodarowania (10 lat)",12000,"12 000",1]]})}
+<p>Od 2026 roku projektem zarządza wspólnie Consorcio Cabo Rojo, kierowane przez Grupo Puntacana, tę samą grupę, która zbudowała kierunek Punta Cana, razem z AFI Reservas i AFI Popular.</p>
+<h2>Co to oznacza dla inwestorów?</h2>
+<p>Pokazuje, jak kraj planuje dalej rosnąć: nowe lotniska, nowe kierunki i prywatny kapitał podążający za infrastrukturą publiczną. Cabo Rojo to historia na wczesnym etapie i na długi termin. Jeśli szukasz rynku, który działa już dziś, z międzynarodowymi lotniskami, całorocznym popytem i ugruntowanym rynkiem najmu, Bávaro, Punta Cana oraz Bayahíbe, Dominicus pozostają sprawdzonym wyborem.</p>
+<p>Duże projekty publiczne często zmieniają harmonogramy, dlatego warto śledzić oficjalne informacje, zanim podejmie się decyzje na ich podstawie.</p>
+${cta("Chcesz dowiedzieć się więcej?","Napisz do mnie.")}`,
+src:"Oryginalny post po angielsku na LinkedIn."},
+
+"bayahibe-ocupacion":{label:"RYNEK",gTitle:"Bayahíbe, Dominicus: pełne hotele",fig:"92% średniego obłożenia od stycznia do maja",
+title:"Gdzie na Dominikanie hotele są najbardziej pełne? W Bayahíbe, Dominicus i La Romana",dek:"Strefa z najwyższym obłożeniem hoteli w kraju to nie ta, o której myśli większość.",
+body:()=>`
+<p>Gdzie na Dominikanie hotele są najbardziej pełne? W Bayahíbe, Dominicus i La Romana.</p>
+<p>Od stycznia do maja 2026 średnie obłożenie hoteli w Bayahíbe wyniosło 92%, najwięcej w całym kraju. Według Banku Centralnego w pierwszym półroczu strefa La Romana i Bayahíbe miała 88,6%, a Bávaro i Punta Cana były tuż za nią z wynikiem 88,2%.</p>
+${chart({title:"Obłożenie hoteli, pierwsze półrocze 2026",items:[["La Romana i Bayahíbe",88.6,"88,6%",1],["Bávaro i Punta Cana",88.2,"88,2%"]],note:"Źródło: Bank Centralny RD."})}
+<p>Coraz więcej podróżnych wybiera też Międzynarodowe Lotnisko La Romana. W pierwszym półroczu obsłużyło 518 288 pasażerów międzynarodowych, o 14,5% więcej niż rok wcześniej.</p>
+<p>Bayahíbe, Dominicus to spokojniejsza, bardziej kameralna strona wschodniego wybrzeża: turkusowa woda, park narodowy i wyspa Saona tuż obok. Coraz więcej moich klientów pyta właśnie o tę okolicę, bo szukają miejsca z dala od dużego ruchu, ale z równie silnym popytem na wynajem.</p>
+${pic('carretera-dominicus','W drodze przez Dominicus, Bayahíbe.')}
+${cta("Chcesz dowiedzieć się więcej o inwestowaniu w Bayahíbe, Dominicus?","Napisz do mnie.")}`,
+src:"Bank Centralny RD, Ministerstwo Turystyki RD, Dominican Today, El Caribe, Revista Mercado."},
+
+"aeropuerto-punta-cana-skytrax":{label:"RYNEK",gTitle:"Najlepsze lotnisko regionu",fig:"6 378 931 pasażerów międzynarodowych w I półroczu",
+title:"Najlepsze lotnisko Ameryki Środkowej i Karaibów w 2026 roku? Punta Cana",dek:"Tak zdecydowali pasażerowie w rankingu Skytrax World Airport Awards 2026. A liczby to potwierdzają.",
+body:()=>`
+<p>Najlepsze lotnisko Ameryki Środkowej i Karaibów w 2026 roku? Punta Cana. Tak zdecydowali pasażerowie w rankingu Skytrax World Airport Awards 2026.</p>
+<p>Za nagrodą idą liczby. W pierwszym półroczu 2026 lotnisko w Punta Cana obsłużyło 6 378 931 przylotów i odlotów międzynarodowych, o 19,3% więcej niż rok wcześniej. Żadne inne lotnisko w kraju nie zyskało tylu nowych pasażerów.</p>
+${key([["Nagroda","Skytrax World Airport Awards 2026"],["Pasażerowie międzynarodowi, I półrocze","6 378 931"],["Wzrost","+19,3%"]])}
+<p>Przy wyborze lokalizacji to dla mnie jeden z najważniejszych wskaźników. Dobre połączenia lotnicze ułatwiają przyjazd Tobie i Twoim gościom, a w przyszłości także kupcowi, gdy zechcesz sprzedać. Bávaro i Punta Cana leżą blisko tego lotniska, a Bayahíbe, Dominicus ma dodatkowo pod ręką Międzynarodowe Lotnisko La Romana.</p>
+${cta("Zastanawiasz się, która lokalizacja będzie najlepsza dla Ciebie?","Umów się na krótką rozmowę wstępną, napisz do mnie.")}`,
+src:"Skytrax, Diario Libre, Bloomberg Línea, El Caribe, Revista Mercado."},
+
+"11-millones-visitantes":{label:"RYNEK",gTitle:"11 093 248 odwiedzających",fig:"Nowy rekord w historii",
+title:"11 093 248 odwiedzających: Dominikana bije rekord",dek:"Od stycznia do listopada 2026, a przed nami był jeszcze grudzień, czyli szczyt sezonu.",
+body:()=>`
+<p>11 093 248. Tylu odwiedzających przyjęła Dominikana od stycznia do listopada 2026 roku. To nowy rekord w historii kraju, a przed nami jeszcze grudzień, czyli szczyt sezonu.</p>
+<p>Sam listopad przyniósł 1 049 772 odwiedzających, o 4,9% więcej niż rok wcześniej. Ministerstwo Turystyki zakłada, że rok zamknie się wynikiem 12,5 miliona.</p>
+<p>Dlaczego to ważne dla inwestora? Każdy turysta to ktoś, kto szuka noclegu, restauracji i wycieczek. Największa część tego ruchu trafia na wschodnie wybrzeże, do Bávaro, Punta Cana oraz Bayahíbe, Dominicus. Tam popyt na wynajem rośnie razem z liczbą przylotów.</p>
+<p>Widzę to na co dzień w rozmowach z właścicielami apartamentów i zarządcami najmu. Sezon 2026/2027 zapowiada się bardzo mocno.</p>
+${cta("Chcesz sprawdzić, jak wygląda rentowność najmu w tych lokalizacjach?","Napisz do mnie.")}`,
+src:"Ministerstwo Turystyki RD, grudzień 2026."},
+
+"nuevas-carreteras-bavaro":{label:"INFRASTRUKTURA",gTitle:"Nowe drogi w Bávaro i Punta Cana",fig:"Nawet godzina krócej z Higüey do Bávaro",
+title:"Nowe drogi, krótsze odległości: jak infrastruktura zmienia Bávaro i Punta Cana",dek:"Obwodnica Verón Bávaro jest już otwarta, a w drodze są kolejne inwestycje.",
+body:()=>`
+<p>Obwodnica Verón Bávaro jest już otwarta. To 9,26 km nowej drogi, zbudowanej za 499 mln RD$, która skraca przejazd z Higüey do Bávaro nawet o godzinę.</p>
+${key([["Obwodnica Verón Bávaro","9,26 km"],["Inwestycja","499 mln RD$"],["Oszczędność czasu Higüey do Bávaro","do 1 godziny"],["Inwestycje MITUR w La Altagracia","ponad 1 600 mln RD$"]])}
+<p>To nie koniec. Ruszyła budowa bulwaru La Otra Banda, który połączy się z autostradą Coral, umieści tę rozwijającą się okolicę około 8 minut od Międzynarodowego Lotniska Punta Cana i odciąży Boulevard Turístico del Este.</p>
+<p>Ministerstwo Turystyki zainwestowało też ponad 1 600 mln RD$ w prace w prowincji La Altagracia, a kolejne są planowane w Bávaro i Punta Cana.</p>
+<h2>Co to oznacza dla inwestorów?</h2>
+<p>Lepszy dojazd podnosi wartość całych okolic, nie tylko pierwszej linii brzegowej. Miejsca, które wczoraj wydawały się za daleko, dziś stają się praktyczne. Inwestorzy uważnie obserwują między innymi Bávaro, Punta Cana i Macao.</p>
+${cta("Planujesz zakup?","Porozmawiajmy krótko.")}`,
+src:"Oryginalny post po angielsku na LinkedIn."},
+
+"uno-de-cada-tres-apartamento":{label:"RYNEK",gTitle:"Co trzeci turysta wybiera apartament",fig:"34% nocowało w wynajmie krótkoterminowym w 2025",
+title:"Co trzeci turysta na Dominikanie wybiera apartament zamiast hotelu",dek:"Wynajem krótkoterminowy rośnie, a rynek dojrzewa także od strony prawnej.",
+body:()=>`
+<p>Co trzeci turysta na Dominikanie wybiera apartament zamiast hotelu. W 2025 roku aż 34% turystów zagranicznych nocowało w wynajmie krótkoterminowym. To o 17,6% więcej gości niż rok wcześniej.</p>
+<p>Rynek dojrzewa także od strony prawnej. Ministerstwo Turystyki przygotowało w 2026 roku projekt rejestru takich nieruchomości. Po uwagach branży wycofało go, żeby dopracować przepisy razem z właścicielami i platformami. Regulacja wciąż jest w trakcie rozmów, więc warto śledzić zmiany.</p>
+<h2>Co to oznacza dla inwestora?</h2>
+<p>Mieszkanie na wynajem krótkoterminowy może być dobrym źródłem dochodu, szczególnie w regionach Bávaro, Punta Cana oraz Bayahíbe, Dominicus. Kluczowa jest lokalizacja, ale liczą się też udogodnienia osiedla i dobra obsługa.</p>
+${cta("Masz pytania o wynajem?","Napisz do mnie.")}`,
+src:"Oryginalny post po polsku na LinkedIn."},
+
+"record-inversion-extranjera":{label:"GOSPODARKA",gTitle:"Rekord inwestycji zagranicznych",fig:"5 032 mln USD w 2025",
+title:"Rekordowy kapitał płynie na Dominikanę",dek:"Bezpośrednie inwestycje zagraniczne czwarty raz z rzędu na rekordowym poziomie.",
+body:()=>`
+<p>W 2025 roku Dominikana przyciągnęła 5 032 mln USD bezpośrednich inwestycji zagranicznych. To już czwarty rekord z rzędu, a w ciągu pięciu lat napływ inwestycji wzrósł prawie dwukrotnie.</p>
+<p>Rok 2026 też wygląda dobrze. Od stycznia do września do kraju trafiło 4 525 mln USD, czyli o 3,7% więcej niż rok wcześniej. Bank Centralny spodziewa się, że cały rok zamknie się kwotą ponad 5 300 mln USD.</p>
+${chart({title:"Bezpośrednie inwestycje zagraniczne (mln USD)",items:[["2025",5032,"5 032"],["2026, sty do wrz",4525,"4 525"],["2026, prognoza",5300,"ponad 5 300",1]],note:"Źródło: Bank Centralny RD."})}
+<p>Najwięcej kapitału trafia do energetyki i turystyki, które w pierwszym półroczu odpowiadały za prawie połowę wszystkich inwestycji.</p>
+<h2>Co to oznacza dla inwestora?</h2>
+<p>Tam, gdzie płyną duże pieniądze, powstają hotele, drogi i miejsca pracy, a za nimi rośnie popyt na mieszkania i wynajem. Widać to wyraźnie w regionach Bávaro, Punta Cana oraz Bayahíbe, Dominicus.</p>
+${cta("Chcesz wiedzieć, gdzie dziś najlepiej ulokować kapitał?","Umów się ze mną na krótką rozmowę wstępną.")}`,
+src:"Oryginalny post po polsku na LinkedIn."},
+
+"jubilarse-en-rd":{label:"PRAWO I PODATKI",gTitle:"Emerytura na Dominikanie",fig:"Ustawa 171-07: od 1 500 USD emerytury miesięcznie",
+title:"Emerytura na Dominikanie, marzenie czy realny plan?",dek:"Coraz więcej osób z Europy i Ameryki Północnej planuje emeryturę na Karaibach. Dominikana ma dla nich konkretne rozwiązania prawne.",
+body:()=>`
+<p>Coraz więcej osób z Europy i Ameryki Północnej planuje spędzić emeryturę na Karaibach, a Dominikana ma dla nich konkretne rozwiązania prawne.</p>
+<p>Ustawa 171-07 daje emerytom z zagranicy możliwość otrzymania stałego pobytu i skorzystania z ulg podatkowych. Warunkiem jest emerytura w wysokości co najmniej 1 500 USD miesięcznie albo prywatny dochód co najmniej 2 000 USD miesięcznie.</p>
+${key([["Ustawa","171-07"],["Minimalna emerytura","1 500 USD miesięcznie"],["Minimalny dochód prywatny","2 000 USD miesięcznie"]])}
+<p>Ustawa przewiduje też między innymi zwolnienie z cła na przywiezione wyposażenie domu i rzeczy osobiste, dla emerytów z każdego kraju.</p>
+<p>Nie bez powodu Forbes w zestawieniu najlepszych miejsc na emeryturę w 2025 roku wskazał Dominikanę, wymieniając między innymi Punta Canę i Las Terrenas.</p>
+<h2>Co to oznacza dla inwestora?</h2>
+<p>Rośnie popyt na wynajem długoterminowy w spokojnych i dobrze skomunikowanych miejscach, szczególnie w regionach Bávaro, Punta Cana, Bayahíbe, Dominicus oraz Las Terrenas, Samaná.</p>
+<p>Wymagania i procedury mogą się zmieniać, dlatego przed decyzją warto porozmawiać z prawnikiem imigracyjnym.</p>
+<p>Mieszkam na Dominikanie od 2011 roku i na co dzień obserwuję, jak zmienia się ten kraj.</p>
+${cta("Masz pytania?","Napisz do mnie.")}`,
+src:"Oryginalny post po polsku na LinkedIn."},
+
+"mito-residencia-automatica":{label:"PRAWO I PODATKI",gTitle:"Czy zakup daje automatyczny pobyt?",fig:"Mit. Minimalna inwestycja 200 000 USD",
+title:"Mit czy fakt: czy zakup nieruchomości na Dominikanie daje automatycznie prawo pobytu?",dek:"To jedno z najczęstszych nieporozumień wśród zagranicznych kupujących.",
+body:()=>`
+<p>To mit i jedno z najczęstszych nieporozumień, jakie słyszę od zagranicznych kupujących.</p>
+<p>Obcokrajowcy mogą tu swobodnie kupować nieruchomości, ale sam akt własności nie daje żadnego statusu imigracyjnego.</p>
+<p>Pobyt inwestorski to osobna procedura. Wymaga minimalnej inwestycji 200 000 USD (dekret 631-11), potwierdzonej jako inwestycja zagraniczna, a także wizy pobytowej i wniosku w Dyrekcji Generalnej ds. Migracji (DGM).</p>
+<p>Emeryci również mogą się kwalifikować, jeśli mają zagraniczną emeryturę w wysokości co najmniej 1 500 USD miesięcznie (ustawa 171-07).</p>
+${key([["Czy zakup daje pobyt?","nie, sam w sobie"],["Pobyt inwestorski","od 200 000 USD (dekret 631-11)"],["Emeryci","emerytura od 1 500 USD miesięcznie (ustawa 171-07)"]])}
+<h2>Co to oznacza dla inwestorów?</h2>
+<p>Dobrze wybrana nieruchomość może być częścią planu uzyskania pobytu, ale tylko jeśli od pierwszego dnia jest właściwie przygotowana. Inwestorzy często biorą pod uwagę Bávaro, Punta Cana, Bayahíbe, Dominicus, Cabarete i Las Terrenas.</p>
+<p>Przepisy i opłaty się zmieniają, dlatego przed zakupem zawsze potwierdź aktualne wymagania z prawnikiem imigracyjnym.</p>
+${cta("Chcesz dowiedzieć się więcej?","Napisz do mnie.")}`,
+src:"Oryginalny post po angielsku na LinkedIn."},
+
+"confotur-exencion":{label:"PRAWO I PODATKI",gTitle:"CONFOTUR: ulga, o której warto wiedzieć",fig:"Ok. 6 000 USD oszczędności przy zakupie za 200 000 USD",
+title:"CONFOTUR, czyli ulga podatkowa, o której warto wiedzieć",dek:"Jeden z najważniejszych powodów, dla których zagraniczni inwestorzy wybierają Dominikanę.",
+body:()=>`
+<p>Ustawa 158-01, znana jako CONFOTUR, to jeden z najważniejszych powodów, dla których zagraniczni inwestorzy wybierają Dominikanę.</p>
+<p>Jeśli kupujesz w projekcie z aktualną klasyfikacją CONFOTUR, nie płacisz podatku od przeniesienia własności, który standardowo wynosi 3% wartości nieruchomości.</p>
+<p>Do tego przez okres do 15 lat od zakończenia budowy projektu jesteś zwolniony z rocznego podatku od nieruchomości (IPI).</p>
+<p>Przykład: przy nieruchomości za 200 000 USD samo zwolnienie z podatku od przeniesienia to około 6 000 USD oszczędności na starcie.</p>
+${chart({title:"Podatek od przeniesienia własności przy zakupie za 200 000 USD",items:[["Bez CONFOTUR",6000,"6 000 USD"],["Z CONFOTUR",60,"0 USD",1]]})}
+<h2>Co to oznacza dla inwestora?</h2>
+<p>Niższe koszty zakupu i utrzymania, a w dłuższym okresie lepsza rentowność wynajmu. Wiele takich projektów znajdziesz w regionach Bávaro, Punta Cana, Cabarete lub Las Terrenas.</p>
+<p>Pamiętaj jednak, że nie każdy projekt ma CONFOTUR. Przed podpisaniem umowy zawsze sprawdź z prawnikiem rezolucję projektu.</p>
+${cta("Umów się na krótką rozmowę wstępną","Chętnie odpowiem na Twoje pytania.")}`,
+src:"Oryginalny post po polsku na LinkedIn."},
+
+"economia-crece-mas-rapido":{label:"GOSPODARKA",gTitle:"Najszybciej rosnąca gospodarka regionu",fig:"4,7% prognozy na 2026, Bank Światowy",
+title:"Gospodarka Dominikany rośnie najszybciej w całej Ameryce Łacińskiej. I to nie przypadek",dek:"Najnowszy raport Banku Światowego pokazuje to bardzo wyraźnie.",
+body:()=>`
+<p>Najnowszy raport Banku Światowego z października 2026 pokazuje to bardzo wyraźnie.</p>
+<p>PKB Dominikany ma w 2026 roku wzrosnąć o 4,7%, razem z Paragwajem to najwyższy wynik w regionie. Średnia dla całej Ameryki Łacińskiej i Karaibów to 2,2%, więc Dominikana rośnie ponad dwa razy szybciej.</p>
+${chart({title:"Prognozowany wzrost PKB w 2026 roku",items:[["Dominikana",4.7,"4,7%",1],["Ameryka Łacińska i Karaiby",2.2,"2,2%"]],note:"Źródło: Bank Światowy, październik 2026."})}
+<p>To nie jest jednorazowy skok. Od 1972 do 2022 roku dominikańska gospodarka rosła średnio o 4,9% rocznie, najszybciej w Ameryce Łacińskiej.</p>
+<h2>Co to oznacza dla inwestora?</h2>
+<p>Stabilna, rosnąca gospodarka to stały popyt na mieszkania i wynajem. Za inwestycjami zagranicznymi idą nowe drogi, lotniska i usługi. Do tego rynek nieruchomości rozliczany jest w dolarach.</p>
+<p>Prognozy to oczywiście nie gwarancja, dlatego przed zakupem zawsze warto dokładnie przeanalizować lokalizację, szczególnie w regionach Bávaro, Punta Cana oraz Bayahíbe, Dominicus.</p>
+${cta("Chcesz dowiedzieć się więcej o rynku?","Napisz do mnie.")}`,
+src:"Oryginalny post po polsku na LinkedIn."},
+
+"record-turistico-2025":{label:"RYNEK",gTitle:"Dominikana znów bije rekordy",fig:"11 676 901 odwiedzających w 2025",
+title:"Dominikana znów bije rekordy turystyczne: co to oznacza dla rynku nieruchomości?",dek:"Kilka liczb, które warto znać.",
+body:()=>`
+<p>Kilka liczb, które warto znać:</p>
+<ul><li><strong>2025:</strong> 11 676 901 odwiedzających, najlepszy wynik w historii kraju (Ministerstwo Turystyki MITUR).</li><li>Według UN Tourism Dominikana jest drugim najczęściej odwiedzanym krajem Ameryki Łacińskiej, zaraz po Meksyku, przed Brazylią.</li><li><strong>2026:</strong> od stycznia do września przyjechało ponad 9,24 mln osób, czyli o 7,5% więcej niż rok wcześniej.</li><li>Lotnisko Punta Cana (PUJ) obsłużyło w 2025 roku ponad 11 mln pasażerów, a w grudniu 2025 roku pobiło rekord: 896 lotów tygodniowo. To główna brama turystyczna kraju: od stycznia do listopada 2025 roku przyjęło około 62% wszystkich przylotów.</li></ul>
+<h2>Co to oznacza dla inwestora?</h2>
+<ul><li>Stabilny popyt na wynajem krótkoterminowy, szczególnie w regionach Bávaro, Punta Cana oraz Bayahíbe, Dominicus.</li><li>Za ruchem turystycznym idzie infrastruktura: nowe drogi, handel i usługi.</li><li>Rynek rozliczany w USD, przejrzysty i przewidywalny.</li></ul>
+<p>Liczby to jednak nie wszystko. Przed zakupem zawsze warto przeanalizować lokalizację, realne obłożenie i koszty utrzymania nieruchomości.</p>
+<p>Mieszkam na Dominikanie od 2011 roku i na co dzień obserwuję, jak zmienia się ten kraj.</p>
+${cta("Masz pytania o rynek?","Napisz do mnie.")}`,
+src:"Oryginalny post po polsku na LinkedIn."},
+
+"real-estate-mi-lifestyle":{label:"STYL ŻYCIA",gTitle:"Real Estate to nie tylko moja praca",fig:"To mój lifestyle",
+title:"Real Estate to nie tylko moja praca… To mój lifestyle!",dek:"Kocham to, co robię. Każdy dzień przynosi coś nowego.",
+body:()=>`
+<p>Kocham to, co robię. Każdy dzień przynosi coś nowego: nowych ludzi, nowe historie, nowe inwestycje, nowe negocjacje. W tej pracy naprawdę nie ma miejsca na nudę!</p>
+<p>Każda transakcja to kolejne doświadczenie, nowa wiedza i możliwość rozwoju. W tej branży cały czas poznaję nowe aspekty rynku i zdobywam doświadczenie, które pozwala mi być coraz lepszą w tym, co robię.</p>
+<p>A wszystko to w Republice Dominikańskiej, kraju, który mam okazję obserwować, jak rozwija się i zmienia przez lata. Dziś Dominikana przeżywa jeden z najlepszych momentów swojego rozwoju, szczególnie na rynku nieruchomości.</p>
+<p>Cieszę się, że mogę być częścią tych zmian, rozwijać się razem z tym rynkiem i każdego dnia robić to, co naprawdę lubię.</p>
+${cta("Porozmawiamy?","Jeśli myślisz o swoim miejscu na Karaibach, napisz do mnie.")}`,
+src:"Oryginalny post po polsku na LinkedIn."},
+
+"bayahibe-mayor-ocupacion":{label:"RYNEK",gTitle:"Bayahíbe, Dominicus: najwyższe obłożenie",fig:"92% od stycznia do maja 2026",
+title:"Bayahíbe, Dominicus z najwyższym obłożeniem hoteli w kraju",dek:"To nie jednorazowy wynik: to wybrzeże od dwóch lat wyprzedza Bávaro i Punta Cana.",
+body:()=>`
+<p>Od stycznia do maja 2026 hotele w Bayahíbe były zajęte średnio w 92%, najwięcej w całej Dominikanie. Tuż za nimi znalazły się La Romana z wynikiem 90% oraz Bávaro, Punta Cana z wynikiem 88%.</p>
+${chart({title:"Obłożenie hoteli, styczeń do maja 2026",items:[["Bayahíbe",92,"92%",1],["La Romana",90,"90%"],["Bávaro, Punta Cana",88,"88%"]]})}
+<p>To nie jednorazowy wynik. Już w 2025 roku region La Romana, Bayahíbe miał średnie obłożenie 82,4%, wyższe niż Bávaro, Punta Cana z wynikiem 81,6%.</p>
+<h2>Co to oznacza dla inwestora?</h2>
+<p>Wysokie obłożenie oznacza stały popyt turystów przez cały rok. Spokojniejszy charakter tej części wybrzeża przyciąga gości, którzy szukają ciszy, nurkowania i wycieczek na wyspę Saona.</p>
+${cta("Planujesz zakup na tym wybrzeżu?","Napisz do mnie, chętnie opowiem więcej.")}`,
+src:"Oryginalny post po polsku na LinkedIn."},
+
+"record-remesas":{label:"GOSPODARKA",gTitle:"Rekordowe przelewy z zagranicy",fig:"11 613,3 mln USD od stycznia do listopada",
+title:"Rekordowe przelewy z zagranicy na Dominikanę",dek:"Jeden z mniej widocznych, ale bardzo ważnych filarów rynku.",
+body:()=>`
+<p>Od stycznia do listopada 2026 roku Dominikańczycy mieszkający za granicą wysłali do kraju 11 613,3 mln USD. To o 845,3 mln USD, czyli o 7,9% więcej niż rok wcześniej, i najwyższy wynik w historii dla tego okresu. Bank Centralny spodziewa się, że cały rok zamknie się kwotą ponad 12 600 mln USD.</p>
+${key([["Przelewy od stycznia do listopada 2026","11 613,3 mln USD"],["Wzrost","+845,3 mln USD (+7,9%)"],["Prognoza na cały 2026 rok","ponad 12 600 mln USD"]])}
+<p>Te pieniądze trafiają do rodzin w całym kraju i razem z turystyką, eksportem oraz inwestycjami zagranicznymi tworzą stały dopływ dolarów do gospodarki.</p>
+<h2>Co to oznacza dla inwestora?</h2>
+<p>Stały napływ dolarów wspiera stabilność kursu peso i siłę nabywczą lokalnych rodzin. Duża część diaspory inwestuje też w nieruchomości w kraju, co podtrzymuje popyt na mieszkania. To jeden z mniej widocznych, ale bardzo ważnych filarów rynku.</p>
+${cta("Chcesz zrozumieć, co napędza rynek nieruchomości na Dominikanie?","Napisz do mnie, chętnie wyjaśnię.")}`,
+src:"Oryginalny post po polsku na LinkedIn."},
+
+"construccion-crece":{label:"GOSPODARKA",gTitle:"Budownictwo przyspiesza",fig:"+15,6% rok do roku w październiku",
+title:"Budownictwo na Dominikanie przyspiesza",dek:"W październiku była to najszybciej rosnąca branża w całej gospodarce.",
+body:()=>`
+<p>W październiku 2026 roku sektor budowlany urósł o 15,6% rok do roku. To najwyższy wynik ze wszystkich branż w kraju, według danych Banku Centralnego.</p>
+${chart({title:"Wzrost rok do roku, październik 2026",items:[["Budownictwo",15.6,"15,6%",1],["Cała gospodarka",5.4,"5,4%"]],note:"Źródło: Bank Centralny RD. Prognoza na cały 2026 rok: około 4,5%."})}
+<p>Cała gospodarka rosła w tym miesiącu w tempie 5,4%, a prognoza na cały 2026 rok to około 4,5%. Wzrost napędzają prywatne inwestycje mieszkaniowe i komercyjne oraz publiczne projekty infrastrukturalne.</p>
+<h2>Co to oznacza dla inwestora?</h2>
+<p>Więcej budów to większy wybór nowych projektów, ale też większa konkurencja. Coraz ważniejsze staje się to, kto buduje, w jakiej lokalizacji i z jakim terminem oddania. Warto dokładnie sprawdzać dewelopera, zanim podpisze się umowę.</p>
+${cta("Szukasz sprawdzonego projektu w Bávaro, Punta Cana albo w Bayahíbe, Dominicus?","Umów się ze mną na krótką rozmowę wstępną.")}`,
+src:"Oryginalny post po polsku na LinkedIn."},
+
+"feliz-navidad-caribe":{label:"STYL ŻYCIA",gTitle:"Wesołych Świąt z Karaibów",fig:"",
+title:"Wesołych Świąt z Karaibów",dek:"Na Dominikanie święta pachną morzem.",
+body:()=>`
+<p>Na Dominikanie święta pachną morzem, a wigilijną kolację często je się w ogrodzie albo na tarasie, przy muzyce merengue i bachaty.</p>
+<p>Dziękuję wszystkim, którzy w tym roku zaufali mi przy wyborze nieruchomości, i tym, którzy po prostu czytają moje wpisy i zadają pytania. Każda rozmowa z Wami to dla mnie motywacja.</p>
+<p>Życzę Wam spokojnych, ciepłych świąt, dużo zdrowia i odwagi do realizacji planów w nowym roku. Może właśnie w 2027 roku spełnicie swoje marzenia o własnym miejscu na Karaibach lub w innym zakątku świata.</p>
+${cta("Porozmawiamy po świętach?","Jestem do dyspozycji.")}`,
+src:"Oryginalny post po polsku na LinkedIn."},
+
+"la-altagracia-habitaciones":{label:"RYNEK",gTitle:"25 825 pokoi w budowie",fig:"La Altagracia: 54 962 pokoje hotelowe",
+title:"W La Altagracia buduje się ponad 25 tysięcy pokoi",dek:"Prowincja Bávaro i Punta Cana ma już ponad połowę bazy hotelowej kraju.",
+body:()=>`
+<p>La Altagracia, czyli prowincja, w której leżą Bávaro i Punta Cana, ma dziś 54 962 pokoje hotelowe i średnie obłożenie 78,6%. To ponad połowa całej bazy hotelowej Dominikany.</p>
+<p>Według systemu informacji turystycznej Ministerstwa Turystyki (Situr) w budowie jest tu kolejne 25 825 pokoi. Tylko w 2025 roku zatwierdzono w prowincji projekty turystyczne o wartości 2 375 mln USD, a w samym 2026 roku do oferty ma wejść około 5 tysięcy nowych pokoi hotelowych.</p>
+${chart({title:"Pokoje hotelowe w La Altagracia",items:[["Działające",54962,"54 962",1],["W budowie",25825,"25 825"]],note:"Źródło: Situr, Ministerstwo Turystyki."})}
+<h2>Co to oznacza dla inwestora?</h2>
+<p>Inwestorzy hotelowi stawiają na ten region na lata do przodu. Nowe hotele przyciągają kolejne linie lotnicze, pracowników i usługi, a to wspiera popyt na mieszkania i wynajem. Jednocześnie rośnie konkurencja, dlatego lokalizacja i jakość projektu mają coraz większe znaczenie.</p>
+${cta("Szukasz nieruchomości w Bávaro, Punta Cana albo w Bayahíbe, Dominicus?","Umów się ze mną na krótką rozmowę wstępną.")}`,
+src:"Oryginalny post po polsku na LinkedIn."},
+
+"tasas-de-interes":{label:"GOSPODARKA",gTitle:"Stopy procentowe bez zmian",fig:"Stopa referencyjna: 5,50%",
+title:"Stopy procentowe na Dominikanie bez zmian",dek:"Bank Centralny utrzymał stopę referencyjną w listopadzie 2026 roku.",
+body:()=>`
+<p>W listopadzie 2026 roku Bank Centralny Dominikany utrzymał swoją stopę referencyjną na poziomie 5,50%. To druga decyzja z rzędu bez zmiany, po podwyżce we wrześniu.</p>
+<p>Bank podkreśla dobrą kondycję gospodarki i spodziewa się powrotu inflacji do celu.</p>
+${key([["Stopa referencyjna","5,50%"],["Decyzja","bez zmian, drugi raz z rzędu"],["Ostatnia zmiana","podwyżka we wrześniu 2026"]])}
+<h2>Co to oznacza dla inwestora?</h2>
+<p>Stabilna polityka banku centralnego to przewidywalność. Większość nieruchomości w regionach turystycznych kupuje się w dolarach, a deweloperzy oferują wygodne plany płatności w trakcie budowy, więc kupujący z zagranicy nie musi korzystać z lokalnego kredytu.</p>
+${cta("Rozważasz zakup w Bávaro, Punta Cana albo w Bayahíbe, Dominicus?","Napisz do mnie, wyjaśnię, jak wyglądają plany płatności.")}`,
+src:"Oryginalny post po polsku na LinkedIn."}
+},
+en:{
+"ley-30-26":{label:"LAW AND TAX",gTitle:"New tax law in the Dominican Republic",fig:"10% tax on sale profits, previously up to 25%",
+title:"The Dominican Republic's new tax law (Law 30-26): what changes when you buy or sell property",dek:"The broadest tax reform in years is now in force. Here is what it means, without jargon, for anyone buying, selling or renting.",
+body:()=>`
+<p>On June 18, 2026, Law 30-26 on measures for economic growth, tax simplification and relief from the international crisis was signed. It is the broadest tax reform in years, and it directly affects anyone who owns, or wants to own, property in the Dominican Republic.</p>
+<p>Many of my clients ask what changes for them. These are the key points.</p>
+<h2>Selling: the tax on your gain drops to 10%</h2>
+<p>Until now, an individual's gain on a property sale was added to their income and taxed on the income tax scale, which reaches 25%. Under the new law that gain is taxed at a flat <strong>10%, as a single and final payment</strong>, due within six months of the transfer.</p>
+${chart({title:"Maximum tax on a property sale gain (individual)",items:[["Before",25,"up to 25%"],["Under Law 30-26",10,"10%",1]],note:"Source: Law 30-26, article 14 (new article 296-1 of the Tax Code)."})}
+<p>A simplified example: if you bought for US$150,000 and sell for US$200,000, you pay US$5,000 on the US$50,000 gain instead of up to US$12,500. The DGII is still defining exactly how the base is calculated, so treat this as a guide only.</p>
+<h2>Exemptions worth knowing</h2>
+<ul><li>People over 65 who sell their main home are exempt from this tax.</li><li>The law also exempts the sale of a main home when the money is reinvested in another main home.</li></ul>
+${pic('obra-edificio','Visiting one of the projects under construction.')}
+<h2>Renting to companies: 15% withholding</h2>
+<p>Withholding on rent paid to individuals rises from 10% to 15% and becomes a final payment. This mainly affects owners who rent to a company.</p>
+<h2>Tax amnesty until December 31, 2026</h2>
+<p>The law opened an amnesty to settle outstanding taxes and omissions. If you have anything to sort out with the DGII about a property, now is a good time to check.</p>
+<h2>What still needs clarifying</h2>
+<p>The law does not spell out the base on which the 10% is calculated. The DGII has put a draft rule out for consultation to settle this. Until the final version, every sale deserves a calculation by a specialist.</p>
+${key([["Law signed","Jun 18, 2026"],["Capital gain (individual)","10%"],["Payment deadline","6 months"],["Withholding on rent to individuals","15%"],["Tax amnesty","until Dec 31, 2026"]])}
+<h2>My advice</h2>
+<p>Before you sell, or decide how to buy (in your own name or through a company), go over your case with a lawyer. I work with a trusted law firm and can put you in touch, so the deal is set up properly from day one.</p>
+${cta("Selling a property in the Dominican Republic?","I can help you estimate what you will net under the new rules.")}`,
+src:"Law 30-26 (Office of the President); PwC Interamericas; Deloitte Tax Flash, July 3, 2026; KPMG, tax news June 2026; DGII draft general rule on capital gains."},
+
+"turismo-record":{label:"MARKET",gTitle:"A record year for tourism",fig:"11,093,248 visitors from January to November 2026",
+title:"A record year for Dominican tourism: what it means for your investment in Punta Cana",dek:"The country will close 2026 with the most visitors in its history. Here are the numbers and what they mean for holiday rentals.",
+body:()=>`
+<p>The Dominican Republic welcomed <strong>11,093,248 visitors from January to November 2026</strong>, a new record, with December, the heart of high season, still to come. The Ministry of Tourism expects to close the year at 12.5 million, above the 11,676,901 visitors of 2025, the best year until now.</p>
+${chart({title:"Cumulative visitors in 2026 (millions)",items:[["Jan to May",5.64,"5.64"],["Jan to Jun",6.62,"6.62"],["Jan to Jul",7.70,"7.70"],["Jan to Aug",8.56,"8.56"],["Jan to Oct",10.04,"10.04"],["Jan to Nov",11.09,"11.09",1]],note:"Source: Ministry of Tourism (MITUR), monthly reports 2026."})}
+<h2>Where they come from</h2>
+<p>Five markets drive the record: the United States, Canada, Argentina, Colombia and France. Americans come practically all year, while Europeans arrive mostly in winter, when nightly rates are highest.</p>
+<h2>And they want to come back</h2>
+<p>In the ministry's latest survey, visitor satisfaction was 4.4 out of 5, and 94% said they would return. A returning guest often books direct, stays longer and recommends the place to others.</p>
+${pic('terraza-villa','A villa open to the garden and pool, just what many guests look for.')}
+<h2>What it means for an investor</h2>
+<p>Every tourist needs somewhere to stay, and more and more choose an apartment over a hotel. Hotel occupancy reached 76% in July, which shows that demand doesn't end with high season.</p>
+<p>Most of this traffic is concentrated on the east coast: Bávaro, Punta Cana and Bayahíbe, Dominicus. That's where a well chosen apartment has the best chance of renting all year.</p>
+<h2>How to choose a property to rent out</h2>
+<ul><li>A location close to the beach and services, within reasonable distance of the airport.</li><li>A complex with good common areas and professional management.</li><li>Projects with CONFOTUR, which lowers purchase and running costs.</li></ul>
+<p>I don't manage rentals myself, but I recommend trusted management companies depending on where the property is.</p>
+${key([["Visitors Jan to Nov 2026","11,093,248"],["November alone","1,049,772 (+4.9%)"],["Official 2026 target","12.5 million"],["Satisfaction","4.4 out of 5"],["Want to return","94%"]])}
+${cta("Want to see the projects with the best rental potential?","I'll send you my selection to fit your budget.")}`,
+src:"Ministry of Tourism / Office of the President, December 2026; El Día; El Caribe; Revista Mercado."},
+
+"saona-catalina-bayahibe":{label:"PLACES TO VISIT",gTitle:"Saona, Catalina and Bayahíbe",fig:"My favourite trips",
+title:"Saona, Catalina and Bayahíbe: my favourite trips (from someone who used to run catamaran tours)",dek:"Before real estate, I spent years at sea organising catamaran tours along the coast. These are the places I always go back to.",
+body:()=>`
+<p>Before real estate, I organised catamaran tours along the Bávaro and Punta Cana coast. Those were years of early starts, calm seas and watching people's faces as the water turned from blue to turquoise. I've had my favourite spots ever since, and today I'll tell you about them.</p>
+${pic('terraza-mar','By the sea, where I feel best.')}
+<h2>Saona Island</h2>
+<p>It is the best known trip in the country, and for good reason. The island is part of the East National Park: white sand, palms leaning over the water and almost no buildings. On the way, most boats stop at the natural pool, a sandbank in the middle of the sea where the water comes up to your waist.</p>
+<p>My tip: leave as early as you can. By late morning the big groups arrive and the magic is shared among many.</p>
+<h2>Catalina Island</h2>
+<p>If you like snorkelling or diving, Catalina is for you. The water is so clear you can see coral and fish from the surface. It's smaller and quieter than Saona, perfect for a more relaxed day.</p>
+<h2>Bayahíbe and Dominicus</h2>
+<p>Bayahíbe is a fishing village with colourful boats, where many of these trips leave from. Right next to it is Dominicus beach, with calm water and fine sand. It's the quietest side of the east coast, and more and more people choose it to live in or invest.</p>
+<h2>My seven practical tips</h2>
+<ul><li>Reef-safe sunscreen.</li><li>Some cash in pesos or dollars.</li><li>A hat and a long-sleeved shirt for the boat.</li><li>Water, even if drinks are included.</li><li>Don't touch starfish or take them out of the water.</li><li>Choose operators with good reviews and life jackets for everyone.</li><li>Keep your phone in a waterproof case.</li></ul>
+<h2>And if you wanted to stay?</h2>
+<p>Many of my clients discovered Bayahíbe on a day trip and came back years later to buy. If that sounds like you, I can show you properties in Bayahíbe, Dominicus.</p>
+${cta("Fallen for Bayahíbe?","See my properties in Bayahíbe, Dominicus, or write to me and I'll tell you what life is like here.")}`,
+src:"Personal experience."},
+
+"confotur-2027":{label:"LAW AND TAX",gTitle:"CONFOTUR in 2027",fig:"0% transfer tax and up to 15 years without IPI",
+title:"CONFOTUR in 2027: do the tax incentives for buying property in the Dominican Republic still apply?",dek:"After the 2026 tax reform, many investors ask whether CONFOTUR still exists. The short answer is yes.",
+body:()=>`
+<p>Law 158-01, known as CONFOTUR and amended by Law 195-13, is one of the main reasons foreign investors choose the Dominican Republic. After the 2026 tax reform, the question I hear most is whether it still applies.</p>
+<h2>How much you save</h2>
+<p>If you buy in a project with a valid CONFOTUR classification:</p>
+<ul><li>You don't pay the transfer tax, normally 3% of the property's value.</li><li>You are exempt from the annual property tax (IPI) for the project's exemption period, up to 15 years from completion.</li></ul>
+${chart({title:"Transfer tax on a US$200,000 purchase",items:[["Without CONFOTUR",6000,"US$6,000"],["With CONFOTUR",60,"US$0",1]],note:"Calculation: 3% of the property's value. On top of this comes the yearly IPI saving."})}
+<h2>Did the 2026 reform remove it?</h2>
+<p>No. Law 30-26 does not repeal any of the incentives of Law 158-01 or change its articles. What's more, article 5 of Law 158-01 forbids new tax burdens during the exemption period of projects already classified.</p>
+<p>There is one nuance: the new law limits stacking several incentives for the same activity. This mostly affects developers, not buyers, but it's worth following how the DGII applies it.</p>
+${pic('garden-breeze','A complex with a lagoon-style pool in Dominicus, Bayahíbe.')}
+<h2>How to check that a project has CONFOTUR</h2>
+<ul><li>Ask for the project's classification resolution, not just the brochure.</li><li>Check that the resolution is current and covers the phase you are buying in.</li><li>Have your lawyer review it before signing.</li></ul>
+${key([["Law","158-01, amended by 195-13"],["Transfer tax","0% (normally 3%)"],["IPI","exempt for up to 15 years"],["Effect of Law 30-26","does not repeal the incentives"]])}
+${pic('certificado-aei','With my certificate from the Association of Real Estate Agents and Companies (AEI).')}
+<p>Note: not every project has CONFOTUR. It's one of the first things I check when choosing properties for my clients.</p>
+${cta("Want a list of projects with approved CONFOTUR?","I'll send it to you on WhatsApp, with prices and construction stages.")}`,
+src:"Law 158-01 (DGII); Pellerano &amp; Herrera, Law 158-01 CONFOTUR and Law 30-26; inmobiliario.do; Global Property Guide."},
+
+"precios-punta-cana-2026":{label:"REAL ESTATE MARKET",gTitle:"Punta Cana property prices 2026",fig:"+13.7% year on year, average US$2,643 per m²",
+title:"Punta Cana property prices in 2026: a neighbourhood guide",dek:"New apartments in Punta Cana are rising faster than in the capital. Here's which area suits which kind of investment.",
+body:()=>`
+<p>According to Global Property Guide, prices of new apartments in Punta Cana rose <strong>13.7% year on year</strong> in the third quarter of 2026, to an average of <strong>US$2,643 per square metre</strong>. In Santo Domingo the average was US$2,313, up 5.4%.</p>
+${chart({title:"Average price of new apartments, Q3 2026 (US$ per m²)",items:[["Punta Cana",2643,"US$2,643",1],["Santo Domingo",2313,"US$2,313"]],note:"Source: Global Property Guide, October 2026 update. These are asking prices, not transaction prices."})}
+<p>The market keeps growing, but it's more demanding than in the post-pandemic rebound. Today location matters more than ever.</p>
+<h2>Bávaro</h2>
+<p>The most sought-after area for holiday rentals. Beach, restaurants, shopping centres and the widest choice of projects, from studios to penthouses.</p>
+<h2>Cap Cana</h2>
+<p>The luxury segment: marina, golf courses, security and top-end villas. It's for those looking for exclusivity and a second home at the highest level.</p>
+<h2>Punta Cana Village and surroundings</h2>
+<p>For year-round living: schools, clinics, supermarkets and a few minutes to the airport. Very popular with families and remote workers.</p>
+<h2>Bayahíbe, Dominicus</h2>
+<p>The quiet alternative on the east coast, with a calm-water beach and one of the highest hotel occupancy rates in the country. Ideal for those who want to escape the bustle without giving up returns.</p>
+${key([["Year-on-year rise, new apartments in Punta Cana","13.7%"],["Average price","US$2,643 / m²"],["Santo Domingo","US$2,313 / m² (+5.4%)"],["Period","Q3 2026"]])}
+<h2>How much can your budget buy?</h2>
+<p>From my current listings I can tell you what is really available at each level, US$150,000, US$300,000 or over US$500,000, and where your money works best.</p>
+${pic('terraza-golf','A terrace with a jacuzzi overlooking the golf course in Cocotal, Bávaro.')}
+${cta("Tell me your budget","I'll send you three real options that fit you.")}`,
+src:"Global Property Guide via inmobiliario.do, October 2026."},
+
+"miches":{label:"NEW DESTINATIONS",gTitle:"Miches",fig:"US$500 million in new luxury resorts",
+title:"Miches: the Dominican Republic's new luxury destination. Is it worth investing here?",dek:"A few years ago almost nobody talked about Miches. Today the big hotel chains are arriving. Here's what to see and what to watch before buying.",
+body:()=>`
+<p>Miches, in El Seibo province, sits on the north-east coast, about two hours' drive from Punta Cana. For years it was a well kept secret: almost untouched beaches, green mountains running down to the sea and very few tourists. That is changing fast.</p>
+<h2>What to see</h2>
+<ul><li><strong>Playa Esmeralda:</strong> pale sand and emerald water, with mountains behind.</li><li><strong>Montaña Redonda:</strong> a viewpoint with swings overlooking the bay and Laguna Redonda.</li><li><strong>Laguna Redonda:</strong> mangroves and boat rides.</li></ul>
+${pic('miches-montana','The road up Montaña Redonda with the bay behind. Photo: Seibano17, CC BY-SA 4.0, Wikimedia Commons.')}
+<h2>The hotels that changed everything</h2>
+<p>In recent years Zemi Miches, part of Hilton's Curio Collection, opened as a US$225 million investment, along with Dreams and Secrets Playa Esmeralda. At FITUR 2026, Meliá and Grupo Puntacana signed for a future Paradisus Miches, and a further US$500 million in new luxury resorts was announced.</p>
+${chart({title:"Hotel investment announced or completed in Miches",items:[["New resorts (FITUR 2026)",500,"US$500M",1],["Zemi Miches by Hilton",225,"US$225M"]],note:"Sources: Hosteltur; Office of the President."})}
+<p>In the long run, the Miches development plan foresees 3,756 hotel rooms.</p>
+<h2>Buy now?</h2>
+<p><strong>For:</strong> lower entry prices than Punta Cana, and a destination growing on the capital of international chains.</p>
+<p><strong>What to watch:</strong> services are still developing, and resale is less liquid than in established areas. It's an investment for people thinking medium to long term.</p>
+${key([["Location","El Seibo, north-east coast"],["Zemi Miches (Hilton)","US$225 million"],["New resorts announced at FITUR 2026","US$500 million"],["Rooms planned long term","3,756"]])}
+${cta("Interested in Miches?","I'll let you know when new projects worth a look come up.")}`,
+src:"Hosteltur (FITUR 2026); Office of the President; Diario Libre; Revista Mercado."},
+
+"economia-2026-2027":{label:"ECONOMY AND POLITICS",gTitle:"The Dominican economy 2026 and 2027",fig:"GDP growth forecast for 2027: 4.0% to 4.5%",
+title:"The Dominican economy in 2026 and 2027: why investors keep choosing the country",dek:"After a slower 2025, the economy picked up again. Here are the official figures and what they mean for buyers paying in dollars.",
+body:()=>`
+<p>In 2025 the Dominican economy grew 2.1%, below its usual pace. For 2026 the Central Bank forecast a return to growth close to 4%, and the year's data bore that out: in June, activity grew 6.4% year on year, the fastest since April 2024.</p>
+${chart({title:"Real GDP growth (%)",items:[["2024",5.0,"5.0%"],["2025",2.1,"2.1%"],["2026 (estimate)",4.6,"4.6%",1],["2027 (forecast)",4.25,"4.0 to 4.5%"]],note:"Sources: Central Bank of the Dominican Republic; end-2026 estimate by Vittorio Corbo. 2027: Central Bank range, midpoint shown."})}
+<h2>Leading the region</h2>
+<p>In its October 2026 report the World Bank expects the country to grow 4.7%, the highest in Latin America alongside Paraguay. Vittorio Corbo, former governor of Chile's Central Bank, estimates 4.6% for the end of 2026 and puts the Dominican Republic at the head of the region.</p>
+<h2>Inflation under control</h2>
+<p>Inflation is holding within the Central Bank's target range of 4%, give or take one point. For an investor that means more predictable costs.</p>
+<h2>Foreign capital at record levels</h2>
+<p>In 2025 the country attracted US$5,032 million in foreign direct investment, a fourth record in a row. Energy and tourism take a large share of that capital, and new roads, hotels and jobs follow.</p>
+<h2>What to watch</h2>
+<p>The institutions themselves point to risks: energy prices, international trade and financing conditions. Forecasts are not guarantees, so every purchase should start with a careful look at the location.</p>
+${key([["GDP 2025","2.1%"],["Growth in June 2026","6.4% year on year"],["World Bank forecast for 2026","4.7%"],["Central Bank forecast for 2027","4.0% to 4.5%"],["Inflation target","4% ± 1"]])}
+${pic('boutique-capcana','Render of a new boutique project in Cap Cana.')}
+${cta("Want to invest based on data, not just pretty pictures?","Let's talk about which location and property type make sense for you.")}`,
+src:"Central Bank of the Dominican Republic; Ministry of Finance, Macroeconomic outlook 2026 to 2030; World Bank; ECLAC; Office of the President; Infobae; Diario Libre."},
+
+"cap-cana-guia":{label:"REAL ESTATE MARKET",gTitle:"Cap Cana",fig:"Over 9,700 rooms in operation and 9,000 under construction",
+title:"Cap Cana: a guide for those who want to live and invest here",dek:"Marina, golf, beach and a master plan almost 25 years in the making. Here's why Cap Cana is the luxury end of the market and what to look at before buying.",
+body:()=>`
+<p>Cap Cana sits at the very eastern tip of the Dominican Republic, a few minutes from Punta Cana International Airport. It was created almost 25 years ago to a plan: a private resort city with its own infrastructure, security, green areas and services, designed from the start for luxury tourism and year-round living.</p>
+<h2>What sets it apart</h2>
+<ul><li><strong>Marina Cap Cana:</strong> an inland marina with more than 150 berths and access to one of the best fishing grounds in the Caribbean, famous for blue marlin fishing.</li><li><strong>Punta Espada Golf Club:</strong> designed by Jack Nicklaus and ranked among the best courses in the Caribbean and Mexico. Eight of its 18 holes look out to sea.</li><li><strong>Playa Juanillo:</strong> white sand and crystal-clear water, with beach clubs.</li><li><strong>Daily life:</strong> an international school, equestrian centre, restaurants, sport and events all year.</li></ul>
+${pic('rezydencje-capcana','Render of a residential project in Cap Cana.')}
+<h2>Numbers that show the growth</h2>
+<p>According to board chairman Fernando Hazoury, Cap Cana has more than 9,700 rooms in operation and over 9,000 under construction. Investment by third parties exceeds US$3,000 million, and Cap Cana itself has put more than US$1,700 million into infrastructure.</p>
+${chart({title:"Rooms in Cap Cana (hotel and residential)",items:[["In operation",9700,"over 9,700",1],["Under construction",9000,"over 9,000"]],note:"Source: Revista Mercado, statements by Fernando Hazoury, 2026."})}
+<p>One of the biggest projects under way is Juanillo Village, announced at FITUR 2024: 22 plots by Juanillo beach for boutique hotels, condo-hotels, apartments, shops and beach clubs, with around 1,000 units and over US$500 million of investment.</p>
+<h2>What you can buy</h2>
+<ul><li><strong>Apartments</strong> in complexes by Juanillo, the marina or the golf courses, often aimed at holiday rental.</li><li><strong>Villas</strong> on the golf course or in residential areas, as a second home or to live in all year.</li><li><strong>Plots</strong> to build your own home within the master plan.</li></ul>
+<h2>What to look at</h2>
+<p>Cap Cana is the luxury segment: prices per metre and maintenance fees are higher than in Bávaro. In return you get order, security and surroundings that hold their value. Before buying, check whether the project has CONFOTUR, what the maintenance fee covers and how resale works in that area.</p>
+${key([["Location","eastern tip, next to Punta Cana airport"],["Rooms in operation","over 9,700"],["Under construction","over 9,000"],["Golf","Punta Espada (Jack Nicklaus)"],["Juanillo Village","about 1,000 units, over US$500 million"]])}
+${cta("Interested in Cap Cana?","I'll send you the projects I like most, with prices and delivery dates.")}`,
+src:"Revista Mercado; El Caribe; elDinero; El Nuevo Diario."},
+
+"un-dia-en-cap-cana":{label:"PLACES TO VISIT",gTitle:"A day in Cap Cana",fig:"Playa Juanillo, the marina and Jack Nicklaus golf",
+title:"A day in Cap Cana: Juanillo, the marina and Punta Espada",dek:"Even if you're not planning to buy, Cap Cana is worth a visit. These are the plans I suggest to clients who come to get to know the area.",
+body:()=>`
+<p>When my clients come to see property in Cap Cana, I always tell them to keep one day just for enjoying it. It's the best way to understand what living here would be like.</p>
+<h2>Morning: Playa Juanillo</h2>
+<p>Juanillo is one of the most beautiful beaches on the east coast: white sand, palms and crystal-clear water. Perfect for paddleboarding, kayaking or snorkelling, with beach clubs where you can spend a relaxed morning. The whole coastline is part of the Arrecifes del Sureste Marine Sanctuary, a protected marine area.</p>
+<h2>Midday: the marina</h2>
+<p>Marina Cap Cana is the social heart of the area: waterfront restaurants, walks and catamaran trips. If you like sport fishing, this is where the boats that have set catch-and-release records for Atlantic blue marlin go out.</p>
+<h2>Afternoon: golf or nature</h2>
+<ul><li><strong>Punta Espada:</strong> the Jack Nicklaus course, with eight holes over the Caribbean Sea. Even if you don't play, the view is worth it.</li><li><strong>Scape Park:</strong> adventure and nature, with the Hoyo Azul cenote as its star.</li><li><strong>Equestrian centre:</strong> horse rides and lessons.</li></ul>
+<h2>Events through the year</h2>
+<p>Cap Cana has a very active sports calendar: Ironman 70.3 Cap Cana, golf tournaments, fishing competitions, polo and padel. If you catch one of them, the atmosphere is special.</p>
+<h2>My tips</h2>
+<ul><li>Entry to Cap Cana is controlled: bring ID.</li><li>Book beach clubs ahead in high season.</li><li>Come to the marina in the late afternoon for the sunset.</li></ul>
+${key([["Beach","Juanillo"],["Golf","Punta Espada, Jack Nicklaus"],["Marina","over 150 berths"],["Nature","Scape Park and Hoyo Azul"]])}
+${cta("Coming to get to know Cap Cana?","I organise project visits so you can see the area calmly.")}`,
+src:"El Nuevo Diario; El Caribe; Revista Mercado; elDinero."},
+
+"puntacana-resort-historia":{label:"PLACES TO VISIT",gTitle:"Puntacana Resort",fig:"Since 1969",
+title:"Puntacana Resort: the story of the place that gave a whole destination its name",dek:"It all began in 1969 with jungle, a beach and an idea. That is how Punta Cana was born, and today it receives most of the tourists who fly into the country.",
+body:()=>`
+<p>Today Punta Cana is the best known Dominican tourism brand in the world. But in 1969, when Dominican businessman Frank Rainieri and New York lawyer Theodore Kheel bought land on the eastern tip of the island, the area was called Yauya or Punta Borrachón and was almost entirely jungle and beach.</p>
+<h2>From ten cabins to a destination</h2>
+<p>The first project was very small: a beach club with cabins for about 40 guests, opened in the early seventies. Then came a school for the local community, Club Med in 1980 and, above all, Punta Cana International Airport in 1984, with a first flight from San Juan, Puerto Rico.</p>
+${key([["1969","land purchased"],["1971","first beach club"],["1984","Punta Cana International Airport opens"],["1997","Julio Iglesias and Oscar de la Renta become partners"],["2021","Frank Elías Rainieri becomes president of the group"]])}
+<p>That private airport changed everything. Today Punta Cana receives around 60% of the tourists who arrive in the country by air.</p>
+<h2>Puntacana Resort & Club today</h2>
+<p>The resort covers more than 15,000 acres and includes Tortuga Bay, the only hotel in the country with five AAA diamonds, The Westin Puntacana and Four Points by Sheraton Puntacana Village, as well as golf courses, a marina and residential areas.</p>
+<p>Grupo Puntacana is also growing beyond its home: it takes part in building Cabo Rojo in Pedernales and the future Paradisus Miches with Meliá.</p>
+<h2>Why it matters to an investor</h2>
+<p>The Puntacana story shows something I see every day: where there is infrastructure and a long-term vision, value holds. Buying close to the airport and established communities is still one of the safest decisions on the east coast.</p>
+${cta("Want to get to know the Puntacana area?","I'll show you what is available today in and around the resort.")}`,
+src:"Wikipedia (Frank Rainieri; Puntacana Resort and Club); puntacana.com; Grupo Puntacana; Revista Mercado; inmobiliario.do."},
+
+"vivir-en-puntacana-resort":{label:"REAL ESTATE MARKET",gTitle:"Living in Puntacana Resort & Club",fig:"Corales: host of a PGA TOUR event",
+title:"Living in Puntacana Resort & Club: golf, sea and community",dek:"One of the most established residential communities in the Caribbean. What it offers and who it makes sense for.",
+body:()=>`
+<p>Puntacana Resort & Club is more than a hotel: it's a residential community with over fifty years of history, right next to Punta Cana International Airport. Many families live here all year, and others choose it as a second home.</p>
+<h2>World-class golf</h2>
+<p>Its biggest symbol is Corales, designed by Tom Fazio and opened in 2010, with holes on cliffs above the sea. It hosts the Corales Puntacana Championship on the PGA TOUR, played in July 2026 with a US$4 million purse. The next edition is scheduled for July 15 to 18, 2027.</p>
+${key([["Course","Corales, designed by Tom Fazio"],["Par","72"],["Length","7,670 yards"],["2026 purse","US$4 million"],["Next tournament","July 15 to 18, 2027"]])}
+<p>The resort also has La Cana, designed by P.B. Dye.</p>
+<h2>Hotels, beach and services</h2>
+<p>Within the resort are Tortuga Bay, The Westin Puntacana and Four Points by Sheraton Puntacana Village. Puntacana Village has restaurants, shops and services, minutes from home and the airport.</p>
+${pic('villa-tuluminati','Render of a villa in Punta Cana, close to the beach.')}
+<h2>Who does it make sense for?</h2>
+<ul><li>Families who want to live all year in safe, established surroundings.</li><li>Golfers and sea lovers.</li><li>People looking for a high-end second home minutes from the airport.</li></ul>
+<h2>What to look at</h2>
+<p>As in Cap Cana, prices and maintenance fees are at the top of the market. It's worth comparing the two neighbouring communities on lifestyle and budget. Before deciding, always check the community rules and what the fee covers.</p>
+${cta("Cap Cana or Puntacana Resort?","I'll help you compare both areas with real properties.")}`,
+src:"PGA TOUR; puntacana.com; Grupo Puntacana; Golf Magic; Country Life."},
+
+"94-por-ciento-quiere-volver":{label:"MARKET",gTitle:"94% of tourists want to return",fig:"35% USA · 18% Canada",
+title:"94% of tourists want to return to the Dominican Republic",dek:"Who the visitors are and why that's good news for anyone who owns a rental apartment.",
+body:()=>`
+<p>94% of tourists who visited the Dominican Republic in 2026 say they want to come back, according to a Ministry of Tourism survey published with the November figures.</p>
+<p>Who are these guests? 35% are American and 18% Canadian, followed by Colombia (8%) and Argentina (7%). Europeans prefer to come in winter: in January 2026 they made up 14.1% of foreign tourists, and arrivals from Europe grew 12% year on year.</p>
+${chart({title:"Where visitors come from",items:[["United States",35,"35%",1],["Canada",18,"18%"],["Colombia",8,"8%"],["Argentina",7,"7%"]],note:"Source: Ministry of Tourism, Dominican Republic."})}
+<p>For the owner of a rental apartment, this is very good news. Americans and Canadians come practically all year, and Europeans add the winter season. Returning guests often book direct, stay longer and recommend the place to friends.</p>
+<p>That's why, when choosing a property to rent out, I always look not only at the price but also at who is going to stay in it.</p>
+${cta("Questions about short-term rentals?","In Bávaro, Punta Cana or Bayahíbe, Dominicus. Write to me.")}`,
+src:"Ministry of Tourism DR, Central Bank DR, elDinero."},
+
+"cabo-rojo-pedernales":{label:"NEW DESTINATIONS",gTitle:"Cabo Rojo, Pedernales",fig:"About US$3 billion of planned investment",
+title:"Cabo Rojo, Pedernales: a new destination being built from scratch",dek:"While all eyes are on the east coast, the government is developing a brand new tourism hub in the south-west.",
+body:()=>`
+<p>A new tourist destination is being built from scratch in the Dominican Republic: Cabo Rojo, in Pedernales. While most attention is on the east coast, the government is developing an entirely new tourism hub in the south-west, near Bahía de las Águilas.</p>
+<p>The official target is to open Cabo Rojo International Airport in Oviedo in February 2027. The date has already moved several times, so I treat it as a plan, not a promise.</p>
+<p>The first phase includes three beachfront hotels, Iberostar and Hyatt's Secrets and Dreams, with about 1,600 rooms. The master plan foresees around 12,000 rooms over the next decade, with total investment estimated at around US$3 billion. The cruise port has been receiving ships since January 2024.</p>
+${chart({title:"Hotel rooms in Cabo Rojo",items:[["First phase",1600,"1,600"],["Master plan (10 years)",12000,"12,000",1]]})}
+<p>Since 2026 the project has been co-managed by Consorcio Cabo Rojo, led by Grupo Puntacana, the same group that built the Punta Cana destination, together with AFI Reservas and AFI Popular.</p>
+<h2>What does this mean for investors?</h2>
+<p>It shows how the country plans to keep growing: new airports, new destinations and private capital following public infrastructure. Cabo Rojo is an early-stage, long-term story. If you're looking for a market that works today, with international airports, year-round demand and an established rental market, Bávaro, Punta Cana and Bayahíbe, Dominicus remain the proven choice.</p>
+<p>Large public projects often change their timelines, so it's worth following official updates before making decisions based on them.</p>
+${cta("Want to know more?","Write to me.")}`,
+src:"Original post in English on LinkedIn."},
+
+"bayahibe-ocupacion":{label:"MARKET",gTitle:"Bayahíbe, Dominicus: full hotels",fig:"92% average occupancy from January to May",
+title:"Where are Dominican hotels fullest? In Bayahíbe, Dominicus and La Romana",dek:"The area with the highest hotel occupancy in the country is not the one most people think of.",
+body:()=>`
+<p>Where are Dominican hotels fullest? In Bayahíbe, Dominicus and La Romana.</p>
+<p>From January to May 2026, average hotel occupancy in Bayahíbe was 92%, the highest in the country. According to the Central Bank, in the first half of the year the La Romana and Bayahíbe area reached 88.6%, with Bávaro and Punta Cana just behind at 88.2%.</p>
+${chart({title:"Hotel occupancy, first half of 2026",items:[["La Romana and Bayahíbe",88.6,"88.6%",1],["Bávaro and Punta Cana",88.2,"88.2%"]],note:"Source: Central Bank DR."})}
+<p>More and more travellers are also choosing La Romana International Airport. In the first half it handled 518,288 international passengers, 14.5% more than a year earlier.</p>
+<p>Bayahíbe, Dominicus is the quieter, more intimate side of the east coast: turquoise water, a national park and Saona Island right next door. More and more of my clients ask about this area because they want somewhere away from the crowds but with just as strong rental demand.</p>
+${pic('carretera-dominicus','On the road through Dominicus, Bayahíbe.')}
+${cta("Want to know more about investing in Bayahíbe, Dominicus?","Write to me.")}`,
+src:"Central Bank DR, Ministry of Tourism DR, Dominican Today, El Caribe, Revista Mercado."},
+
+"aeropuerto-punta-cana-skytrax":{label:"MARKET",gTitle:"Best airport in the region",fig:"6,378,931 international passengers in H1",
+title:"Best airport in Central America and the Caribbean in 2026? Punta Cana",dek:"That's what passengers decided in the Skytrax World Airport Awards 2026. And the numbers back it up.",
+body:()=>`
+<p>Best airport in Central America and the Caribbean in 2026? Punta Cana. That's what passengers decided in the Skytrax World Airport Awards 2026.</p>
+<p>The numbers back the award. In the first half of 2026, Punta Cana airport handled 6,378,931 international arrivals and departures, 19.3% more than a year earlier. No other airport in the country gained as many new passengers.</p>
+${key([["Award","Skytrax World Airport Awards 2026"],["International passengers, H1","6,378,931"],["Growth","+19.3%"]])}
+<p>When choosing a location, this is one of the most important indicators for me. Good flight connections make it easy for you and your guests to get here, and in the future for a buyer when you want to sell. Bávaro and Punta Cana are close to this airport, and Bayahíbe, Dominicus also has La Romana International Airport nearby.</p>
+${cta("Wondering which location would suit you best?","Book a short intro call, write to me.")}`,
+src:"Skytrax, Diario Libre, Bloomberg Línea, El Caribe, Revista Mercado."},
+
+"11-millones-visitantes":{label:"MARKET",gTitle:"11,093,248 visitors",fig:"A new all-time record",
+title:"11,093,248 visitors: the Dominican Republic breaks its record",dek:"From January to November 2026, with December, the peak of the season, still to come.",
+body:()=>`
+<p>11,093,248. That's how many visitors the Dominican Republic welcomed from January to November 2026. It's a new record in the country's history, with December, the peak of the season, still to come.</p>
+<p>November alone brought 1,049,772 visitors, 4.9% more than a year earlier. The Ministry of Tourism expects to close the year at 12.5 million.</p>
+<p>Why does this matter to an investor? Every tourist is someone looking for a place to stay, restaurants and trips. The biggest share of this traffic goes to the east coast, to Bávaro, Punta Cana and Bayahíbe, Dominicus. That's where rental demand grows with the number of arrivals.</p>
+<p>I see it every day in conversations with apartment owners and rental managers. The 2026/2027 season is shaping up to be very strong.</p>
+${cta("Want to check rental returns in these locations?","Write to me.")}`,
+src:"Ministry of Tourism DR, December 2026."},
+
+"nuevas-carreteras-bavaro":{label:"INFRASTRUCTURE",gTitle:"New roads in Bávaro and Punta Cana",fig:"Up to an hour less from Higüey to Bávaro",
+title:"New roads, shorter distances: how infrastructure is changing Bávaro and Punta Cana",dek:"The Verón Bávaro bypass is now open, and more investment is on the way.",
+body:()=>`
+<p>The Verón Bávaro bypass is now open. It's 9.26 km of new road, built for RD$499 million, that cuts the drive from Higüey to Bávaro by up to an hour.</p>
+${key([["Verón Bávaro bypass","9.26 km"],["Investment","RD$499 million"],["Time saved Higüey to Bávaro","up to 1 hour"],["MITUR investment in La Altagracia","over RD$1,600 million"]])}
+<p>That's not all. Work has started on La Otra Banda boulevard, which will link to the Coral highway, put this growing area about 8 minutes from Punta Cana International Airport and take pressure off Boulevard Turístico del Este.</p>
+<p>The Ministry of Tourism has also invested more than RD$1,600 million in works across La Altagracia province, with more planned in Bávaro and Punta Cana.</p>
+<h2>What does this mean for investors?</h2>
+<p>Better access raises the value of whole neighbourhoods, not just the beachfront. Places that seemed too far yesterday become practical today. Investors are watching areas such as Bávaro, Punta Cana and Macao closely.</p>
+${cta("Planning to buy?","Let's have a short chat.")}`,
+src:"Original post in English on LinkedIn."},
+
+"uno-de-cada-tres-apartamento":{label:"MARKET",gTitle:"One in three tourists picks an apartment",fig:"34% stayed in a short-term rental in 2025",
+title:"One in three tourists in the Dominican Republic chooses an apartment over a hotel",dek:"Short-term rental is growing, and the market is also maturing legally.",
+body:()=>`
+<p>One in three tourists in the Dominican Republic chooses an apartment over a hotel. In 2025, 34% of foreign tourists stayed in a short-term rental, 17.6% more guests than a year earlier.</p>
+<p>The market is also maturing legally. In 2026 the Ministry of Tourism drafted a register for these properties. After feedback from the industry it withdrew the draft to refine the rules together with owners and platforms. Regulation is still under discussion, so it's worth following the changes.</p>
+<h2>What does it mean for an investor?</h2>
+<p>An apartment for short-term rental can be a good source of income, especially in Bávaro, Punta Cana and Bayahíbe, Dominicus. Location is key, but the complex's amenities and good service matter too.</p>
+${cta("Questions about renting?","Write to me.")}`,
+src:"Original post in Polish on LinkedIn."},
+
+"record-inversion-extranjera":{label:"ECONOMY",gTitle:"Record foreign investment",fig:"US$5,032 million in 2025",
+title:"Record capital flowing into the Dominican Republic",dek:"Foreign direct investment at a record level for the fourth year running.",
+body:()=>`
+<p>In 2025 the Dominican Republic attracted US$5,032 million in foreign direct investment. It's the fourth record in a row, and over five years the inflow has almost doubled.</p>
+<p>2026 looks good too. From January to September US$4,525 million came into the country, 3.7% more than a year earlier. The Central Bank expects to close the year above US$5,300 million.</p>
+${chart({title:"Foreign direct investment (US$ million)",items:[["2025",5032,"5,032"],["2026, Jan to Sep",4525,"4,525"],["2026, forecast",5300,"over 5,300",1]],note:"Source: Central Bank DR."})}
+<p>Most of the capital goes to energy and tourism, which together accounted for almost half of all investment in the first half of the year.</p>
+<h2>What does it mean for an investor?</h2>
+<p>Where big money flows, hotels, roads and jobs appear, and demand for homes and rentals follows. You can see this clearly in Bávaro, Punta Cana and Bayahíbe, Dominicus.</p>
+${cta("Want to know where it's best to put your capital today?","Book a short intro call with me.")}`,
+src:"Original post in Polish on LinkedIn."},
+
+"jubilarse-en-rd":{label:"LAW AND TAX",gTitle:"Retiring in the Dominican Republic",fig:"Law 171-07: from a US$1,500 monthly pension",
+title:"Retiring in the Dominican Republic: a dream or a real plan?",dek:"More and more people from Europe and North America are planning to retire in the Caribbean. The Dominican Republic has specific legal options for them.",
+body:()=>`
+<p>More and more people from Europe and North America plan to spend their retirement in the Caribbean, and the Dominican Republic has specific legal options for them.</p>
+<p>Law 171-07 allows foreign retirees to obtain permanent residence and tax benefits. The requirement is a pension of at least US$1,500 a month or a private income of at least US$2,000 a month.</p>
+${key([["Law","171-07"],["Minimum pension","US$1,500 a month"],["Minimum private income","US$2,000 a month"]])}
+<p>The law also provides, among other things, exemption from import duty on household goods and personal belongings, for retirees from any country.</p>
+<p>It's no coincidence that Forbes named the Dominican Republic among the best places to retire in 2025, mentioning Punta Cana and Las Terrenas among others.</p>
+<h2>What does it mean for an investor?</h2>
+<p>Demand for long-term rentals is growing in quiet, well connected places, especially Bávaro, Punta Cana, Bayahíbe, Dominicus and Las Terrenas, Samaná.</p>
+<p>Requirements and procedures can change, so it's worth talking to an immigration lawyer before deciding.</p>
+<p>I've lived in the Dominican Republic since 2011 and I watch this country change every day.</p>
+${cta("Any questions?","Write to me.")}`,
+src:"Original post in Polish on LinkedIn."},
+
+"mito-residencia-automatica":{label:"LAW AND TAX",gTitle:"Does buying give automatic residency?",fig:"Myth. Minimum investment US$200,000",
+title:"Myth or fact: does buying property in the Dominican Republic automatically give you residency?",dek:"One of the most common misunderstandings among foreign buyers.",
+body:()=>`
+<p>It's a myth, and one of the most common misunderstandings I hear from foreign buyers.</p>
+<p>Foreigners can buy property here freely, but the title deed alone gives no immigration status.</p>
+<p>Investor residency is a separate process. It requires a minimum investment of US$200,000 (Decree 631-11), certified as foreign investment, plus a residence visa and an application to the General Directorate of Migration (DGM).</p>
+<p>Retirees can also qualify with a foreign pension of at least US$1,500 a month (Law 171-07).</p>
+${key([["Does buying give residency?","not by itself"],["Investor residency","from US$200,000 (Decree 631-11)"],["Retirees","pension from US$1,500 a month (Law 171-07)"]])}
+<h2>What does this mean for investors?</h2>
+<p>A well chosen property can be part of a residency plan, but only if it's set up properly from day one. Investors often consider Bávaro, Punta Cana, Bayahíbe, Dominicus, Cabarete and Las Terrenas.</p>
+<p>Rules and fees change, so always confirm current requirements with an immigration lawyer before buying.</p>
+${cta("Want to know more?","Write to me.")}`,
+src:"Original post in English on LinkedIn."},
+
+"confotur-exencion":{label:"LAW AND TAX",gTitle:"CONFOTUR: an incentive worth knowing",fig:"About US$6,000 saved on a US$200,000 purchase",
+title:"CONFOTUR: the tax incentive worth knowing about",dek:"One of the main reasons foreign investors choose the Dominican Republic.",
+body:()=>`
+<p>Law 158-01, known as CONFOTUR, is one of the main reasons foreign investors choose the Dominican Republic.</p>
+<p>If you buy in a project with a valid CONFOTUR classification, you don't pay the transfer tax, which is normally 3% of the property's value.</p>
+<p>On top of that, for up to 15 years from the project's completion you are exempt from the annual property tax (IPI).</p>
+<p>Example: on a US$200,000 property, the transfer tax exemption alone saves you about US$6,000 up front.</p>
+${chart({title:"Transfer tax on a US$200,000 purchase",items:[["Without CONFOTUR",6000,"US$6,000"],["With CONFOTUR",60,"US$0",1]]})}
+<h2>What does it mean for an investor?</h2>
+<p>Lower purchase and running costs, and better rental returns over time. You'll find many such projects in Bávaro, Punta Cana, Cabarete or Las Terrenas.</p>
+<p>Remember, though, that not every project has CONFOTUR. Always check the project's resolution with a lawyer before signing.</p>
+${cta("Book a short intro call","I'll be happy to answer your questions.")}`,
+src:"Original post in Polish on LinkedIn."},
+
+"economia-crece-mas-rapido":{label:"ECONOMY",gTitle:"The fastest-growing economy in the region",fig:"4.7% forecast for 2026, World Bank",
+title:"The Dominican economy is growing fastest in all of Latin America. And it's no accident",dek:"The latest World Bank report shows it very clearly.",
+body:()=>`
+<p>The latest World Bank report, from October 2026, shows it very clearly.</p>
+<p>Dominican GDP is expected to grow 4.7% in 2026, the highest in the region alongside Paraguay. The average for Latin America and the Caribbean is 2.2%, so the Dominican Republic is growing more than twice as fast.</p>
+${chart({title:"Forecast GDP growth in 2026",items:[["Dominican Republic",4.7,"4.7%",1],["Latin America and the Caribbean",2.2,"2.2%"]],note:"Source: World Bank, October 2026."})}
+<p>This is no one-off jump. From 1972 to 2022 the Dominican economy grew an average of 4.9% a year, the fastest in Latin America.</p>
+<h2>What does it mean for an investor?</h2>
+<p>A stable, growing economy means steady demand for homes and rentals. New roads, airports and services follow foreign investment. And the property market works in dollars.</p>
+<p>Forecasts are of course not a guarantee, so before buying it's always worth analysing the location carefully, especially in Bávaro, Punta Cana and Bayahíbe, Dominicus.</p>
+${cta("Want to know more about the market?","Write to me.")}`,
+src:"Original post in Polish on LinkedIn."},
+
+"record-turistico-2025":{label:"MARKET",gTitle:"The Dominican Republic breaks records again",fig:"11,676,901 visitors in 2025",
+title:"The Dominican Republic breaks tourism records again: what does it mean for the property market?",dek:"A few numbers worth knowing.",
+body:()=>`
+<p>A few numbers worth knowing:</p>
+<ul><li><strong>2025:</strong> 11,676,901 visitors, the best result in the country's history (Ministry of Tourism, MITUR).</li><li>According to UN Tourism, the Dominican Republic is the second most visited country in Latin America, right after Mexico and ahead of Brazil.</li><li><strong>2026:</strong> from January to September more than 9.24 million people arrived, 7.5% more than a year earlier.</li><li>Punta Cana airport (PUJ) handled more than 11 million passengers in 2025 and set a record in December 2025: 896 flights a week. It's the country's main tourist gateway: from January to November 2025 it received about 62% of all arrivals.</li></ul>
+<h2>What does it mean for an investor?</h2>
+<ul><li>Steady demand for short-term rentals, especially in Bávaro, Punta Cana and Bayahíbe, Dominicus.</li><li>Infrastructure follows tourism: new roads, shops and services.</li><li>A market priced in US dollars, transparent and predictable.</li></ul>
+<p>Numbers aren't everything, though. Before buying it's always worth analysing the location, real occupancy and the property's running costs.</p>
+<p>I've lived in the Dominican Republic since 2011 and I watch this country change every day.</p>
+${cta("Questions about the market?","Write to me.")}`,
+src:"Original post in Polish on LinkedIn."},
+
+"real-estate-mi-lifestyle":{label:"LIFESTYLE",gTitle:"Real estate is more than my job",fig:"It's my lifestyle",
+title:"Real estate is not just my job… It's my lifestyle!",dek:"I love what I do. Every day brings something new.",
+body:()=>`
+<p>I love what I do. Every day brings something new: new people, new stories, new investments, new negotiations. In this job there's really no room for boredom!</p>
+<p>Every transaction is another experience, new knowledge and a chance to grow. In this industry I keep discovering new sides of the market and gaining experience that makes me better and better at what I do.</p>
+<p>And all of it in the Dominican Republic, a country I've had the chance to watch grow and change over the years. Today the Dominican Republic is going through one of the best moments in its development, especially in real estate.</p>
+<p>I'm glad to be part of these changes, to grow together with this market and to do what I truly love every day.</p>
+${cta("Shall we talk?","If you're thinking about your own place in the Caribbean, write to me.")}`,
+src:"Original post in Polish on LinkedIn."},
+
+"bayahibe-mayor-ocupacion":{label:"MARKET",gTitle:"Bayahíbe, Dominicus: highest occupancy",fig:"92% from January to May 2026",
+title:"Bayahíbe, Dominicus with the highest hotel occupancy in the country",dek:"Not a one-off: this coast has been ahead of Bávaro and Punta Cana for two years.",
+body:()=>`
+<p>From January to May 2026, hotels in Bayahíbe had an average occupancy of 92%, the highest in the whole Dominican Republic. Right behind were La Romana at 90% and Bávaro, Punta Cana at 88%.</p>
+${chart({title:"Hotel occupancy, January to May 2026",items:[["Bayahíbe",92,"92%",1],["La Romana",90,"90%"],["Bávaro, Punta Cana",88,"88%"]]})}
+<p>It's not a one-off. Already in 2025 the La Romana, Bayahíbe area had average occupancy of 82.4%, higher than Bávaro, Punta Cana at 81.6%.</p>
+<h2>What does it mean for an investor?</h2>
+<p>High occupancy means steady tourist demand all year. The calmer character of this part of the coast attracts guests looking for peace, diving and trips to Saona Island.</p>
+${cta("Thinking of buying on this coast?","Write to me and I'll tell you more.")}`,
+src:"Original post in Polish on LinkedIn."},
+
+"record-remesas":{label:"ECONOMY",gTitle:"Record remittances",fig:"US$11,613.3 million from January to November",
+title:"Record remittances to the Dominican Republic",dek:"One of the less visible but very important pillars of the market.",
+body:()=>`
+<p>From January to November 2026, Dominicans living abroad sent US$11,613.3 million home. That's US$845.3 million, or 7.9%, more than a year earlier, and the highest ever for the period. The Central Bank expects the full year to close above US$12,600 million.</p>
+${key([["Remittances Jan to Nov 2026","US$11,613.3 million"],["Increase","+US$845.3 million (+7.9%)"],["Forecast for all of 2026","over US$12,600 million"]])}
+<p>This money reaches families across the country and, together with tourism, exports and foreign investment, forms a steady flow of dollars into the economy.</p>
+<h2>What does it mean for an investor?</h2>
+<p>A steady inflow of dollars supports the stability of the peso and the purchasing power of local families. Much of the diaspora also invests in property at home, which sustains housing demand.</p>
+${cta("Want to understand what drives the Dominican property market?","Write to me and I'll explain.")}`,
+src:"Original post in Polish on LinkedIn."},
+
+"construccion-crece":{label:"ECONOMY",gTitle:"Construction speeds up",fig:"+15.6% year on year in October",
+title:"Construction in the Dominican Republic is speeding up",dek:"In October it was the fastest-growing sector of the whole economy.",
+body:()=>`
+<p>In October 2026 the construction sector grew 15.6% year on year, the best result of all sectors in the country, according to Central Bank data.</p>
+${chart({title:"Year-on-year growth, October 2026",items:[["Construction",15.6,"15.6%",1],["Whole economy",5.4,"5.4%"]],note:"Source: Central Bank DR. Forecast for all of 2026: about 4.5%."})}
+<p>The economy as a whole grew 5.4% that month, and the forecast for all of 2026 is about 4.5%. Growth is driven by private investment in housing and commercial property and by public infrastructure projects.</p>
+<h2>What does it mean for an investor?</h2>
+<p>More building means more new projects to choose from, but also more competition. Who builds, where and with what delivery date matters more and more. It's worth checking the developer carefully before signing.</p>
+${cta("Looking for a trusted project in Bávaro, Punta Cana or Bayahíbe, Dominicus?","Book a short intro call with me.")}`,
+src:"Original post in Polish on LinkedIn."},
+
+"feliz-navidad-caribe":{label:"LIFESTYLE",gTitle:"Merry Christmas from the Caribbean",fig:"",
+title:"Merry Christmas from the Caribbean",dek:"In the Dominican Republic, Christmas smells of the sea.",
+body:()=>`
+<p>In the Dominican Republic, Christmas smells of the sea, and Christmas Eve dinner is often eaten in the garden or on the terrace, to the sound of merengue and bachata.</p>
+<p>Thank you to everyone who trusted me this year to choose their property, and to everyone who simply reads my posts and asks questions. Every conversation with you motivates me.</p>
+<p>I wish you a peaceful, warm holiday, good health and the courage to make your plans happen in the new year. Maybe 2027 is the year you make your dream of your own place in the Caribbean, or another corner of the world, come true.</p>
+${cta("Shall we talk after the holidays?","I'm at your disposal.")}`,
+src:"Original post in Polish on LinkedIn."},
+
+"la-altagracia-habitaciones":{label:"MARKET",gTitle:"25,825 rooms under construction",fig:"La Altagracia: 54,962 hotel rooms",
+title:"More than 25,000 rooms under construction in La Altagracia",dek:"The province of Bávaro and Punta Cana already has more than half of the country's hotel supply.",
+body:()=>`
+<p>La Altagracia, the province where Bávaro and Punta Cana are, has 54,962 hotel rooms today and average occupancy of 78.6%. That's more than half of all hotel supply in the Dominican Republic.</p>
+<p>According to the Ministry of Tourism's tourism information system (Situr), another 25,825 rooms are under construction. In 2025 alone, tourism projects worth US$2,375 million were approved in the province, and around 5,000 new hotel rooms are expected in 2026.</p>
+${chart({title:"Hotel rooms in La Altagracia",items:[["In operation",54962,"54,962",1],["Under construction",25825,"25,825"]],note:"Source: Situr, Ministry of Tourism."})}
+<h2>What does it mean for an investor?</h2>
+<p>Hotel investors are betting on this region for years to come. New hotels bring more airlines, workers and services, which supports demand for homes and rentals. At the same time competition grows, so location and project quality matter more and more.</p>
+${cta("Looking for a property in Bávaro, Punta Cana or Bayahíbe, Dominicus?","Book a short intro call with me.")}`,
+src:"Original post in Polish on LinkedIn."},
+
+"tasas-de-interes":{label:"ECONOMY",gTitle:"Interest rates unchanged",fig:"Policy rate: 5.50%",
+title:"Interest rates in the Dominican Republic unchanged",dek:"The Central Bank held its policy rate in November 2026.",
+body:()=>`
+<p>In November 2026 the Central Bank of the Dominican Republic held its monetary policy rate at 5.50%. It's the second decision in a row without a change, after the hike in September.</p>
+<p>The bank highlights the economy's good health and expects inflation to return to target.</p>
+${key([["Monetary policy rate","5.50%"],["Decision","unchanged, second time in a row"],["Last change","hike in September 2026"]])}
+<h2>What does it mean for an investor?</h2>
+<p>A stable monetary policy gives predictability. Most properties in tourist areas are bought in dollars, and developers offer convenient payment plans during construction, so a foreign buyer doesn't need a local loan.</p>
+${cta("Thinking of buying in Bávaro, Punta Cana or Bayahíbe, Dominicus?","Write to me and I'll explain how payment plans work.")}`,
+src:"Original post in Polish on LinkedIn."}
+},
+};
+if(TR[LG])A.forEach(a=>{const t=TR[LG][a.slug];if(t)Object.assign(a,t)});
 A.forEach((a,i)=>a.id=i);
-const COV={"cap-cana-guia":"capcana-marina-wiki","un-dia-en-cap-cana":"capcana-playa","puntacana-resort-historia":"puntacana-costa","vivir-en-puntacana-resort":"corales-golf","ley-30-26": "reunion-abogados", "turismo-record": "bavaro-aerea", "saona-catalina-bayahibe": "bayahibe-barcas", "confotur-2027": "emerald-pool", "precios-punta-cana-2026": "marina-capcana", "miches": "miches-aerea", "economia-2026-2027": "obra-gruas", "94-por-ciento-quiere-volver": "proyecto-playa", "cabo-rojo-pedernales": "playa-dominikana", "bayahibe-ocupacion": "dominicus-resort", "aeropuerto-punta-cana-skytrax": "aeropuerto-pool", "11-millones-visitantes": "retrato-palmeras", "nuevas-carreteras-bavaro": "palmeras-proyecto", "uno-de-cada-tres-apartamento": "apartamento-interior", "record-inversion-extranjera": "obra-casco", "jubilarse-en-rd": "villa-perro", "mito-residencia-automatica": "villa-capcana", "confotur-exencion": "proyecto-laguna", "economia-crece-mas-rapido": "whitesands-noche", "record-turistico-2025": "piscina-proyecto", "real-estate-mi-lifestyle": "trabajo-playa"},POS={"retrato-palmeras": "center 35%", "villa-perro": "center 40%", "aeropuerto-pool": "center 55%", "obra-casco": "center 30%", "trabajo-playa": "center 40%", "palmeras-proyecto": "center 60%", "reunion-abogados": "center 45%"};
+const COV={"bayahibe-mayor-ocupacion":"garden-breeze","record-remesas":"villa-tuluminati","construccion-crece":"boutique-capcana","feliz-navidad-caribe":"terraza-mar","la-altagracia-habitaciones":"cocotal-golf","tasas-de-interes":"terraza-golf","cap-cana-guia":"capcana-marina-wiki","un-dia-en-cap-cana":"capcana-playa","puntacana-resort-historia":"puntacana-costa","vivir-en-puntacana-resort":"corales-golf","ley-30-26": "reunion-abogados", "turismo-record": "bavaro-aerea", "saona-catalina-bayahibe": "bayahibe-barcas", "confotur-2027": "emerald-pool", "precios-punta-cana-2026": "marina-capcana", "miches": "miches-aerea", "economia-2026-2027": "obra-gruas", "94-por-ciento-quiere-volver": "proyecto-playa", "cabo-rojo-pedernales": "playa-dominikana", "bayahibe-ocupacion": "dominicus-resort", "aeropuerto-punta-cana-skytrax": "aeropuerto-pool", "11-millones-visitantes": "retrato-palmeras", "nuevas-carreteras-bavaro": "palmeras-proyecto", "uno-de-cada-tres-apartamento": "apartamento-interior", "record-inversion-extranjera": "obra-casco", "jubilarse-en-rd": "villa-perro", "mito-residencia-automatica": "villa-capcana", "confotur-exencion": "proyecto-laguna", "economia-crece-mas-rapido": "whitesands-noche", "record-turistico-2025": "piscina-proyecto", "real-estate-mi-lifestyle": "trabajo-playa"},POS={"retrato-palmeras": "center 35%", "villa-perro": "center 40%", "aeropuerto-pool": "center 55%", "obra-casco": "center 30%", "trabajo-playa": "center 40%", "palmeras-proyecto": "center 60%", "reunion-abogados": "center 45%"};
 const CRED={'miches':'Foto: Максим Улитин, CC BY 3.0, Wikimedia Commons.','cap-cana-guia':'Foto: uira (Flickr), CC BY-SA 2.0, Wikimedia Commons.','un-dia-en-cap-cana':'Foto: Mary Mark Ockerbloom, CC0, Wikimedia Commons.','puntacana-resort-historia':'Foto: CT Cooper, dominio público, Wikimedia Commons.','vivir-en-puntacana-resort':'Foto: PuntacanaResort, CC BY-SA 4.0, Wikimedia Commons.'};
-A.forEach(a=>{a.credit=CRED[a.slug];a.photo=COV[a.slug];a.pos=POS[a.photo]||'center'});
+A.forEach(a=>{a.credit=CRED[a.slug]&&CRED[a.slug].replace('Foto:',T.photo).replace('dominio público',T.pd);a.photo=COV[a.slug];a.pos=POS[a.photo]||'center'});
 const TODAY=new Date();TODAY.setHours(23,59,59,0);
-const PUB=A.filter(a=>pd(a.date)<=TODAY.getTime());PUB.forEach(a=>a.sched=0);
+const PUB=A.slice();PUB.forEach(a=>a.sched=0);
 const order=PUB.slice().sort((x,y)=>pd(y.date)-pd(x.date));
 function pd(s){const m={ene:0,feb:1,mar:2,abr:3,may:4,jun:5,jul:6,ago:7,sep:8,oct:9,nov:10,dic:11};const [d,mo,y]=s.split(' ');return new Date(+y,m[mo],+d).getTime()}
 
 /* ---------- Render ---------- */
 const $=id=>document.getElementById(id);
-const cats=["Todas","Inversión y leyes","Mercado inmobiliario","Economía y política","Lifestyle","Lugares para visitar"];
+const cats=["Todas","Inversión y leyes","Mercado inmobiliario","Economía y política","Lifestyle","Lugares para visitar"];const CT=c=>T.cats[c]||c;const fd=d=>{const [a,b,c]=d.split(" ");return T.date(+a,T.mon[{ene:0,feb:1,mar:2,abr:3,may:4,jun:5,jul:6,ago:7,sep:8,oct:9,nov:10,dic:11}[b]],c)};
 let cur="Todas";
-const card=a=>`<a class="card" href="#${a.slug}"><div class="k" style="background-image:url(${IMG['card-'+a.photo]})"><div class="glass"><span class="lab">${a.label}</span><b>${a.gTitle}</b>${a.fig?`<span class="fig">${a.fig}</span>`:''}</div></div><div class="meta"><span class="c">${a.cat}</span><span>${a.sched?'Programado: ':''}${a.date}</span><span>${a.read} min</span>${a.li?'<span class="tag">De LinkedIn</span>':'<span class="tag">Nuevo</span>'}</div><h3>${a.title}</h3><p>${a.dek}</p></a>`;
+const card=a=>`<a class="card" href="#${a.slug}"><div class="k" style="background-image:url(${IMG['card-'+a.photo]})"><div class="glass"><span class="lab">${a.label}</span><b>${a.gTitle}</b>${a.fig?`<span class="fig">${a.fig}</span>`:''}</div></div><div class="meta"><span class="c">${CT(a.cat)}</span><span>${fd(a.date)}</span><span>${a.read} min</span>${a.li?`<span class="tag">${T.li}</span>`:`<span class="tag">${T.nw}</span>`}</div><h3>${a.title}</h3><p>${a.dek}</p></a>`;
 function list(){
-  $('filters').innerHTML=cats.map(c=>`<button class="${c===cur?'on':''}" data-c="${c}">${c}</button>`).join('');
+  $('filters').innerHTML=cats.map(c=>`<button class="${c===cur?'on':''}" data-c="${c}">${CT(c)}</button>`).join('');
   const L=order.filter(a=>cur==="Todas"||a.cat===cur);
   $('grid').innerHTML=L.map(card).join('');
-  $('count').textContent=`${L.length} entradas`;
+  $('count').textContent=T.n(L.length);
 }
+document.documentElement.lang=LG;document.title=T.title;$('hT').textContent=T.h1;$('hP').textContent=T.hp;$('allT').textContent=T.all;$('fA').innerHTML=T.fa;$('fC').textContent=T.fc;
 const f=order[0];
 $('blogHero').style.backgroundImage=`url(${IMG['hero-'+f.photo]})`;
-$('featured').innerHTML=`<a class="ft" href="#${f.slug}"><span>Destacado</span><b>${f.title}</b><span>→</span></a>`;
+$('featured').innerHTML=`<a class="ft" href="#${f.slug}"><span>${T.feat}</span><b>${f.title}</b><span>→</span></a>`;
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;list()}});
 
 function show(){
@@ -655,13 +1619,13 @@ function show(){
   if(!a){$('post').style.display='none';$('list').style.display='';$('blogHero').style.display='';list();return}
   $('list').style.display='none';$('blogHero').style.display='none';
   const rel=order.filter(x=>x!==a&&x.cat===a.cat).slice(0,3);
-  $('post').innerHTML=`<section class="phero" style="background-image:url(${IMG['hero-'+a.photo]})"><a class="bk" href="#blog">← Volver al blog</a><div class="ptxt"><div class="box"><div class="lab">${a.cat.toUpperCase()} · ${a.sched?'PROGRAMADO PARA EL ':''}${a.date.toUpperCase()} · ${a.read} MIN</div><h1>${a.title}</h1><div class="row">${a.fig?`<span class="fig">${a.fig}</span>`:''}<span>Por Wiktoria Seipolt · Blue Caribbean Properties</span></div></div></div></section><p class="hcred">${a.credit?a.credit:'Foto: Instagram de Wiktoria Seipolt.'}</p>
+  $('post').innerHTML=`<section class="phero" style="background-image:url(${IMG['hero-'+a.photo]})"><a class="bk" href="#blog">← ${T.back}</a><div class="ptxt"><div class="box"><div class="lab">${CT(a.cat).toUpperCase()} · ${fd(a.date).toUpperCase()} · ${a.read} MIN</div><h1>${a.title}</h1><div class="row">${a.fig?`<span class="fig">${a.fig}</span>`:''}<span>${T.by} Wiktoria Seipolt · Blue Caribbean Properties</span></div></div></div></section><p class="hcred">${a.credit?a.credit:T.ig}</p>
   <div class="pbody"><p class="dek" style="font-size:20px;color:var(--muted);margin:10px 0 24px">${a.dek}</p>
   ${a.body()}
-  <div class="author"><img class="av" src="${IMG.avatar}" alt="Wiktoria Seipolt"><div><b>Wiktoria Seipolt</b><p>Asesora inmobiliaria certificada en Blue Caribbean Properties. Vive en República Dominicana desde 2011. Habla polaco, español e inglés.</p></div></div>
-  ${a.li?`<a class="li" href="https://www.linkedin.com/in/wiktoria-seipolt-778129293/recent-activity/all/"><svg width="18" height="18" viewBox="0 0 24 24" fill="#0a66c2" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>Ver la publicación original en LinkedIn</a>`:''}
-  <div class="src"><b>Fuentes:</b> ${a.src}</div></div>
-  ${rel.length?`<div class="related"><h2>Te puede interesar</h2><div class="grid">${rel.map(card).join('')}</div></div>`:''}`;
+  <div class="author"><img class="av" src="${IMG.avatar}" alt="Wiktoria Seipolt"><div><b>Wiktoria Seipolt</b><p>${T.bio}</p></div></div>
+  ${a.li?`<a class="li" href="https://www.linkedin.com/in/wiktoria-seipolt-778129293/recent-activity/all/"><svg width="18" height="18" viewBox="0 0 24 24" fill="#0a66c2" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>${T.orig}</a>`:''}
+  <div class="src"><b>${T.src}</b> ${a.src}</div></div>
+  ${rel.length?`<div class="related"><h2>${T.rel}</h2><div class="grid">${rel.map(card).join('')}</div></div>`:''}`;
   $('post').style.display='block';scrollTo(0,0);
 }
 {const q=new URLSearchParams(location.search);let L=q.get('lang');if(!/^(pl|es|en)$/.test(L||'')){try{L=localStorage.getItem('ws_lang')}catch(e){}}if(!/^(pl|es|en)$/.test(L||''))L='pl';try{localStorage.setItem('ws_lang',L)}catch(e){}
