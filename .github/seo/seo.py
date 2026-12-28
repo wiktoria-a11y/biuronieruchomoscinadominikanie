@@ -240,6 +240,26 @@ MONTHS = {
     'en': ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'],
 }
 
+LLMS = """# Wiktoria Seipolt – Nieruchomości na Dominikanie / Real estate in the Dominican Republic
+
+> Wiktoria Seipolt is a certified real estate advisor at Blue Caribbean Properties in Bávaro, Punta Cana (Dominican Republic), AEI member, living in the country since 2011. She helps clients buy, invest in and sell apartments, villas, homes and land in Punta Cana, Bávaro, Cap Cana, Bayahibe/Dominicus and Las Terrenas, in Polish, Spanish and English. WhatsApp: +1 829 420 2925.
+
+## Main pages
+- [Home (Polski)]({NEW}/): nieruchomości na Dominikanie
+- [Inicio (Español)]({NEW}/es/): bienes raíces en República Dominicana
+- [Home (English)]({NEW}/en/): Dominican Republic real estate
+- [Properties for sale]({NEW}/en/propiedades.html) · [Propiedades]({NEW}/es/propiedades.html) · [Nieruchomości]({NEW}/propiedades.html)
+- [About Wiktoria]({NEW}/en/o-mnie.html) · [Services]({NEW}/en/uslugi.html) · [Reviews]({NEW}/en/opinie.html) · [Contact]({NEW}/en/kontakt.html)
+- [Villa Altamar, Cap Cana]({NEW}/en/villa-altamar/)
+
+## Blog
+- [Blog (Polski)]({NEW}/blog.html) · [Blog (Español)]({NEW}/es/blog.html) · [Blog (English)]({NEW}/en/blog.html): real estate market, laws, economy and places to visit in the Dominican Republic
+
+## Full list of pages
+- [Sitemap]({NEW}/sitemap.xml)
+"""
+
+
 WS_NAV = r"""/* Language URLs + static property URLs (added at publish time by .github/seo/seo.py) */
 (function () {
   var L = window.__wsLang, A = window.__wsAlt || {}, U = window.__wsProps || [];
@@ -641,7 +661,13 @@ def main():
         for u in sitemap:
             fh.write('  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % (u, today))
         fh.write('</urlset>\n')
-    wr(P('robots.txt'), 'User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % NEW)
+    bots = ['Googlebot', 'Google-Extended', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot',
+            'Claude-SearchBot', 'Claude-User', 'anthropic-ai', 'PerplexityBot', 'Perplexity-User', 'Applebot',
+            'Applebot-Extended', 'CCBot', 'meta-externalagent', 'DuckAssistBot', 'YandexBot']
+    robots = ''.join('User-agent: %s\nAllow: /\n\n' % b for b in bots)
+    robots += 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % NEW
+    wr(P('robots.txt'), robots)
+    wr(P('llms.txt'), LLMS.replace('{NEW}', NEW))
     s404 = P('404.html')
     if os.path.exists(s404) and 'name="robots"' not in rd(s404):
         wr(s404, rd(s404).replace('<head>', '<head><meta name="robots" content="noindex">', 1))
