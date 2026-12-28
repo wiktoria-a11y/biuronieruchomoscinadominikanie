@@ -91,3 +91,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 }
 @media (max-width:860px){.ohero-bg{object-position:72% 62%}.oabout{grid-template-columns:1fr}.oab-ph img{max-height:none}.ochap{height:130svh}.ochap-tx{top:48svh}}
 @media (prefers-reduced-motion:reduce){.ohero-cue{animation:none}.oab-tx>*,.oz-head,#properties h2,#properties .pg>*,#services h2,#services .svc>div,#reviews figure,#process h2,#process li,#contact h2{animation:none}}
+
+.ohero h1.ohero-seo{margin:14px auto 10px;font-size:clamp(24px,2.7vw,40px);line-height:1.15}
+.ohero-slogan{margin:0 auto 18px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(34px,4.4vw,64px);line-height:1.05;text-wrap:balance;color:#fff}
+.blog-cta.bb-btn{box-sizing:border-box;max-width:100%;white-space:normal;text-align:center;justify-content:center}
