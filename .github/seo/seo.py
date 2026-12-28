@@ -139,7 +139,13 @@ def absimg(u):
         return NEW + '/img/e8256e051239.jpg'
     if u.startswith('http'):
         return u
-    return NEW + '/' + u.lstrip('/')
+    u = u.lstrip('/')
+    if u.endswith('.webp'):
+        for ext in ('.jpg', '.jpeg', '.png'):
+            if os.path.exists(P(u[:-5] + ext)):
+                u = u[:-5] + ext
+                break
+    return NEW + '/' + u
 
 
 # ---------------------------------------------------------------- static data
@@ -290,20 +296,56 @@ def step_old_domain():
 
 
 def step_webp():
-    src = P('img', '84404690b5c7.png')
-    if not os.path.exists(src):
-        return
+    """Every JPG/PNG in img/ -> WebP (originals kept for social previews); references rewritten."""
     try:
-        from PIL import Image
+        from PIL import Image, ImageOps
     except ImportError:
         return
-    im = Image.open(src).convert('RGB')
-    im.thumbnail((480, 480))
-    im.save(P('img', '84404690b5c7.webp'), 'WEBP', quality=86, method=6)
-    for f in list(all_html()) + [P('app.js')]:
+    d = P('img')
+    if not os.path.isdir(d):
+        return
+    done = set()
+    for f in os.listdir(d):
+        base, ext = os.path.splitext(f)
+        if ext.lower() not in ('.jpg', '.jpeg', '.png'):
+            continue
+        src, dst = os.path.join(d, f), os.path.join(d, base + '.webp')
+        try:
+            if not os.path.exists(dst):
+                im = ImageOps.exif_transpose(Image.open(src))
+                im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB')
+                im.thumbnail((1920, 1920))
+                im.save(dst, 'WEBP', quality=80, method=4)
+                if os.path.getsize(dst) >= os.path.getsize(src):
+                    os.remove(dst)
+                    continue
+            done.add(f)
+        except Exception as e:
+            print('webp skip', f, e)
+    if not done:
+        return
+    pat = re.compile(r'((?<![\w/-])/?img/)([A-Za-z0-9_.-]+?\.(?:jpe?g|png))\b', re.I)
+
+    def rep(m):
+        f = m.group(2)
+        return m.group(1) + os.path.splitext(f)[0] + '.webp' if f in done else m.group(0)
+    for f in list(all_html()) + [P('app.js'), P('style.css')]:
+        if not os.path.exists(f):
+            continue
         s = rd(f)
-        if '84404690b5c7.png' in s:
-            wr(f, s.replace('84404690b5c7.png', '84404690b5c7.webp'))
+        n = pat.sub(rep, s)
+        if n != s:
+            wr(f, n)
+    print('WebP:', len(done), 'images')
+    hero = os.path.join(d, 'miches-hero.jpg')
+    if os.path.exists(hero):
+        im = ImageOps.exif_transpose(Image.open(hero)).convert('RGB')
+        im.thumbnail((800, 800))
+        im.save(os.path.join(d, 'miches-hero-800.webp'), 'WEBP', quality=78, method=4)
+    css = P('style.css')
+    if os.path.exists(css) and 'ws-cv' not in rd(css):
+        wr(css, rd(css) + '\n/* ws-cv: draw off-screen sections only when needed (speed) */\n'
+           '.osvc,#inspire,#process,#reviews{content-visibility:auto;contain-intrinsic-size:auto 900px}\n')
 
 
 def absolutize(s, base='/'):
@@ -352,6 +394,26 @@ def dc_page(src, lang, page, pid, alts_path, prop_list, appv):
         name = m.group(1)
         return 'href="%s%s"' % (pre(lang), '' if name == 'index' else name + '.html')
     s = re.sub(r'href="(index|propiedades|oferty|o-mnie|uslugi|opinie|kontakt|blog)\.html"', link, s)
+    # performance: main image first, the rest only when scrolled into view
+    def img_attr(m):
+        tag = m.group(0)
+        if 'ohero-bg' in tag or '{{det.img}}' in tag:
+            return tag.replace('<img', '<img fetchpriority="high" decoding="async"', 1)
+        if 'loading=' in tag:
+            return tag
+        return tag.replace('<img', '<img loading="lazy" decoding="async"', 1)
+    s = re.sub(r'<img\b[^>]*>', img_attr, s)
+    hero = re.search(r'<img[^>]*class="ohero-bg" src="([^"]+)"[^>]*>', s)
+    if hero:
+        small = hero.group(1).rsplit('.', 1)[0] + '-800.webp'
+        has_small = os.path.exists(P(small.lstrip('/')))
+        if has_small:
+            s = s.replace(hero.group(0), '<picture><source media="(max-width: 700px)" srcset="%s">%s</picture>' % (small, hero.group(0)))
+        if page == 'home':
+            links = ('<link rel="preload" as="image" href="%s" media="(max-width: 700px)" fetchpriority="high">\n'
+                     '<link rel="preload" as="image" href="%s" media="(min-width: 701px)" fetchpriority="high">\n' % (small, hero.group(1))
+                     if has_small else '<link rel="preload" as="image" href="%s" fetchpriority="high">\n' % hero.group(1))
+            s = s.replace('</head>', links + '</head>', 1)
     boot = '<script>window.__wsLang=%s;window.__wsAlt=%s;window.__wsProps=%s;</script>\n' % (
         json.dumps(lang), json.dumps(alts_path), json.dumps(prop_list))
     s = s.replace('<script src="/runtime.js', boot + '<script src="/runtime.js', 1)
@@ -435,6 +497,39 @@ def collect_blog_posts():
             posts.append({'lang': l, 'file': f, 'path': path, 'url': '/blog/%s/%s' % (l, f), 'title': title,
                           'desc': first_para(art), 'image': absimg(img.group(1) if img else None), 'date': date})
     return posts
+
+
+RELATED = {'pl': 'Nieruchomości, które mogą Cię zainteresować', 'es': 'Propiedades que te pueden interesar',
+           'en': 'Properties you may like'}
+
+
+def add_related(s, l, text, props_data, purls):
+    if 'ws-related' in s or '</article>' not in s:
+        return s
+    low = re.sub(r'<[^>]+>', ' ', text).lower()
+    ids = sorted({k[1] for k in props_data if k[0] == l})
+    def score(i):
+        loc = props_data[(l, i)]['loc'].lower()
+        parts = [x.strip() for x in re.split(r'[,·]', loc) if len(x.strip()) > 3]
+        return sum(low.count(x) for x in parts)
+    ranked = sorted(ids, key=lambda i: (-score(i), i))[:3]
+    cards = []
+    for i in ranked:
+        d = props_data[(l, i)]
+        img = d['img'] or '/img/e8256e051239.jpg'
+        if not img.startswith('http') and not img.startswith('/'):
+            img = '/' + img
+        cards.append('<a href="%s" style="display:block;text-decoration:none;color:inherit;border:1px solid #e4e1d8;background:#fff">'
+                     '<img src="%s" alt="%s" loading="lazy" style="width:100%%;aspect-ratio:4/3;object-fit:cover;display:block">'
+                     '<span style="display:block;padding:14px 16px"><strong style="display:block;font-size:17px;line-height:1.3">%s</strong>'
+                     '<span style="display:block;font-size:13px;opacity:.75;margin-top:4px">%s</span>'
+                     '<span style="display:block;font-weight:600;margin-top:6px">%s</span></span></a>'
+                     % (purls[l][i], esc(img), esc(d['name']), esc(d['name']), esc(d['loc']), esc(d['price'] or '')))
+    block = ('<section class="ws-related" style="max-width:1100px;margin:48px auto 24px;padding:0 20px">'
+             '<h2 style="font-size:28px;margin:0 0 18px">%s</h2>'
+             '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px">%s</div></section>'
+             % (RELATED[l], ''.join(cards)))
+    return s.replace('</article>', block + '</article>', 1)
 
 
 def blog_archive(l, posts):
@@ -624,7 +719,9 @@ def main():
             wr(out, s)
             sitemap.append(url)
 
-    # blog posts: own description, BlogPosting, x-default
+    props_data = {(o[1], o[3]['pid']): rendered[o[0]] for o in jobs if o[2] == 'prop'}
+
+    # blog posts: own description, BlogPosting, x-default, related properties
     for post in blog_posts:
         s = rd(post['path'])
         l = post['lang']
@@ -640,6 +737,7 @@ def main():
         graph = [AGENT, art, breadcrumb(l, [(HOME_NAME[l], page_url(l, 'index.html')), ('Blog', NEW + pre(l) + 'blog.html'),
                                             (post['title'], url)])]
         s = set_head(s, l, rd_title(s), desc, url, alts, post['image'], graph, og_type='article')
+        s = add_related(s, l, rd(post['path']), props_data, purls)
         wr(post['path'], s)
         sitemap.append(url)
 
