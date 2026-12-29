@@ -769,6 +769,15 @@ def main():
     s404 = P('404.html')
     if os.path.exists(s404) and 'name="robots"' not in rd(s404):
         wr(s404, rd(s404).replace('<head>', '<head><meta name="robots" content="noindex">', 1))
+    # floating contact button on every page (widget.js)
+    if os.path.exists(P('widget.js')):
+        tag = '<script defer src="/widget.js?v=%s"></script>' % hashlib.md5(rd(P('widget.js')).encode()).hexdigest()[:8]
+        for f in all_html():
+            s = rd(f)
+            if '</body>' in s and '/widget.js' not in s:
+                i = s.rindex('</body>')
+                wr(f, s[:i] + tag + '\n' + s[i:])
+
     print('SEO ok: %d URLs in sitemap, %d properties x %d languages' % (len(sitemap), len(props), len(LANGS)))
 
 
