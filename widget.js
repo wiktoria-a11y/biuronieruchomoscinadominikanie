@@ -54,6 +54,7 @@
     '.e{margin:0;font-size:15px;color:#ffc2b5}' +
     ':focus-visible{outline:3px solid ' + (VILLA ? '#fff' : '#fff') + ';outline-offset:2px}.b:focus-visible{outline-color:#0b2545;box-shadow:0 0 0 6px #fff}' +
     '@media(max-width:600px){.b{min-height:44px;font-size:14px;padding:0 14px 0 10px;gap:7px;right:12px}.p{right:12px;max-width:none;width:calc(100vw - 24px);padding:18px 18px 20px}}' +
+    '@media(max-height:760px){.p{gap:10px;padding-top:14px;padding-bottom:14px}form{gap:9px}h2{font-size:22px}input,select,textarea,.s{min-height:42px}.d a{padding:1px 0}}' +
     '@media print{.b,.p{display:none}}';
 
   var host = document.createElement('div');
@@ -126,9 +127,11 @@
     if (h) y = Math.max(12, h.getBoundingClientRect().bottom + 12);
     y = Math.min(y, Math.max(180, innerHeight * .45));
     btn.style.top = y + 'px';
-    var py = open && innerHeight < 620 ? 8 : y + btn.offsetHeight + 8;
+    var py = y + btn.offsetHeight + 8;
+    /* si no cabe debajo del boton, el panel sube hasta arriba */
+    if (open) { panel.style.maxHeight = 'none'; if (panel.offsetHeight > innerHeight - py - 8) py = 8; }
     panel.style.top = py + 'px';
-    panel.style.maxHeight = (innerHeight - py - 10) + 'px';
+    panel.style.maxHeight = (innerHeight - py - 8) + 'px';
   }
   var tick = false;
   function later() { if (!tick) { tick = true; requestAnimationFrame(function () { tick = false; place(); }); } }
