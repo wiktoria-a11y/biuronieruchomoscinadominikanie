@@ -224,7 +224,7 @@ document.getElementById('prev').onclick=()=>mv(-1);document.getElementById('next
 gal.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();mv(d)}};
 $('[data-sw]').forEach(b=>{const im=$('.stack img',b),bt=$('.sw button',b),go=i=>{im.forEach((x,j)=>x.classList.toggle('on',j===i));bt.forEach((x,j)=>x.setAttribute('aria-pressed',j===i))};bt.forEach((x,i)=>x.onclick=()=>go(i));go(0)});
 const T={
-"The front of the villa":["Willa od frontu","Вилла с фасада","La villa vue de face"],
+"The front of the villa":["Elewacja frontowa","Вилла с фасада","La villa vue de face"],
 "Light and dark stone, warm wood and a double-height entrance. A lit path leads to the door, with covered parking right beside it.":["Jasny i ciemny kamień, ciepłe drewno i wejście na wysokość dwóch kondygnacji. Oświetlona ścieżka prowadzi do drzwi, a tuż obok jest zadaszony parking.","Светлый и тёмный камень, тёплое дерево и вход высотой в два этажа. Освещённая дорожка ведёт к двери, а рядом находится крытая парковка.","Pierre claire et sombre, bois chaleureux et entrée double hauteur. Une allée éclairée mène à la porte, avec le parking couvert juste à côté."],
 "Render of the front facade by day":["Wizualizacja elewacji frontowej za dnia","Рендер главного фасада днём","Rendu de la façade principale de jour"],
 "More properties by Wiktoria":["Więcej ofert Wiktorii","Другие объекты Виктории","Autres biens de Wiktoria"],
